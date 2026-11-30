@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Brawler P2P Multiplayer</title>
+    <title>The Card</title>
     <script src="https://unpkg.com/peerjs@1.5.2/dist/peerjs.min.js"></script>
     <style>
         * { box-sizing: border-box; }
@@ -432,6 +432,59 @@ input[type="text"], input[type="number"], select { border: 2px solid #0b0806; bo
 @media (max-width: 900px) { .game-layout { grid-template-columns: 1fr; } .side-col { position: static; } }
 .side-col .turn-sidebar { width: auto !important; max-width: none !important; flex: none; }
 #dice-area { min-height: 84px; }
+
+/* ===== boot, title, menu ===== */
+#boot { position: fixed; inset: 0; background: #000; z-index: 1000; display: flex; align-items: center; justify-content: center; animation: bootOut .9s ease 2.5s forwards; cursor: pointer; }
+.boot-logo { text-align: center; color: #fff; animation: bootIn 1.1s ease both; }
+.boot-dd { font-family: 'Alfa Slab One', Impact, 'Arial Black', sans-serif; font-size: clamp(64px, 18vw, 150px); line-height: 1; letter-spacing: .04em; }
+.boot-prod { font-family: 'Barlow', 'Trebuchet MS', sans-serif; font-size: clamp(14px, 3.4vw, 28px); letter-spacing: .55em; text-transform: uppercase; margin-top: 6px; padding-left: .55em; border-top: 2px solid #fff; padding-top: 8px; }
+@keyframes bootIn { from { opacity: 0; transform: scale(.9); letter-spacing: .2em; } to { opacity: 1; transform: none; } }
+@keyframes bootOut { to { opacity: 0; filter: blur(14px); transform: scale(1.15); visibility: hidden; } }
+#bg-cards { position: fixed; inset: 0; overflow: hidden; z-index: 0; pointer-events: none; }
+.bgc { position: absolute; bottom: 0; width: 64px; height: 92px; opacity: .5; background-color: #fff; border: 2px solid #111; box-shadow: 4px 4px 0 #0b0806;
+  background-image: linear-gradient(90deg, transparent 15%, var(--m) 15%, var(--m) calc(15% + 2px), transparent calc(15% + 2px)), repeating-linear-gradient(180deg, transparent 0 11px, rgba(63,176,240,.8) 11px 12px);
+  animation: drift linear infinite; }
+.bgc span { display: block; text-align: center; font-size: 30px; margin-top: 26px; filter: grayscale(1) brightness(.4); }
+@keyframes drift { from { transform: translateY(20vh) rotate(var(--r0)); } to { transform: translateY(-125vh) rotate(var(--r1)); } }
+.container { position: relative; z-index: 1; }
+body.scr-screen-menu .container, body.scr-screen-title .container { background: transparent !important; border-color: transparent !important; box-shadow: none !important; }
+body.scr-screen-menu .container > h1, body.scr-screen-title .container > h1 { display: none; }
+body { background: radial-gradient(ellipse at 50% 30%, #3a2a1e 0%, #1a120d 70%) fixed; }
+.container > h1 { padding-right: 150px; }
+#leave-btn { display: none; position: absolute; top: 12px; right: 62px; margin: 0; padding: 6px 10px; min-height: 36px; background: #7a4a6d; }
+body.scr-screen-lobby #leave-btn, body.scr-screen-game #leave-btn { display: block; }
+#screen-title.active, #screen-menu.active { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 84vh; text-align: center; }
+.big-title, .menu-logo { font-family: 'Permanent Marker', 'Segoe Print', 'Bradley Hand', cursive; letter-spacing: .06em; text-shadow: 3px 3px 0 #000; }
+.big-title { font-size: clamp(54px, 14vw, 128px); line-height: 1; margin: 6px 0; } .menu-logo { font-size: 44px; margin-bottom: 14px; }
+.c1 { color: #e0a93b; } .c2 { color: #e0503d; } .c3 { color: #6cc55a; } .c4 { color: #3fb0f0; } .c5 { color: #f0c040; }
+.tagline { max-width: 460px; font-size: 18px; color: #e9dcc0; margin: 6px 12px 18px; } .credit { font-size: 12px; color: #8a7a68; margin-top: 18px; }
+.start-btn { font-size: 22px; padding: 14px 44px; animation: pulseBtn 1.4s ease-in-out infinite alternate; }
+@keyframes pulseBtn { to { transform: translateY(-4px); } }
+.btn-host { background: #d9782d; } .btn-host:hover { background: #ef8a3a; } .btn-join { background: #3f8f86; } .btn-join:hover { background: #4fa59b; }
+.logo-fan { position: relative; width: 260px; height: 150px; margin-bottom: 8px; }
+.logo-card { position: absolute; bottom: 0; left: 50%; width: 96px; height: 134px; margin-left: -48px; background-color: #fff; border: 2px solid #111; box-shadow: 5px 5px 0 #0b0806; text-align: center; transform-origin: 50% 120%;
+  background-image: linear-gradient(90deg, transparent 15%, var(--m) 15%, var(--m) calc(15% + 2px), transparent calc(15% + 2px)), repeating-linear-gradient(180deg, transparent 0 15px, rgba(63,176,240,.8) 15px 16px); }
+.logo-card span { display: block; font-size: 46px; margin-top: 38px; filter: grayscale(1) brightness(.4); }
+.lc1 { --m: #6cc55a; transform: rotate(-18deg); } .lc2 { --m: #3fb0f0; transform: rotate(18deg); } .lc3 { --m: #e8b53a; transform: rotate(0); z-index: 2; }
+.menu-panel { width: min(420px, 100%); background: #2a2019; border: 3px solid #0b0806; box-shadow: 8px 8px 0 #0b0806; padding: 22px 22px 18px; text-align: left; border-top: 8px solid #e0a93b; }
+.menu-panel label { font-weight: 700; color: #e0a93b; font-size: 14px; text-transform: uppercase; letter-spacing: .08em; }
+.menu-panel input[type="text"] { width: 100%; max-width: none; box-sizing: border-box; margin: 6px 0 12px; }
+.menu-panel > button { width: 100%; margin: 0; padding: 14px; font-size: 17px; }
+.menu-or { text-align: center; margin: 16px 0 10px; border-top: 2px dashed #5a4636; height: 0; } .menu-or span { background: #2a2019; position: relative; top: -11px; padding: 0 10px; color: #8a7a68; font-size: 13px; }
+.menu-panel .chatrow input { text-transform: uppercase; letter-spacing: .1em; }
+.menu-panel .chatrow button { padding: 12px 20px; }
+#howto-card { position: fixed; right: 22px; bottom: 22px; z-index: 5; width: 104px; height: 140px; margin: 0; padding: 6px; background-color: #fff; color: #111; border: 2px solid #111; border-radius: 2px; box-shadow: 5px 5px 0 #0b0806; transform: rotate(6deg); transition: transform .2s; text-transform: none; letter-spacing: 0;
+  background-image: linear-gradient(90deg, transparent 15%, #e8b53a 15%, #e8b53a calc(15% + 2px), transparent calc(15% + 2px)), repeating-linear-gradient(180deg, transparent 0 15px, rgba(63,176,240,.8) 15px 16px); }
+#howto-card:hover { transform: rotate(-2deg) translateY(-8px); background-color: #fff; } #howto-card:active { transform: rotate(0) translateY(-2px); }
+#howto-card .q { display: block; font-family: 'Permanent Marker', 'Segoe Print', cursive; font-size: 58px; line-height: 1.1; color: #111; margin-top: 12px; text-shadow: 0 0 3px #fff; }
+#howto-card small { display: block; font-family: 'Patrick Hand', 'Segoe Print', cursive; font-size: 15px; background: rgba(255,255,255,.85); }
+body:not(.scr-screen-menu):not(.scr-screen-title) #howto-card { display: none; }
+.howto { max-width: 560px; max-height: 88vh; overflow-y: auto; }
+.howto .step { display: flex; gap: 14px; align-items: flex-start; background: #17110d; border-left: 5px solid #e0a93b; padding: 10px 12px; margin: 8px 0; }
+.howto .step:nth-of-type(2) { border-color: #3fb0f0; } .howto .step:nth-of-type(3) { border-color: #e0503d; } .howto .step:nth-of-type(4) { border-color: #6cc55a; } .howto .step:nth-of-type(5) { border-color: #f0c040; }
+.howto .ico { font-size: 40px; flex: none; filter: grayscale(1) brightness(1.6) contrast(1.1); }
+.howto .eq { margin-top: 6px; font-weight: 700; } .howto .eq span { background: #3d2f25; padding: 2px 8px; border: 2px solid #0b0806; }
+@media (max-width: 600px) { #howto-card { width: 78px; height: 106px; right: 12px; bottom: 12px; } #howto-card .q { font-size: 40px; margin-top: 6px; } .logo-fan { transform: scale(.85); } .container > h1 { padding-right: 140px; } }
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Barlow:wght@400;600;700&family=Permanent+Marker&family=Patrick+Hand&display=swap" rel="stylesheet">
@@ -440,25 +493,36 @@ input[type="text"], input[type="number"], select { border: 2px solid #0b0806; bo
 <div id="toast-stack"></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="ink"><feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.5"/></filter></svg>
 
+<div id="boot" onclick="this.remove()"><div class="boot-logo"><div class="boot-dd">DDba</div><div class="boot-prod">Productions</div></div></div>
+<div id="bg-cards" aria-hidden="true"></div>
+<div id="yt-holder-wrap" style="position:fixed;left:-9999px;top:0;width:2px;height:2px;overflow:hidden"><div id="yt-holder"></div></div>
 <div class="container" id="main-container">
-    <h1>Brawler P2P Multiplayer</h1>
-    <button id="mute-btn" onclick="toggleMute()">🔊</button>
+    <h1>The Card</h1>
+    <button id="mute-btn" onclick="toggleMute()" title="Geluid en muziek">🔊</button>
+    <button id="leave-btn" onclick="leaveGame()">🚪 Verlaten</button>
     <div id="admin-bar" style="display:none;margin:8px 0"></div>
 
+    <!-- 0. TITEL -->
+    <div id="screen-title" class="screen active">
+        <div class="logo-fan"><div class="logo-card lc1"><span>🛡️</span></div><div class="logo-card lc3"><span>⚡</span></div><div class="logo-card lc2"><span>⚔️</span></div></div>
+        <div class="big-title"><span class="c1">T</span><span class="c1">H</span><span class="c1">E</span> <span class="c2">C</span><span class="c3">A</span><span class="c4">R</span><span class="c5">D</span></div>
+        <p class="tagline">Verzamel kaarten. Gooi de dobbelsteen. Wees de laatste die overeind staat.</p>
+        <button class="btn-host start-btn" onclick="startGame()">▶ Start</button>
+        <p class="credit">🎵 Muziek: Kevin MacLeod (incompetech.com), CC BY</p>
+    </div>
+
     <!-- 1. HOOFDMENU -->
-    <div id="screen-menu" class="screen active">
-        <h2>Hoofdmenu</h2>
-        <p>Voer je naam in:</p>
-        <input type="text" id="username" placeholder="Jouw Naam">
-        <br><br>
-        <button class="menu-btn" onclick="createHost()">Host Een Nieuwe Game</button>
-        
-        <hr style="border-color: #4a3a2d;">
-        <h3>Join een Host:</h3>
-        <input type="text" id="join-code" placeholder="Voer Host Code in">
-        <button class="menu-btn" onclick="joinGame()">Join Game</button>
-        
-        <div id="menu-conn-status" class="conn-status"></div>
+    <div id="screen-menu" class="screen">
+        <div class="menu-panel">
+            <div class="menu-logo"><span class="c1">T</span><span class="c1">H</span><span class="c1">E</span> <span class="c2">C</span><span class="c3">A</span><span class="c4">R</span><span class="c5">D</span></div>
+            <label for="username">Jouw naam</label>
+            <input type="text" id="username" placeholder="Naam" maxlength="16">
+            <button class="btn-host" onclick="createHost()">🎴 Nieuw spel hosten</button>
+            <div class="menu-or"><span>of join een spel</span></div>
+            <div class="chatrow"><input type="text" id="join-code" placeholder="CODE" maxlength="14" style="text-transform:uppercase"><button class="btn-join" onclick="joinGame()">Join</button></div>
+            <div id="menu-conn-status" class="conn-status"></div>
+        </div>
+        <button id="howto-card" onclick="openHowTo()" title="Hoe werkt het spel?"><span class="q">?</span><small>Hoe werkt het?</small></button>
     </div>
 
     <!-- 2. LOBBY & INSTELLINGEN -->
@@ -477,6 +541,11 @@ input[type="text"], input[type="number"], select { border: 2px solid #0b0806; bo
         <div class="chatrow"><input type="text" id="chat-input" maxlength="200" placeholder="Typ een bericht..." onkeydown="if(event.key==='Enter')sendChat()" style="max-width:none;width:calc(100% - 100px)">
         <button onclick="sendChat()">Stuur</button></div>
         <div id="host-settings-area" class="settings-box" style="display:none;">
+        <div id="host-extras" style="margin-bottom:12px">
+            <div style="display:flex;gap:8px;flex-wrap:wrap"><button onclick="addBot()" style="margin:0">🤖 Bot toevoegen</button><button onclick="removeBots()" class="btn-kick" style="margin:0">Verwijder bots</button></div>
+            <div style="margin-top:10px">🎵 Muziek: <select id="song-select" onchange="hostSetSong(this.value)" style="width:auto;display:inline-block"></select></div>
+            <div class="chatrow"><input type="text" id="song-url" placeholder="Eigen YouTube-link (gebruik rechtenvrije muziek)"><button onclick="hostSongUrl()">Gebruik</button></div>
+        </div>
             <h3>⚙️ Game Instellingen</h3>
             <div class="settings-grid">
                 <div>
@@ -569,6 +638,18 @@ input[type="text"], input[type="number"], select { border: 2px solid #0b0806; bo
 </div>
 
 <button id="admin-fab" onclick="toggleAdminPanel()" style="display:none;position:fixed;right:0;top:38%;z-index:70;width:auto;writing-mode:vertical-rl;border-radius:10px 0 0 10px;background:#d9782d;padding:14px 8px;box-shadow:-2px 2px 8px rgba(0,0,0,.5);transition:right .2s">🛠️ ADMIN</button>
+<div id="howto-modal" class="modal" onclick="if(event.target === this) closeHowTo()">
+    <div class="modal-content howto">
+        <h2 style="margin-top:0">Hoe werkt het?</h2>
+        <div class="step"><span class="ico">🌐</span><div><b>1. Host of join</b><br>Eén speler host en deelt de code of link. De anderen vullen die code in. Geen vrienden? De host kan 🤖 bots toevoegen.</div></div>
+        <div class="step"><span class="ico">🃏</span><div><b>2. Kies kaarten</b><br>Elke kaart verandert je stats: <b>❤️ HP</b>, <b>🛡️ AC</b> (hoe moeilijk je te raken bent), <b>⚔️ DMG</b> (schade) en <b>🎯 ATK</b> (bonus om te raken).</div></div>
+        <div class="step"><span class="ico">🎲</span><div><b>3. Val aan</b><br>Gooi een d20 en tel je ATK erbij. Even hoog als de AC van je tegenstander of hoger = <b>raak!</b> Een 20 is een <b>crit</b> met dubbele schade.<div class="eq"><span>🎲 14</span> + <span>🎯 0</span> <b>≥</b> <span>🛡️ 12</span> → 💥</div></div></div>
+        <div class="step"><span class="ico">🔨</span><div><b>4. Zwaar of verdedigen</b><br>Een zware aanval doet 1,5x schade maar is lastiger. Verdedigen geeft je +4 AC tot je volgende beurt.</div></div>
+        <div class="step"><span class="ico">🏆</span><div><b>5. Win rondes</b><br>Wie als laatste overeind staat wint de ronde. Wie als eerste genoeg rondes wint, wint het spel. Elke ronde kan er een bijzondere regel gelden!</div></div>
+        <button onclick="closeHowTo()" style="margin-top:10px">Begrepen!</button>
+    </div>
+</div>
+
 <div id="admin-panel" style="display:none;position:fixed;top:0;right:0;bottom:0;width:min(380px,92vw);z-index:60;background:#2a2019;overflow-y:auto;padding:14px;box-shadow:-4px 0 16px rgba(0,0,0,.6);box-sizing:border-box"><div id="admin-panel-body"></div></div>
 
 <div id="player-modal" class="modal" onclick="if(event.target === this) closeModal()">
@@ -659,6 +740,8 @@ input[type="text"], input[type="number"], select { border: 2px solid #0b0806; bo
     function showScreen(id) {
         document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
         document.getElementById(id).classList.add('active');
+        [...document.body.classList].filter(c => c.startsWith('scr-')).forEach(c => document.body.classList.remove(c));
+        document.body.classList.add('scr-' + id);
     }
 
     function calculatePlayerStats(player) {
@@ -802,7 +885,7 @@ input[type="text"], input[type="number"], select { border: 2px solid #0b0806; bo
             }];
             
             document.getElementById('display-code').innerText = myId;
-            clearInterval(tickIv); tickIv = setInterval(hostTick, 1000);
+            clearInterval(tickIv); tickIv = setInterval(hostTick, 1000); clearInterval(botIv); botIv = setInterval(botAct, 1100);
             curHostCode = id;
             document.getElementById('host-start-btn').style.display = 'block';
             document.getElementById('host-settings-area').style.display = 'block';
@@ -820,7 +903,7 @@ input[type="text"], input[type="number"], select { border: 2px solid #0b0806; bo
         peer.on('connection', onHostConn);
     }
 
-    let migrating = false, migTries = 0, curHostCode = '', pingIv = 0, tickIv = 0;
+    let migrating = false, migTries = 0, curHostCode = '', pingIv = 0, tickIv = 0, botIv = 0;
 
     function onHostConn(conn) {
         lastSeen[conn.peer] = Date.now();
@@ -842,7 +925,7 @@ input[type="text"], input[type="number"], select { border: 2px solid #0b0806; bo
         isHost = true; migrating = false; reconnects = 0; hostConnections = []; lastSeen = {};
         if (peer) peer.destroy();
         if (gameState.phase === 'LOBBY' || gameState.phase === 'GAME_OVER') gameState.players = gameState.players.filter(p => p.name === myName);
-        else gameState.players.forEach(p => { if (p.name !== myName) p.left = true; });
+        else gameState.players.forEach(p => { if (p.name !== myName && !p.bot) p.left = true; });
         gameState.busy = false; timerKey = '';
         peer = new Peer(nc, getPeerOptions());
         peer.on('open', (id) => {
@@ -858,7 +941,7 @@ input[type="text"], input[type="number"], select { border: 2px solid #0b0806; bo
             document.getElementById('host-start-btn').style.display = 'block';
             document.getElementById('host-settings-area').style.display = 'block';
             document.getElementById('client-wait-msg').style.display = 'none';
-            clearInterval(tickIv); tickIv = setInterval(hostTick, 1000);
+            clearInterval(tickIv); tickIv = setInterval(hostTick, 1000); clearInterval(botIv); botIv = setInterval(botAct, 1100);
             addLog(`👑 ${myName} is de nieuwe host`);
             checkRoundEnd(false);
             broadcastState();
@@ -1122,10 +1205,11 @@ input[type="text"], input[type="number"], select { border: 2px solid #0b0806; bo
             });
 
             clientConn.on('data', (data) => {
+                if (data.type === 'HOSTLEFT') { rejected = true; migrate(); return; }
                 if (data.type === 'REJECT') { rejected = true; showScreen('screen-menu'); setConnStatus('menu-conn-status', '❌ ' + data.reason, 'error'); return; }
                 if (data.type === 'STATE_UPDATE') {
                     gameState = JSON.parse(JSON.stringify(data.state), (k, v) => typeof v !== 'string' ? v : (k === 't' ? v.replace(/[<>&]/g, '') : v.replace(/[<>&"'`\\]/g, '')));
-                    localDeadline = Date.now() + (gameState.timeLeft || 0) * 1000; renderAdminBar(); setTimeout(processEvents, 30);
+                    localDeadline = Date.now() + (gameState.timeLeft || 0) * 1000; if (gameState.music && gameState.music.id && gameState.music.id !== musicId) setSong(gameState.music.id); renderAdminBar(); setTimeout(processEvents, 30);
                     if (gameState.phase === 'LOBBY') {
                         showScreen('screen-lobby');
                         updateLobbyUI();
@@ -1377,13 +1461,110 @@ input[type="text"], input[type="number"], select { border: 2px solid #0b0806; bo
             o.stop(AC.currentTime + d);
         } catch (e) {}
     }
-    function toggleMute() { muted = !muted; document.getElementById('mute-btn').innerText = muted ? '🔇' : '🔊'; }
+    function toggleMute() { setTimeout(syncMusic, 0); muted = !muted; document.getElementById('mute-btn').innerText = muted ? '🔇' : '🔊'; }
     function hostReact(id, e) {
         let p = gameState.players.find(x => x.id === id), now = Date.now();
         if (!p || !['👏', '😂', '💀', '🔥', '😮', '❤️'].includes(e) || now - (p.lastReact || 0) < 600) return;
         p.lastReact = now; addEvent('react', p, { e }); broadcastState();
     }
     function sendReact(e) { if (isHost) hostReact(myId, e); else if (clientConn && clientConn.open) clientConn.send({ type: 'REACT', e }); }
+    // ---- leaving, bots, music
+    function leaveGame() {
+        if (!confirm(isHost ? 'Je verlaat het spel als host. De host-rol gaat naar een andere speler (bots blijven bij het spel). Doorgaan?' : 'Het spel verlaten?')) return;
+        rejected = true; migrating = false;
+        clearInterval(tickIv); clearInterval(botIv); clearInterval(pingIv);
+        let oldPeer = peer;
+        if (isHost) { hostConnections.forEach(c => { try { if (c.open) c.send({ type: 'HOSTLEFT' }); } catch (e) {} }); setTimeout(() => { try { oldPeer && oldPeer.destroy(); } catch (e) {} }, 500); }
+        else { try { clientConn && clientConn.close(); } catch (e) {} try { oldPeer && oldPeer.destroy(); } catch (e) {} }
+        isHost = false; hostConnections = []; lastSeen = {}; peer = null; clientConn = null; myId = ''; curHostCode = ''; evPrimed = false; reconnects = 0;
+        gameState = JSON.parse(INITIAL_STATE);
+        closeAdminPanel(); document.getElementById('admin-fab').style.display = 'none'; document.getElementById('admin-bar').style.display = 'none';
+        document.title = 'The Card';
+        showScreen('screen-menu');
+        setConnStatus('menu-conn-status', 'Je hebt het spel verlaten.', 'success');
+    }
+    const BOT_NAMES = ['Rex', 'Pixel', 'Nova', 'Blitz', 'Zed', 'Echo', 'Luna', 'Taco'];
+    function addBot() {
+        if (!isHost || (gameState.phase !== 'LOBBY' && gameState.phase !== 'INTERMISSION')) return;
+        if (gameState.players.length >= 8) return toast('Maximaal 8 spelers', 'bad');
+        let used = gameState.players.map(p => p.name), n = BOT_NAMES.find(x => !used.includes('🤖 ' + x)) || ('Bot' + Math.floor(Math.random() * 99));
+        gameState.players.push({ fresh: gameState.phase === 'INTERMISSION', bot: true, id: 'bot-' + Date.now() + Math.floor(Math.random() * 99), name: '🤖 ' + n, hp: gameState.settings.startHp, maxHp: gameState.settings.startHp, wins: 0, cards: [] });
+        broadcastState();
+    }
+    function removeBots() { if (!isHost || (gameState.phase !== 'LOBBY' && gameState.phase !== 'INTERMISSION')) return; gameState.players = gameState.players.filter(p => !p.bot); broadcastState(); }
+    function botAct() {
+        if (!isHost || gameState.paused) return;
+        if (gameState.phase === 'TURN' && !gameState.busy) {
+            let id = gameState.turnOrder[gameState.turnIndex], b = gameState.players.find(p => p.id === id);
+            if (!b || !b.bot || b.hp <= 0) return;
+            let foes = gameState.players.filter(p => p.hp > 0 && p.id !== id);
+            if (!foes.length) return;
+            if (b.hp <= 2 && Math.random() < 0.3) { performDefend(id); return; }
+            let best = null;
+            foes.forEach(f => ['normal', 'heavy'].forEach(m => {
+                let sc = hitChance(b, f, m === 'heavy') * (m === 'heavy' ? 1.5 : 1) * (1 + 1 / Math.max(1, f.hp)) + Math.random() * 8;
+                if (!best || sc > best.sc) best = { f, m, sc };
+            }));
+            performAttack(id, best.f.id, best.m);
+            if (Math.random() < 0.25) hostReact(id, ['🔥', '😂', '😮', '👏'][Math.floor(Math.random() * 4)]);
+        } else if (gameState.phase === 'CARD_PICK') {
+            let id = gameState.cardPickQueue[gameState.pickerIndex], b = gameState.players.find(p => p.id === id), ch = gameState.cardChoicesMap[id];
+            if (!b || !b.bot || !ch || !ch.length) return;
+            const W = { hp: 1, def: 1.5, dmg: 2.5, atk: 1.5 };
+            let score = c => { let s = Math.random() * 2; for (let k in c.buffs) s += c.buffs[k] * (W[k] || 1); for (let k in c.debuffs) s += c.debuffs[k] * (W[k] || 1); for (let k in c.mults) s += (c.mults[k] - 1) * 6; return s; };
+            let pick = ch.map(c => ({ c, s: score(c) })).sort((a, z) => z.s - a.s)[0].c;
+            gainCard(b, pick); advanceCardPick();
+        }
+    }
+
+    const SONGS = [{ id: 'gkv1tbXaIj4', name: 'Monkeys Spinning Monkeys – Kevin MacLeod' }, { id: '6hBDh3dRvLc', name: 'Fluffing a Duck – Kevin MacLeod' }, { id: 'synth', name: 'Ingebouwde muziek (origineel)' }];
+    let ytPlayer = null, ytReady = false, ytLoading = false, musicId = SONGS[0].id, musicOn = false, loadedId = '', synthIv = 0, synthStep = 0;
+    function loadYT() {
+        if (ytLoading) return; ytLoading = true;
+        window.onYouTubeIframeAPIReady = () => {
+            ytPlayer = new YT.Player('yt-holder', { width: '2', height: '2', playerVars: { controls: 0, disablekb: 1, playsinline: 1, rel: 0 },
+                events: { onReady: () => { ytReady = true; try { ytPlayer.setVolume(35); } catch (e) {} syncMusic(); },
+                    onStateChange: e => { if (e.data === 0 && musicId !== 'synth') try { ytPlayer.playVideo(); } catch (x) {} },
+                    onError: () => { toast('Dit nummer kan hier niet worden afgespeeld: ingebouwde muziek aan'); musicFallback(); } } });
+        };
+        let s = document.createElement('script'); s.src = 'https://www.youtube.com/iframe_api'; s.onerror = () => musicFallback(); document.head.appendChild(s);
+    }
+    function startSynth() {
+        stopSynth();
+        const N = [261.6, 329.6, 392, 523.3, 392, 329.6, 293.7, 349.2, 440, 587.3, 440, 349.2], B = [130.8, 130.8, 174.6, 174.6, 146.8, 146.8, 196, 196];
+        synthStep = 0;
+        synthIv = setInterval(() => { let i = synthStep++; beep(N[i % N.length], 0.18, 'square', 0.015); if (i % 2 === 0) beep(B[(i / 2 | 0) % B.length], 0.34, 'triangle', 0.025); }, 230);
+    }
+    function stopSynth() { clearInterval(synthIv); synthIv = 0; }
+    function syncMusic() {
+        if (!musicOn) return;
+        if (muted) { try { ytReady && ytPlayer.pauseVideo(); } catch (e) {} stopSynth(); return; }
+        if (musicId === 'synth') { try { ytReady && ytPlayer.pauseVideo(); } catch (e) {} if (!synthIv) startSynth(); return; }
+        stopSynth();
+        if (!ytReady) { loadYT(); return; }
+        try { if (loadedId !== musicId) { loadedId = musicId; ytPlayer.loadVideoById(musicId); } else ytPlayer.playVideo(); } catch (e) {}
+    }
+    function musicFallback() { musicId = 'synth'; syncMusic(); }
+    function setSong(id) { if (!/^[A-Za-z0-9_-]{4,12}$/.test(id)) return; musicId = id; syncMusic(); let s = document.getElementById('song-select'); if (s && [...s.options].some(o => o.value === id)) s.value = id; }
+    function hostSetSong(id) {
+        if (!isHost) return;
+        let s = SONGS.find(x => x.id === id), name = s ? s.name : 'Eigen nummer';
+        gameState.music = { id, name }; setSong(id);
+        addEvent('global', null, { text: 'Muziek: ' + name }); broadcastState();
+    }
+    function hostSongUrl() {
+        let v = document.getElementById('song-url').value.trim(), m = v.match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([A-Za-z0-9_-]{11})/) || v.match(/^([A-Za-z0-9_-]{11})$/);
+        if (!m) return toast('Geen geldige YouTube-link', 'bad');
+        let sel = document.getElementById('song-select'); if (![...sel.options].some(o => o.value === m[1])) sel.add(new Option('Eigen link', m[1]));
+        sel.value = m[1]; hostSetSong(m[1]); document.getElementById('song-url').value = '';
+    }
+    function startGame() {  // title screen -> menu (the click also unlocks audio)
+        try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); AC.resume(); } catch (e) {}
+        musicOn = true; syncMusic();
+        showScreen('screen-menu');
+    }
+    function openHowTo() { document.getElementById('howto-modal').style.display = 'flex'; }
+    function closeHowTo() { document.getElementById('howto-modal').style.display = 'none'; }
     function copyLink() {
         let url = location.href.split(/[?#]/)[0] + '?join=' + curHostCode;
         try { navigator.clipboard.writeText(url); toast('Link gekopieerd!'); } catch (e) { prompt('Kopieer deze link:', url); }
@@ -1405,7 +1586,7 @@ input[type="text"], input[type="number"], select { border: 2px solid #0b0806; bo
     }
     function turnNotify(id) {
         let mine = gameState.phase === 'TURN' && id === myId;
-        document.title = mine ? '🎯 Jouw beurt! – Brawler' : 'Brawler P2P Multiplayer';
+        document.title = mine ? '🎯 Jouw beurt! – The Card' : 'The Card';
         let key = gameState.turnIndex + ':' + (gameState.lastRoll ? gameState.lastRoll.id : 0);
         if (mine && key !== lastTurnKey) { lastTurnKey = key; beep(520, 0.15, 'triangle', 0.08); setTimeout(() => beep(780, 0.2, 'triangle', 0.08), 140); }
         if (gameState.phase !== 'GAME_OVER') overPlayed = false;
@@ -1530,7 +1711,7 @@ input[type="text"], input[type="number"], select { border: 2px solid #0b0806; bo
         const actionArea = document.getElementById('game-action-area');
 
         if (gameState.phase === 'INTERMISSION') {
-            actionArea.innerHTML = `<div class="intermission"><h3>⏸️ Pauze tussen de rondes</h3><p>Nieuwe spelers kunnen nu nog meedoen met deze code:</p><div class="bigcode">${curHostCode}</div><button onclick="copyLink()">📋 Kopieer uitnodigingslink</button>`
+            actionArea.innerHTML = `<div class="intermission"><h3>⏸️ Pauze tussen de rondes</h3><p>Nieuwe spelers kunnen nu nog meedoen met deze code:</p><div class="bigcode">${curHostCode}</div>${isHost ? '<button onclick="addBot()">🤖 Bot toevoegen</button> ' : ''}<button onclick="copyLink()">📋 Kopieer uitnodigingslink</button>`
                 + (isHost ? `<div><button class="menu-btn" onclick="hostContinue()">▶ Doorgaan naar de volgende ronde</button></div>` : '<p>Wachten tot de host doorgaat...</p>') + '</div>';
         } else if (gameState.phase === 'CARD_PICK') {
             let activePickerId = gameState.cardPickQueue[gameState.pickerIndex];
@@ -1854,7 +2035,18 @@ document.addEventListener('pointerdown', () => { try { AC = AC || new (window.Au
         if (!el) return;
         el.innerText = (gameState.timeLeft > 0 && (gameState.phase === 'TURN' || gameState.phase === 'CARD_PICK')) ? '⏱️ ' + Math.max(0, Math.ceil((localDeadline - Date.now()) / 1000)) + 's' : '';
     }, 500);
+const INITIAL_STATE = JSON.stringify(gameState);
+    (function () {
+        let sel = document.getElementById('song-select'); sel.innerHTML = SONGS.map(s => `<option value="${s.id}">${s.name}</option>`).join('');
+        let bg = document.getElementById('bg-cards'), ic = ['⚔️', '🛡️', '🎯', '❤️', '⚡', '🔨', '🏹', '🎲', '🪓', '👑'], cols = ['#8c8c8c', '#6cc55a', '#3fb0f0', '#e8b53a', '#d8302c'];
+        for (let i = 0; i < 18; i++) {
+            let d = document.createElement('div'); d.className = 'bgc';
+            d.style.cssText = `left:${Math.random() * 96}%;--m:${cols[i % 5]};animation-duration:${16 + Math.random() * 18}s;animation-delay:${-Math.random() * 30}s;--r0:${(Math.random() * 60 - 30) | 0}deg;--r1:${(Math.random() * 120 - 60) | 0}deg`;
+            d.innerHTML = '<span>' + ic[i % ic.length] + '</span>'; bg.appendChild(d);
+        }
+        showScreen('screen-title');
+        setTimeout(() => { let b = document.getElementById('boot'); if (b) b.remove(); }, 3600);
+    })();
 </script>
 </body>
 </html>
-
