@@ -485,6 +485,80 @@ body:not(.scr-screen-menu):not(.scr-screen-title) #howto-card { display: none; }
 .howto .ico { font-size: 40px; flex: none; filter: grayscale(1) brightness(1.6) contrast(1.1); }
 .howto .eq { margin-top: 6px; font-weight: 700; } .howto .eq span { background: #3d2f25; padding: 2px 8px; border: 2px solid #0b0806; }
 @media (max-width: 600px) { #howto-card { width: 78px; height: 106px; right: 12px; bottom: 12px; } #howto-card .q { font-size: 40px; margin-top: 6px; } .logo-fan { transform: scale(.85); } .container > h1 { padding-right: 140px; } }
+
+/* ===== left-aligned layout ===== */
+.container { margin: 18px auto 18px 24px !important; width: min(1240px, calc(100% - 48px)) !important; max-width: none !important; background: rgba(34, 25, 19, .88); }
+body.scr-screen-menu .container, body.scr-screen-title .container { width: min(500px, calc(100% - 32px)) !important; }
+#screen-menu, #screen-lobby { max-width: none; margin: 0; }
+#screen-title.active, #screen-menu.active { align-items: flex-start; text-align: left; justify-content: center; min-height: 88vh; }
+.menu-panel { margin: 0; } .tagline { margin-left: 0; max-width: 420px; }
+.mobile-logo { display: none; }
+#mute-btn, #bg-btn { position: fixed; top: 10px; z-index: 90; margin: 0; padding: 6px 10px; min-height: 36px; }
+#mute-btn { right: 10px; } #bg-btn { right: 58px; background: #3d2f25; }
+#leave-btn { right: 12px; }
+#menu-art { position: fixed; right: 5vw; top: 50%; transform: translateY(-50%); width: min(44vw, 620px); text-align: center; pointer-events: none; z-index: 1; }
+body:not(.scr-screen-menu):not(.scr-screen-title) #menu-art { display: none; }
+#menu-art .big-title { font-size: clamp(60px, 8vw, 120px); } #menu-art .logo-fan { margin: 0 auto 6px; }
+.lineup { display: flex; justify-content: center; align-items: flex-end; gap: 10px; margin-top: 22px; }
+.lineup > div { animation: bob 2.4s ease-in-out infinite; } .lineup svg { filter: drop-shadow(3px 3px 0 rgba(0,0,0,.45)); }
+@keyframes bob { 50% { transform: translateY(-9px); } }
+@media (max-width: 1000px) { #menu-art { display: none !important; } .mobile-logo { display: block; } .menu-panel .menu-logo { display: block; } }
+/* ===== backgrounds ===== */
+:root {
+  --bg-night: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 300' preserveAspectRatio='none'><path d='M0 300V190Q150 120 330 170T700 150T1050 130T1200 170V300Z' fill='%23161233'/><path d='M0 300V240Q200 190 420 230T820 215T1200 235V300Z' fill='%230d0a22'/></svg>") bottom / 100% 32% no-repeat,
+    radial-gradient(circle at 80% 16%, #fff6d0 0 26px, rgba(255,246,208,.22) 27px 70px, transparent 72px),
+    radial-gradient(1.5px 1.5px at 20px 30px, #fff, transparent) 0 0 / 170px 130px, radial-gradient(1px 1px at 70px 90px, #dfe8ff, transparent) 0 0 / 230px 170px, radial-gradient(2px 2px at 120px 50px, #fff, transparent) 0 0 / 310px 210px,
+    linear-gradient(#070b24, #1a2858 55%, #3a2f5c 85%, #593a4b);
+  --bg-tavern: radial-gradient(ellipse at 22% 35%, rgba(255,170,70,.24), transparent 52%), radial-gradient(ellipse at 50% 50%, transparent 35%, rgba(0,0,0,.65) 100%), repeating-linear-gradient(90deg, rgba(0,0,0,.28) 0 3px, transparent 3px 150px), repeating-linear-gradient(0deg, rgba(255,255,255,.035) 0 1px, transparent 1px 6px), linear-gradient(#4a3322, #2d1f16);
+  --bg-arena: radial-gradient(circle at 4% 22%, rgba(255,150,50,.45), transparent 15%), radial-gradient(circle at 96% 22%, rgba(255,150,50,.45), transparent 15%), radial-gradient(circle at 4% 80%, rgba(255,150,50,.35), transparent 13%), radial-gradient(circle at 96% 80%, rgba(255,150,50,.35), transparent 13%), radial-gradient(ellipse at 60% 60%, #cfae78 0, #b48b55 30%, #7b5b38 52%, #35261b 80%), repeating-linear-gradient(45deg, rgba(0,0,0,.05) 0 2px, transparent 2px 9px);
+  --bg-felt: radial-gradient(ellipse at 50% 40%, #2f8a58, #17492f 70%, #0f321f), repeating-radial-gradient(circle at 50% 50%, rgba(255,255,255,.035) 0 2px, transparent 2px 7px);
+}
+body { background-attachment: fixed; }
+body.scr-screen-title, body.scr-screen-menu { background: var(--bg-night); background-attachment: fixed; }
+body.scr-screen-lobby { background: var(--bg-tavern); background-attachment: fixed; }
+body.scr-screen-game { background: var(--bg-arena); background-attachment: fixed; }
+body.bgo-night { background: var(--bg-night) !important; background-attachment: fixed !important; } body.bgo-tavern { background: var(--bg-tavern) !important; background-attachment: fixed !important; }
+body.bgo-arena { background: var(--bg-arena) !important; background-attachment: fixed !important; } body.bgo-felt { background: var(--bg-felt) !important; background-attachment: fixed !important; }
+.bgc { opacity: .35; }
+/* ===== avatars ===== */
+.avatar { display: block; margin: 0 auto; overflow: visible; }
+.avatar-wrap { display: flex; justify-content: center; margin: 8px 0 4px; min-height: 92px; }
+.player-card.active-turn .avatar { animation: avBounce .7s ease-in-out infinite alternate; }
+.player-card.dead .avatar { filter: grayscale(1); transform: rotate(-14deg); opacity: .7; }
+@keyframes avBounce { to { transform: translateY(-6px); } }
+.lob-av { display: flex; justify-content: center; margin-bottom: 4px; } .acbonus { color: #7fd1c4; font-weight: 700; }
+.pc-actions small { display: block; font-weight: 400; font-size: 11px; opacity: .85; text-transform: none; letter-spacing: 0; }
+.stat-boxes-group { grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)) !important; }
+.avatar-row { display: flex; gap: 12px; align-items: flex-end; margin-bottom: 10px; } .avatar-row > div:last-child input { margin-bottom: 0; }
+.avatar-btn { cursor: pointer; width: 88px; height: 106px; background: #17110d; border: 2px solid #0b0806; display: flex; align-items: center; justify-content: center; flex: none; }
+.btn-avatar { background: #7a4a6d; margin-bottom: 10px !important; } .btn-avatar:hover { background: #8d5a7e; }
+.swatch { width: 32px; height: 32px; padding: 0; margin: 3px; border: 3px solid #0b0806; box-shadow: none; min-height: 0; } .swatch.sel { outline: 3px solid #e0a93b; }
+.optbtn { width: 60px; height: 56px; padding: 2px; margin: 3px; background: #17110d; min-height: 0; box-shadow: none; } .optbtn.sel { outline: 3px solid #e0a93b; }
+.av-edit { display: flex; gap: 18px; flex-wrap: wrap; align-items: flex-start; } .av-prev { background: #17110d; border: 2px solid #0b0806; padding: 12px; }
+.av-opts b { display: block; margin: 8px 0 2px; color: #e0a93b; } .av-opts .row { display: flex; flex-wrap: wrap; }
+body.scr-screen-game #bg-cards, body.scr-screen-lobby #bg-cards { display: none; }
+#avatar-editor { max-height: 92vh; overflow-y: auto; }
+.av-prev svg { height: 170px; width: auto; }
+.avatar.head { overflow: hidden; }
+
+/* ===== avatar v2 ===== */
+.avatar .av-eyes { transform-box: fill-box; transform-origin: center; animation: blink 4.6s infinite; }
+@keyframes blink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(.12); } }
+.avatar { filter: drop-shadow(0 3px 0 rgba(0,0,0,.25)); } .avatar.clip { overflow: hidden; } .avatar:not(.clip) { overflow: visible; }
+.swatch { border-radius: 50%; width: 36px; height: 36px; margin: 3px; }
+.optbtn { width: 78px; height: 98px; padding: 4px 2px; margin: 3px; display: inline-flex; flex-direction: column; align-items: center; justify-content: space-between; background: linear-gradient(#f6ecd2, #e2d2a8); color: #1d140e; border: 2px solid #0b0806; }
+.optbtn:hover { background: linear-gradient(#fff6dc, #ead9ae); } .optbtn small { font-family: 'Patrick Hand', 'Segoe Print', cursive; font-size: 13px; text-transform: none; letter-spacing: 0; line-height: 1; }
+.optbtn.sel { outline: 3px solid #e0a93b; transform: translateY(-3px) rotate(-1.5deg); }
+.av-tabs { display: flex; gap: 6px; margin-bottom: 4px; } .av-tabs button { margin: 0; background: #3d2f25; flex: 1; } .av-tabs button.sel { background: #e0a93b; color: #111; }
+.av-prev { width: 200px; text-align: center; background: radial-gradient(circle at 50% 35%, #4a3a2c, #17110d 75%); } .av-foot { margin-top: 12px; display: flex; gap: 8px; } .av-opts { flex: 1; min-width: 260px; }
+#avatar-editor { width: min(760px, 94vw); }
+
+/* ===== pixel avatars ===== */
+.avatar { filter: none !important; image-rendering: pixelated; } .avatar-wrap { min-height: 126px; }
+.avatar.pix .av-eyes { transform-box: fill-box; transform-origin: center; }
+.avatar-btn { width: 108px; height: 146px; } .optbtn { width: 100px; height: auto; gap: 2px; }
+.av-prev { width: 230px; }
+.avatar-wrap { min-height: 135px; } .optbtn { width: 104px; }
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Barlow:wght@400;600;700&family=Permanent+Marker&family=Patrick+Hand&display=swap" rel="stylesheet">
@@ -495,61 +569,65 @@ body:not(.scr-screen-menu):not(.scr-screen-title) #howto-card { display: none; }
 
 <div id="boot" onclick="this.remove()"><div class="boot-logo"><div class="boot-dd">DDba</div><div class="boot-prod">Productions</div></div></div>
 <div id="bg-cards" aria-hidden="true"></div>
+<div id="menu-art" aria-hidden="true"><div class="logo-fan"><div class="logo-card lc1"><span>🛡️</span></div><div class="logo-card lc3"><span>⚡</span></div><div class="logo-card lc2"><span>⚔️</span></div></div><div class="big-title"><span class="c1">T</span><span class="c1">H</span><span class="c1">E</span> <span class="c2">C</span><span class="c3">A</span><span class="c4">R</span><span class="c5">D</span></div><div id="menu-lineup" class="lineup"></div></div>
 <div id="yt-holder-wrap" style="position:fixed;left:-9999px;top:0;width:2px;height:2px;overflow:hidden"><div id="yt-holder"></div></div>
 <div class="container" id="main-container">
     <h1>The Card</h1>
-    <button id="mute-btn" onclick="toggleMute()" title="Geluid en muziek">🔊</button>
-    <button id="leave-btn" onclick="leaveGame()">🚪 Verlaten</button>
+    <button id="mute-btn" onclick="toggleMute()" title="Sound and music">🔊</button>
+    <button id="bg-btn" onclick="cycleBg()" title="Change background">🖼️</button>
+    <button id="leave-btn" onclick="leaveGame()">🚪 Leave</button>
     <div id="admin-bar" style="display:none;margin:8px 0"></div>
 
-    <!-- 0. TITEL -->
+    <!-- 0. TITLE -->
     <div id="screen-title" class="screen active">
-        <div class="logo-fan"><div class="logo-card lc1"><span>🛡️</span></div><div class="logo-card lc3"><span>⚡</span></div><div class="logo-card lc2"><span>⚔️</span></div></div>
-        <div class="big-title"><span class="c1">T</span><span class="c1">H</span><span class="c1">E</span> <span class="c2">C</span><span class="c3">A</span><span class="c4">R</span><span class="c5">D</span></div>
-        <p class="tagline">Verzamel kaarten. Gooi de dobbelsteen. Wees de laatste die overeind staat.</p>
+        <div class="menu-logo mobile-logo"><span class="c1">T</span><span class="c1">H</span><span class="c1">E</span> <span class="c2">C</span><span class="c3">A</span><span class="c4">R</span><span class="c5">D</span></div>
+        <p class="tagline">Collect cards. Roll the dice. Be the last one standing.</p>
         <button class="btn-host start-btn" onclick="startGame()">▶ Start</button>
-        <p class="credit">🎵 Muziek: Kevin MacLeod (incompetech.com), CC BY</p>
+        <p class="credit">🎵 Music: Kevin MacLeod (incompetech.com), CC BY</p>
     </div>
 
-    <!-- 1. HOOFDMENU -->
+    <!-- 1. MAIN MENU -->
     <div id="screen-menu" class="screen">
         <div class="menu-panel">
-            <div class="menu-logo"><span class="c1">T</span><span class="c1">H</span><span class="c1">E</span> <span class="c2">C</span><span class="c3">A</span><span class="c4">R</span><span class="c5">D</span></div>
-            <label for="username">Jouw naam</label>
-            <input type="text" id="username" placeholder="Naam" maxlength="16">
-            <button class="btn-host" onclick="createHost()">🎴 Nieuw spel hosten</button>
-            <div class="menu-or"><span>of join een spel</span></div>
+            <div class="menu-logo mobile-logo"><span class="c1">T</span><span class="c1">H</span><span class="c1">E</span> <span class="c2">C</span><span class="c3">A</span><span class="c4">R</span><span class="c5">D</span></div>
+            <div class="avatar-row">
+                <div id="menu-avatar" class="avatar-btn" onclick="openAvatarEditor()" title="Customize your avatar"></div>
+                <div style="flex:1"><label for="username">Your name</label><input type="text" id="username" placeholder="Name" maxlength="16"></div>
+            </div>
+            <button class="btn-avatar" onclick="openAvatarEditor()">🎨 Customize avatar</button>
+            <button class="btn-host" onclick="createHost()">🎴 Host a new game</button>
+            <div class="menu-or"><span>or join a game</span></div>
             <div class="chatrow"><input type="text" id="join-code" placeholder="CODE" maxlength="14" style="text-transform:uppercase"><button class="btn-join" onclick="joinGame()">Join</button></div>
             <div id="menu-conn-status" class="conn-status"></div>
         </div>
-        <button id="howto-card" onclick="openHowTo()" title="Hoe werkt het spel?"><span class="q">?</span><small>Hoe werkt het?</small></button>
+        <button id="howto-card" onclick="openHowTo()" title="How does the game work?"><span class="q">?</span><small>How to play</small></button>
     </div>
 
     <!-- 2. LOBBY & INSTELLINGEN -->
     <div id="screen-lobby" class="screen">
         <h2>Lobby Code: <span id="display-code" style="color:#e0a93b;"></span></h2>
-        <p>Deel deze code met je vrienden om ze te laten joinen.</p>
-        <button onclick="copyLink()">📋 Kopieer uitnodigingslink</button>
+        <p>Share this code with your friends so they can join.</p>
+        <button onclick="copyLink()">📋 Copy invite link</button> <button onclick="openAvatarEditor()" style="background:#7a4a6d">🎨 Customize avatar</button>
         
         <div id="lobby-conn-status" class="conn-status"></div>
 
-        <h3>Spelers in Lobby:</h3>
+        <h3>Players in Lobby:</h3>
         <div id="lobby-players" style="display:flex; gap:10px; flex-wrap:wrap;"></div>
 
         <h3>💬 Lobby chat</h3>
         <div id="chat-log" style="background:#17110d;border-radius:8px;padding:10px;height:140px;overflow-y:auto;font-size:14px;margin-bottom:6px"></div>
-        <div class="chatrow"><input type="text" id="chat-input" maxlength="200" placeholder="Typ een bericht..." onkeydown="if(event.key==='Enter')sendChat()" style="max-width:none;width:calc(100% - 100px)">
-        <button onclick="sendChat()">Stuur</button></div>
+        <div class="chatrow"><input type="text" id="chat-input" maxlength="200" placeholder="Type a message..." onkeydown="if(event.key==='Enter')sendChat()" style="max-width:none;width:calc(100% - 100px)">
+        <button onclick="sendChat()">Send</button></div>
         <div id="host-settings-area" class="settings-box" style="display:none;">
         <div id="host-extras" style="margin-bottom:12px">
-            <div style="display:flex;gap:8px;flex-wrap:wrap"><button onclick="addBot()" style="margin:0">🤖 Bot toevoegen</button><button onclick="removeBots()" class="btn-kick" style="margin:0">Verwijder bots</button></div>
-            <div style="margin-top:10px">🎵 Muziek: <select id="song-select" onchange="hostSetSong(this.value)" style="width:auto;display:inline-block"></select></div>
-            <div class="chatrow"><input type="text" id="song-url" placeholder="Eigen YouTube-link (gebruik rechtenvrije muziek)"><button onclick="hostSongUrl()">Gebruik</button></div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap"><button onclick="addBot()" style="margin:0">🤖 Add bot</button><button onclick="removeBots()" class="btn-kick" style="margin:0">Remove bots</button></div>
+            <div style="margin-top:10px">🎵 Music: <select id="song-select" onchange="hostSetSong(this.value)" style="width:auto;display:inline-block"></select></div>
+            <div class="chatrow"><input type="text" id="song-url" placeholder="Your own YouTube link (use copyright-free music)"><button onclick="hostSongUrl()">Use</button></div>
         </div>
-            <h3>⚙️ Game Instellingen</h3>
+            <h3>⚙️ Game Settings</h3>
             <div class="settings-grid">
                 <div>
-                    <label>Aantal Wins tot Winst:</label>
+                    <label>Wins needed to win:</label>
                     <input type="number" id="setting-target-wins" value="5" min="1" max="50" onchange="updateSettings()">
                 </div>
                 <div>
@@ -561,19 +639,19 @@ body:not(.scr-screen-menu):not(.scr-screen-title) #howto-card { display: none; }
                     <input type="number" id="setting-start-def" value="10" min="1" max="99" onchange="updateSettings()">
                 </div>
                 <div>
-                    <label>Wie kiest kaarten na ronde?</label>
+                    <label>Who picks cards after a round?</label>
                     <select id="setting-card-rule" onchange="updateSettings()">
-                        <option value="losers" selected>Alleen Verliezers</option>
-                        <option value="all">Alle Spelers</option>
-                        <option value="winner">Alleen Winnaar</option>
+                        <option value="losers" selected>Losers only</option>
+                        <option value="all">All players</option>
+                        <option value="winner">Winner only</option>
                     </select>
                 </div>
                 <div>
-                    <label>Aantal Kaartopties per Keuze:</label>
+                    <label>Card choices per pick:</label>
                     <input type="number" id="setting-card-count" value="3" min="1" max="6" onchange="updateSettings()">
                 </div>
                 <div>
-                    <label>Beurt/kies-timer (sec, 0 = uit):</label><input type="number" id="setting-turn-time" value="30" min="0" max="300" onchange="updateSettings()"><label style="margin-top:8px">Rol Animatietijd (ms):</label>
+                    <label>Turn/pick timer (sec, 0 = off):</label><input type="number" id="setting-turn-time" value="30" min="0" max="300" onchange="updateSettings()"><label style="margin-top:8px">Roll animation time (ms):</label>
                     <input type="number" id="setting-roll-speed" value="600" min="100" max="3000" step="100" onchange="updateSettings()">
                 </div>
             </div>
@@ -583,7 +661,7 @@ body:not(.scr-screen-menu):not(.scr-screen-title) #howto-card { display: none; }
         <div id="host-start-btn" style="display:none;">
             <button class="menu-btn" onclick="hostStartGame()">Start Game!</button>
         </div>
-        <p id="client-wait-msg" style="display:none;">Wachten tot de host het spel start...</p>
+        <p id="client-wait-msg" style="display:none;">Waiting for the host to start the game...</p>
     </div>
 
     <!-- 3. GAME SCHERM MET SIDEBAR -->
@@ -592,22 +670,23 @@ body:not(.scr-screen-menu):not(.scr-screen-title) #howto-card { display: none; }
 
         <div class="stats-dashboard">
             <div class="stats-dashboard-title">
-                <h3 style="margin:0;"><span id="my-name-display">Speler</span> (Wins: <span id="my-wins">0</span>/<span id="target-wins-display">5</span>)</h3>
+                <h3 style="margin:0;"><span id="my-name-display">Player</span> (Wins: <span id="my-wins">0</span>/<span id="target-wins-display">5</span>)</h3>
             </div>
             <div class="stat-boxes-group">
                 <div class="stat-box">❤️ HP: <span id="my-hp">5</span>/<span id="my-max-hp">5</span></div>
                 <div class="stat-box">🛡️ AC: <span id="my-def">10</span></div>
                 <div class="stat-box">⚔️ DMG: <span id="my-dmg">1</span></div>
                 <div class="stat-box">🎯 ATK: <span id="my-atk">+0</span></div>
+                <div class="stat-box" title="Every miss gives +1 to your next rolls. It resets when you hit.">🍀 Luck: <span id="my-luck">+0</span></div>
             </div>
         </div>
 
         <div class="game-layout">
             <div class="game-main">
-                <div class="status-banner" id="status-banner">Wachten op actie...</div>
+                <div class="status-banner" id="status-banner">Waiting for action...</div>
                 <div id="timer-badge" style="text-align:right;font-weight:bold;color:#e0a93b;min-height:20px"></div>
 
-                <p><strong>Spelers overzicht (Klik voor details):</strong></p>
+                <p><strong>Players (click for details):</strong></p>
                 <div id="game-players-list" class="players-grid"></div>
                 
                 <div class="dice-container" id="dice-area" style="display:none;">
@@ -619,18 +698,18 @@ body:not(.scr-screen-menu):not(.scr-screen-title) #howto-card { display: none; }
                 <hr style="border-color: #4a3a2d;">
 
                 <div id="game-action-area">
-                    <h3>Wachten op het spel...</h3>
+                    <h3>Waiting for the game...</h3>
                 </div>
             </div>
 
             <div class="side-col"><div id="turn-sidebar" class="turn-sidebar" style="display:none;">
-                <h4>🎲 Beurtvolgorde</h4>
+                <h4>🎲 Turn order</h4>
                 <div class="turn-sidebar-list" id="turn-sidebar-list"></div>
             </div>
 <details style="margin:8px 0"><summary style="cursor:pointer;color:#e0a93b">💬 Chat</summary>
                     <div id="chat-log-g" style="background:#17110d;border-radius:8px;padding:8px;height:110px;overflow-y:auto;font-size:14px;margin:6px 0"></div>
-                    <div class="chatrow"><input type="text" id="chat-input-g" maxlength="200" placeholder="Bericht..." onkeydown="if(event.key==='Enter')sendChat('-g')" style="max-width:none;width:calc(100% - 100px)">
-                    <button onclick="sendChat('-g')">Stuur</button></div></details>
+                    <div class="chatrow"><input type="text" id="chat-input-g" maxlength="200" placeholder="Message..." onkeydown="if(event.key==='Enter')sendChat('-g')" style="max-width:none;width:calc(100% - 100px)">
+                    <button onclick="sendChat('-g')">Send</button></div></details>
                 <div id="combat-log" class="combat-log"></div>
                 <div class="reactbar"><button onclick="sendReact('👏')">👏</button><button onclick="sendReact('😂')">😂</button><button onclick="sendReact('💀')">💀</button><button onclick="sendReact('🔥')">🔥</button><button onclick="sendReact('😮')">😮</button><button onclick="sendReact('❤️')">❤️</button></div></div>
         </div>
@@ -638,14 +717,16 @@ body:not(.scr-screen-menu):not(.scr-screen-title) #howto-card { display: none; }
 </div>
 
 <button id="admin-fab" onclick="toggleAdminPanel()" style="display:none;position:fixed;right:0;top:38%;z-index:70;width:auto;writing-mode:vertical-rl;border-radius:10px 0 0 10px;background:#d9782d;padding:14px 8px;box-shadow:-2px 2px 8px rgba(0,0,0,.5);transition:right .2s">🛠️ ADMIN</button>
+<div id="avatar-modal" class="modal" onclick="if(event.target === this) closeAvatarEditor()"><div class="modal-content" id="avatar-editor"></div></div>
+
 <div id="howto-modal" class="modal" onclick="if(event.target === this) closeHowTo()">
     <div class="modal-content howto">
-        <h2 style="margin-top:0">Hoe werkt het?</h2>
-        <div class="step"><span class="ico">🌐</span><div><b>1. Host of join</b><br>Eén speler host en deelt de code of link. De anderen vullen die code in. Geen vrienden? De host kan 🤖 bots toevoegen.</div></div>
-        <div class="step"><span class="ico">🃏</span><div><b>2. Kies kaarten</b><br>Elke kaart verandert je stats: <b>❤️ HP</b>, <b>🛡️ AC</b> (hoe moeilijk je te raken bent), <b>⚔️ DMG</b> (schade) en <b>🎯 ATK</b> (bonus om te raken).</div></div>
-        <div class="step"><span class="ico">🎲</span><div><b>3. Val aan</b><br>Gooi een d20 en tel je ATK erbij. Even hoog als de AC van je tegenstander of hoger = <b>raak!</b> Een 20 is een <b>crit</b> met dubbele schade.<div class="eq"><span>🎲 14</span> + <span>🎯 0</span> <b>≥</b> <span>🛡️ 12</span> → 💥</div></div></div>
-        <div class="step"><span class="ico">🔨</span><div><b>4. Zwaar of verdedigen</b><br>Een zware aanval doet 1,5x schade maar is lastiger. Verdedigen geeft je +4 AC tot je volgende beurt.</div></div>
-        <div class="step"><span class="ico">🏆</span><div><b>5. Win rondes</b><br>Wie als laatste overeind staat wint de ronde. Wie als eerste genoeg rondes wint, wint het spel. Elke ronde kan er een bijzondere regel gelden!</div></div>
+        <h2 style="margin-top:0">How to play</h2>
+        <div class="step"><span class="ico">🌐</span><div><b>1. Host or join</b><br>One player hosts and shares the code or link. Everyone else enters that code. No friends around? The host can add 🤖 bots.</div></div>
+        <div class="step"><span class="ico">🃏</span><div><b>2. Pick cards</b><br>Every card changes your stats: <b>❤️ HP</b>, <b>🛡️ AC</b> (how hard you are to hit), <b>⚔️ DMG</b> (damage) and <b>🎯 ATK</b> (bonus to hit).</div></div>
+        <div class="step"><span class="ico">🎲</span><div><b>3. Attack</b><br>Roll a d20 and add your ATK. Equal to or higher than your opponent's AC = <b>hit!</b> A 20 is a <b>crit</b> with double damage.<div class="eq"><span>🎲 14</span> + <span>🎯 0</span> <b>≥</b> <span>🛡️ 12</span> → 💥</div></div></div>
+        <div class="step"><span class="ico">🔨</span><div><b>4. Heavy or defend</b><br>A heavy attack deals 1.5x damage but is harder to land (-3). Defending gives you +4 AC until your next turn. Misses build up Luck, which makes your next rolls better.</div></div>
+        <div class="step"><span class="ico">🏆</span><div><b>5. Win rounds</b><br>The last one standing wins the round. The first to enough round wins takes the game. Each round may come with a special rule!</div></div>
         <button onclick="closeHowTo()" style="margin-top:10px">Begrepen!</button>
     </div>
 </div>
@@ -654,12 +735,12 @@ body:not(.scr-screen-menu):not(.scr-screen-title) #howto-card { display: none; }
 
 <div id="player-modal" class="modal" onclick="if(event.target === this) closeModal()">
     <div class="modal-content">
-        <h3 id="modal-player-name">Details van Speler</h3>
+        <h3 id="modal-player-name">Player Details</h3>
         <div id="modal-player-stats" class="modal-stats"></div>
-        <div id="modal-host-actions"></div><h4>Gekozen Kaarten:</h4>
+        <div id="modal-host-actions"></div><h4>Chosen Cards:</h4>
         <div id="modal-player-cards"></div>
         <br>
-        <button class="menu-btn" onclick="closeModal()">Sluiten</button>
+        <button class="menu-btn" onclick="closeModal()">Close</button>
     </div>
 </div>
 
@@ -868,7 +949,7 @@ body:not(.scr-screen-menu):not(.scr-screen-title) #howto-card { display: none; }
 
     function createHost() {
         myName = clean(document.getElementById('username').value); try{localStorage.setItem('brawlerName',myName)}catch(e){}
-        if (!myName) return setConnStatus("menu-conn-status","⚠️ Vul eerst een naam in!","error");
+        if (!myName) return setConnStatus("menu-conn-status","⚠️ Enter a name first!","error");
 
         setConnStatus("menu-conn-status", "⏳ Lobby aanmaken...");
         if (peer) peer.destroy();
@@ -880,7 +961,7 @@ body:not(.scr-screen-menu):not(.scr-screen-title) #howto-card { display: none; }
             myId = id;
             isHost = true;
             gameState.players = [{ 
-                id: myId, name: myName, hp: gameState.settings.startHp, maxHp: gameState.settings.startHp, 
+                id: myId, name: myName, avatar: myAvatar, hp: gameState.settings.startHp, maxHp: gameState.settings.startHp, 
                 wins: 0, cards: [] 
             }];
             
@@ -890,14 +971,14 @@ body:not(.scr-screen-menu):not(.scr-screen-title) #howto-card { display: none; }
             document.getElementById('host-start-btn').style.display = 'block';
             document.getElementById('host-settings-area').style.display = 'block';
             
-            setConnStatus("lobby-conn-status", "✅ TURN-relay actief (geschikt voor schoolwifi).", "success");
+            setConnStatus("lobby-conn-status", "✅ TURN relay active (works on school wifi).", "success");
             
             updateLobbyUI();
             showScreen('screen-lobby');
         });
 
         peer.on('error', (err) => {
-            setConnStatus("menu-conn-status", `❌ Fout bij hosten (${err.type}): ${err.type === 'unavailable-id' ? 'Code bezet, probeer opnieuw.' : 'Controleer je internetverbinding.'}`, "error");
+            setConnStatus("menu-conn-status", `❌ Hosting error (${err.type}): ${err.type === 'unavailable-id' ? 'Code in use, try again.' : 'Check your internet connection.'}`, "error");
         });
 
         peer.on('connection', onHostConn);
@@ -942,11 +1023,11 @@ body:not(.scr-screen-menu):not(.scr-screen-title) #howto-card { display: none; }
             document.getElementById('host-settings-area').style.display = 'block';
             document.getElementById('client-wait-msg').style.display = 'none';
             clearInterval(tickIv); tickIv = setInterval(hostTick, 1000); clearInterval(botIv); botIv = setInterval(botAct, 1100);
-            addLog(`👑 ${myName} is de nieuwe host`);
+            addLog(`👑 ${myName} is the new host`);
             checkRoundEnd(false);
             broadcastState();
         });
-        peer.on('error', (err) => { showScreen('screen-menu'); setConnStatus('menu-conn-status', `❌ Kon geen nieuwe host worden (${err.type}).`, 'error'); });
+        peer.on('error', (err) => { showScreen('screen-menu'); setConnStatus('menu-conn-status', `❌ Could not become the new host (${err.type}).`, 'error'); });
         peer.on('connection', onHostConn);
     }
 
@@ -1007,7 +1088,7 @@ body:not(.scr-screen-menu):not(.scr-screen-title) #howto-card { display: none; }
     function cardToast(e, gain) {
         let st = document.getElementById('toast-stack'), d = document.createElement('div');
         d.className = 'card-toast ' + (gain ? 'gain' : 'loss') + ' rarity-' + e.rarity + ' variant-' + e.variant;
-        d.innerHTML = `<div class="ct-head">${gain ? 'Kaart ontvangen' : 'Kaart verloren'}</div><div class="ct-icon">${e.icon}</div><div class="ct-title">${e.title}</div>${e.variant && e.variant !== 'None' ? `<div class="ct-var">${e.variant}</div>` : ''}`;
+        d.innerHTML = `<div class="ct-head">${gain ? 'Card received' : 'Card lost'}</div><div class="ct-icon">${e.icon}</div><div class="ct-title">${e.title}</div>${e.variant && e.variant !== 'None' ? `<div class="ct-var">${e.variant}</div>` : ''}`;
         st.appendChild(d); setTimeout(() => d.remove(), 3100);
     }
     function popFx(id, txt, color, good) {
@@ -1022,15 +1103,15 @@ body:not(.scr-screen-menu):not(.scr-screen-title) #howto-card { display: none; }
     function playEvent(e) {
         let mine = e.pid === myId, G = '#9ccf6a', R = '#e0705a';
         flashUntil[e.pid] = Date.now() + 1500;
-        if (e.t === 'card+') { beep(520, 0.12, 'triangle', 0.08); setTimeout(() => beep(780, 0.18, 'triangle', 0.08), 120); mine ? cardToast(e, true) : toast(`${e.name} kreeg ${e.icon} ${e.title}`); popFx(e.pid, '+ KAART', G, true); }
-        else if (e.t === 'card-') { beep(200, 0.3, 'sawtooth', 0.07); mine ? cardToast(e, false) : toast(`${e.name} verloor ${e.icon} ${e.title}`, 'bad'); popFx(e.pid, '− KAART', R, false); }
-        else if (e.t === 'clear') { beep(160, 0.35, 'sawtooth', 0.07); toast(mine ? 'Al je kaarten zijn gewist' : `${e.name} verloor alle kaarten`, 'bad'); popFx(e.pid, '− ' + e.n + ' KAARTEN', R, false); }
+        if (e.t === 'card+') { beep(520, 0.12, 'triangle', 0.08); setTimeout(() => beep(780, 0.18, 'triangle', 0.08), 120); mine ? cardToast(e, true) : toast(`${e.name} got ${e.icon} ${e.title}`); popFx(e.pid, '+ CARD', G, true); }
+        else if (e.t === 'card-') { beep(200, 0.3, 'sawtooth', 0.07); mine ? cardToast(e, false) : toast(`${e.name} lost ${e.icon} ${e.title}`, 'bad'); popFx(e.pid, '− CARD', R, false); }
+        else if (e.t === 'clear') { beep(160, 0.35, 'sawtooth', 0.07); toast(mine ? 'All your cards were wiped' : `${e.name} lost all cards`, 'bad'); popFx(e.pid, '− ' + e.n + ' CARDS', R, false); }
         else if (e.t === 'hp') { beep(e.v > 0 ? 600 : 220, 0.15, 'triangle', 0.07); popFx(e.pid, (e.v > 0 ? '+' : '') + e.v + ' HP', e.v > 0 ? G : R, e.v > 0); }
         else if (e.t === 'wins') popFx(e.pid, (e.v > 0 ? '+' : '') + e.v + ' 🏆', e.v > 0 ? G : R, e.v > 0);
-        else if (e.t === 'revive') popFx(e.pid, 'HERSTELD', G, true);
-        else if (e.t === 'kill') popFx(e.pid, 'UIT', R, false);
-        else if (e.t === 'win') toast(`${e.name} wint de ronde (admin)`, 'admin');
-        else if (e.t === 'grant') toast(mine ? (e.on ? '👑 Je bent nu admin' : 'Je admin-rechten zijn ingetrokken') : `${e.name}: ${e.on ? 'nu admin' : 'geen admin meer'}`, 'admin');
+        else if (e.t === 'revive') popFx(e.pid, 'REVIVED', G, true);
+        else if (e.t === 'kill') popFx(e.pid, 'OUT', R, false);
+        else if (e.t === 'win') toast(`${e.name} wins the round (admin)`, 'admin');
+        else if (e.t === 'grant') toast(mine ? (e.on ? '👑 You are now admin' : 'Your admin rights were revoked') : `${e.name}: ${e.on ? 'now admin' : 'no longer admin'}`, 'admin');
         else if (e.t === 'react') { let d = document.createElement('div'); d.className = 'float-emoji'; d.style.left = (6 + Math.random() * 84) + '%'; d.innerHTML = `${e.e}<small>${e.name}</small>`; document.body.appendChild(d); setTimeout(() => d.remove(), 2600); }
         else if (e.t === 'global') toast('🛠️ ' + e.text, 'admin');
     }
@@ -1059,24 +1140,24 @@ body:not(.scr-screen-menu):not(.scr-screen-title) #howto-card { display: none; }
             if (gameState.players.some(p => p.id === conn.peer)) return;
             let rj = gameState.phase !== 'LOBBY' && gameState.players.find(p => p.left && p.name === clean(data.name));
             if (rj) {
-                let old = rj.id; rj.id = conn.peer; rj.left = false;
+                let old = rj.id; rj.id = conn.peer; rj.left = false; if (data.avatar) rj.avatar = normAvatar(data.avatar);
                 gameState.turnOrder = gameState.turnOrder.map(x => x === old ? rj.id : x);
                 gameState.initResults.forEach(r => { if (r.id === old) r.id = rj.id; });
                 if (gameState.roundWinnerId === old) gameState.roundWinnerId = rj.id;
                 gameState.cardPickQueue = gameState.cardPickQueue.map(x => x === old ? rj.id : x);
                 if (gameState.cardChoicesMap[old]) { gameState.cardChoicesMap[rj.id] = gameState.cardChoicesMap[old]; delete gameState.cardChoicesMap[old]; }
-                addLog(`🔌 ${rj.name} is terug (doet mee vanaf de volgende ronde)`);
+                addLog(`🔌 ${rj.name} is back (joins from the next round)`);
                 broadcastState();
                 return;
             }
             if ((gameState.phase !== 'LOBBY' && gameState.phase !== 'INTERMISSION') || gameState.players.length >= 8) {
-                conn.send({ type: 'REJECT', reason: (gameState.phase !== 'LOBBY' && gameState.phase !== 'INTERMISSION') ? 'Het spel is al bezig. Je kunt joinen in de pauze tussen twee rondes.' : 'De lobby is vol (max 8).' });
+                conn.send({ type: 'REJECT', reason: (gameState.phase !== 'LOBBY' && gameState.phase !== 'INTERMISSION') ? 'The game is already in progress. You can join during the break between rounds.' : 'The lobby is full (max 8).' });
                 setTimeout(() => conn.close(), 300);
                 return;
             }
-            let base = clean(data.name) || 'Speler', nm = base, n = 2;
+            let base = clean(data.name) || 'Player', nm = base, n = 2;
             while (gameState.players.some(p => p.name === nm)) nm = base + n++;
-            addChat('', nm + ' doet mee'); gameState.players.push({ fresh: gameState.phase === 'INTERMISSION', id: conn.peer, name: nm, hp: gameState.settings.startHp, maxHp: gameState.settings.startHp, wins: 0, cards: [] });
+            addChat('', nm + ' joined'); gameState.players.push({ fresh: gameState.phase === 'INTERMISSION', avatar: normAvatar(data.avatar), id: conn.peer, name: nm, hp: gameState.settings.startHp, maxHp: gameState.settings.startHp, wins: 0, cards: [] });
             updateLobbyUI();
             broadcastState();
         }
@@ -1087,6 +1168,7 @@ body:not(.scr-screen-menu):not(.scr-screen-title) #howto-card { display: none; }
             gainCard(p, c);
             advanceCardPick();
         }
+        if (data.type === 'AVATAR') { let ap = gameState.players.find(x => x.id === conn.peer); if (ap) { ap.avatar = normAvatar(data.avatar); broadcastState(); } }
         if (data.type === 'REACT') hostReact(conn.peer, data.e);
         if (data.type === 'ADMIN') {
             let s = gameState.players.find(x => x.id === conn.peer), a = data.a;
@@ -1102,7 +1184,7 @@ body:not(.scr-screen-menu):not(.scr-screen-title) #howto-card { display: none; }
     function updateLobbyUI() {
         document.getElementById('lobby-players').innerHTML = gameState.players.map(p => `
             <div class="player-card" style="flex: 1 1 140px;">
-                <strong>${p.name}</strong>
+                <div class="lob-av">${avatarSVG(avOf(p), 88, true)}</div><strong>${p.name}</strong>
                 ${isHost && p.id !== myId ? `<button class="btn-kick" onclick="kickPlayer('${p.id}')">Kick</button>` : ''}
             </div>
         `).join('');
@@ -1170,9 +1252,9 @@ body:not(.scr-screen-menu):not(.scr-screen-title) #howto-card { display: none; }
         rejected = false; lastSeenRoll = 0; evPrimed = false;
         myName = clean(document.getElementById('username').value); try{localStorage.setItem('brawlerName',myName)}catch(e){}
         let hostCode = document.getElementById('join-code').value.trim().toUpperCase().replace(/[^A-Z0-9]/g,'');
-        if (!myName || !hostCode) return setConnStatus("menu-conn-status","⚠️ Vul je naam en de host-code in!","error");
+        if (!myName || !hostCode) return setConnStatus("menu-conn-status","⚠️ Enter your name and the host code!","error");
 
-        setConnStatus("menu-conn-status", `⏳ Verbinden met lobby <strong>${hostCode}</strong>...`);
+        setConnStatus("menu-conn-status", `⏳ Connecting to lobby <strong>${hostCode}</strong>...`);
         if (peer) peer.destroy();
         curHostCode = hostCode; if (joinTimeout) clearTimeout(joinTimeout);
 
@@ -1180,7 +1262,7 @@ body:not(.scr-screen-menu):not(.scr-screen-title) #howto-card { display: none; }
 
         joinTimeout = setTimeout(() => {
             if (!clientConn || !clientConn.open) {
-                showScreen("screen-menu"); setConnStatus("menu-conn-status", "❌ Verbinding duurt te lang (time-out). Controleer of de host nog in de lobby zit.", "error");
+                showScreen("screen-menu"); setConnStatus("menu-conn-status", "❌ Connection timed out. Check that the host is still in the lobby.", "error");
             }
         }, 12000);
 
@@ -1191,17 +1273,17 @@ body:not(.scr-screen-menu):not(.scr-screen-title) #howto-card { display: none; }
             clientConn.on('open', () => {
                 clearTimeout(joinTimeout);
                 setConnStatus("menu-conn-status", "✅ Verbonden!", "success"); reconnects = 0; migrating = false; migTries = 0;
-                clientConn.send({ type: 'JOIN', name: myName });
+                clientConn.send({ type: 'JOIN', name: myName, avatar: myAvatar });
                 clearInterval(pingIv); pingIv = setInterval(() => { if (clientConn.open) clientConn.send({ type: 'PING' }); }, 5000);
                 document.getElementById('display-code').innerText = hostCode;
                 document.getElementById('client-wait-msg').style.display = 'block';
                 showScreen('screen-lobby');
             });
 
-            clientConn.on('close', () => { if (rejected || isHost) return; if (reconnects++ < 2) { setTimeout(joinGame, 1500); return; } showScreen('screen-menu'); setConnStatus('menu-conn-status', '❌ Verbinding met de host is verbroken.', 'error'); });
+            clientConn.on('close', () => { if (rejected || isHost) return; if (reconnects++ < 2) { setTimeout(joinGame, 1500); return; } showScreen('screen-menu'); setConnStatus('menu-conn-status', '❌ Connection to the host was lost.', 'error'); });
             clientConn.on('error', (err) => {
                 clearTimeout(joinTimeout);
-                setConnStatus("menu-conn-status", `❌ Verbinding mislukt (${err.type}).`, "error");
+                setConnStatus("menu-conn-status", `❌ Connection failed (${err.type}).`, "error");
             });
 
             clientConn.on('data', (data) => {
@@ -1230,7 +1312,7 @@ body:not(.scr-screen-menu):not(.scr-screen-title) #howto-card { display: none; }
             }
             showScreen('screen-menu');
             if (err.type === 'peer-unavailable') {
-                setConnStatus("menu-conn-status", `❌ Lobby <strong>${hostCode}</strong> niet gevonden. Controleer de code.`, "error");
+                setConnStatus("menu-conn-status", `❌ Lobby <strong>${hostCode}</strong> not found. Check the code.`, "error");
             } else {
                 setConnStatus("menu-conn-status", `❌ Netwerkfout (${err.type}).`, "error");
             }
@@ -1252,7 +1334,7 @@ body:not(.scr-screen-menu):not(.scr-screen-title) #howto-card { display: none; }
     }
 
     function hostStartGame() {
-        if (gameState.players.length < 2) return setConnStatus("lobby-conn-status", "⚠️ Je hebt minstens 2 spelers nodig om te starten.", "error");
+        if (gameState.players.length < 2) return setConnStatus("lobby-conn-status", "⚠️ You need at least 2 players to start.", "error");
         gameState.log = []; gameState.lastRoll = null; gameState.busy = false;
         gameState.players.forEach(p => {
             if (!gameState.customMode) { p.wins = 0; p.cards = []; }
@@ -1333,18 +1415,18 @@ body:not(.scr-screen-menu):not(.scr-screen-title) #howto-card { display: none; }
     }
 
     const MUTATORS = [
-        { id: 'double', name: '🔥 Dubbele schade', desc: 'Alle schade x2' },
-        { id: 'fog', name: '🌫️ Mist', desc: 'Iedereen heeft -3 om te raken' },
-        { id: 'vamp', name: '🧛 Vampierronde', desc: 'Elke treffer geneest je 1 HP' },
-        { id: 'lucky', name: '🍀 Gelukskind', desc: 'Crit op een 19 én een 20' },
-        { id: 'glass', name: '🔮 Glazen kanonnen', desc: 'Halve HP, maar +1 DMG' }];
+        { id: 'double', name: '🔥 Double damage', desc: 'All damage x2' },
+        { id: 'fog', name: '🌫️ Fog', desc: 'Everyone gets -3 to hit' },
+        { id: 'vamp', name: '🧛 Vampire round', desc: 'Every hit heals you 1 HP' },
+        { id: 'lucky', name: '🍀 Lucky charm', desc: 'Crit on a 19 and a 20' },
+        { id: 'glass', name: '🔮 Glass cannons', desc: 'Half HP, but +1 DMG' }];
     function pickMutator() {
         let m = Math.random() < 0.35 ? null : MUTATORS[Math.floor(Math.random() * MUTATORS.length)];
         gameState.mutator = m ? { id: m.id, name: m.name, desc: m.desc } : null;
         if (!m) return;
         if (m.id === 'glass') gameState.players.forEach(p => { if (p.hp > 0) p.hp = Math.max(1, Math.ceil(p.hp / 2)); });
-        addLog(`🎲 Ronde-regel: ${m.name} (${m.desc})`);
-        addEvent('global', null, { text: `Ronde-regel: ${m.name} – ${m.desc}` });
+        addLog(`🎲 Round rule: ${m.name} (${m.desc})`);
+        addEvent('global', null, { text: `Round rule: ${m.name} – ${m.desc}` });
     }
     function finishRound(winner) {
         winner.wins++;
@@ -1352,12 +1434,12 @@ body:not(.scr-screen-menu):not(.scr-screen-title) #howto-card { display: none; }
         gameState.mutator = null;
         if (winner.wins >= gameState.settings.targetWins) {
             gameState.phase = 'GAME_OVER';
-            gameState.statusMessage = `🎉 ${winner.name} HEEFT HET SPEL GEWONNEN! 🎉`;
+            gameState.statusMessage = `🎉 ${winner.name} WON THE GAME! 🎉`;
             return;
         }
         gameState.phase = 'INTERMISSION';
-        gameState.statusMessage = `Ronde afgelopen! ${winner.name} wint deze ronde.`;
-        addLog(`🏆 ${winner.name} wint de ronde!`);
+        gameState.statusMessage = `Round over! ${winner.name} wins this round.`;
+        addLog(`🏆 ${winner.name} wins the round!`);
     }
     function hostContinue() {
         if (!isHost || gameState.phase !== 'INTERMISSION') return;
@@ -1385,11 +1467,11 @@ body:not(.scr-screen-menu):not(.scr-screen-title) #howto-card { display: none; }
         let p = gameState.players.find(x => x.id === id);
         if (!p) return;
         if (gameState.phase === 'LOBBY' || gameState.phase === 'GAME_OVER') {
-            if (gameState.phase === 'LOBBY') addChat('', p.name + ' is vertrokken');
+            if (gameState.phase === 'LOBBY') addChat('', p.name + ' left');
             gameState.players = gameState.players.filter(x => x.id !== id);
         } else {
             p.hp = 0; p.left = true;
-            addLog(`🚪 ${p.name} heeft het spel verlaten`);
+            addLog(`🚪 ${p.name} left the game`);
             if (gameState.phase === 'CARD_PICK') {
                 let q = gameState.cardPickQueue, qi = q.indexOf(id);
                 if (qi > -1) {
@@ -1409,7 +1491,7 @@ body:not(.scr-screen-menu):not(.scr-screen-title) #howto-card { display: none; }
         let p = gameState.players.find(x => x.id === id);
         if (!p || p.hp <= 0) return;
         p.guard = true;
-        addLog(`🛡️ ${p.name} verdedigt (+4 AC tot de volgende beurt)`);
+        addLog(`🛡️ ${p.name} defends (+4 AC until their next turn)`);
         gameState.busy = true;
         broadcastState();
         setTimeout(() => { gameState.busy = false; checkRoundEnd(true); updateStatusBanner(); broadcastState(); }, 800);
@@ -1443,7 +1525,7 @@ body:not(.scr-screen-menu):not(.scr-screen-title) #howto-card { display: none; }
         }
         gameState.lastRoll = { id: ++rollSeq, attacker: attacker.name, targetId: target.id, roll, isCrit, hit, dmg, killed };
         let calc = `🎲${roll}${mod >= 0 ? '+' : ''}${mod}=${roll + mod} vs AC ${def}`;
-        addLog(hit ? `${isCrit ? '💥 CRIT! ' : '⚔️ '}${attacker.name} raakt ${target.name} voor ${dmg}${killed ? ' 💀' : ''} (${calc})` : `💨 ${attacker.name} mist ${target.name} (${calc})`);
+        addLog(hit ? `${isCrit ? '💥 CRIT! ' : '⚔️ '}${attacker.name} hits ${target.name} for ${dmg}${killed ? ' 💀' : ''} (${calc})` : `💨 ${attacker.name} misses ${target.name} (${calc})`);
         gameState.busy = true;
         broadcastState();
         setTimeout(() => { gameState.busy = false; checkRoundEnd(true); updateStatusBanner(); broadcastState(); }, (gameState.settings.rollSpeed || 600) + 600);
@@ -1470,7 +1552,7 @@ body:not(.scr-screen-menu):not(.scr-screen-title) #howto-card { display: none; }
     function sendReact(e) { if (isHost) hostReact(myId, e); else if (clientConn && clientConn.open) clientConn.send({ type: 'REACT', e }); }
     // ---- leaving, bots, music
     function leaveGame() {
-        if (!confirm(isHost ? 'Je verlaat het spel als host. De host-rol gaat naar een andere speler (bots blijven bij het spel). Doorgaan?' : 'Het spel verlaten?')) return;
+        if (!confirm(isHost ? 'You are leaving as host. The host role passes to another player (bots stay in the game). Continue?' : 'Leave the game?')) return;
         rejected = true; migrating = false;
         clearInterval(tickIv); clearInterval(botIv); clearInterval(pingIv);
         let oldPeer = peer;
@@ -1481,14 +1563,155 @@ body:not(.scr-screen-menu):not(.scr-screen-title) #howto-card { display: none; }
         closeAdminPanel(); document.getElementById('admin-fab').style.display = 'none'; document.getElementById('admin-bar').style.display = 'none';
         document.title = 'The Card';
         showScreen('screen-menu');
-        setConnStatus('menu-conn-status', 'Je hebt het spel verlaten.', 'success');
+        setConnStatus('menu-conn-status', 'You left the game.', 'success');
     }
+    // ---- avatars: bald humanoids, big heads, no nose, stripe eyes, ball hands
+    const SKINS = ['#f6d2b0', '#ebbf94', '#d9a272', '#b9794d', '#8c5a3a', '#5b3b27', '#f3c9b8', '#b7e3a1', '#9cc9f0', '#c7a6e8', '#f0a8c0', '#b8bcc8'];
+    const SHIRTS = ['#d8302c', '#e8873a', '#f0c040', '#6cc55a', '#2f9e8f', '#3fb0f0', '#4a5fc1', '#7a4a6d', '#e07bb0', '#eeeeee', '#5c5c66', '#2b2b2b'];
+    const AV_NAMES = { eyes: ['Calm', 'Angry', 'Sad', 'Tall', 'Sleepy', 'Skeptic', 'Wink', 'Crazy'], mouth: ['Smile', 'Flat', 'Open', 'Smirk', 'Grin', 'Frown', 'Tongue', 'Oh'], face: ['None', 'Blush', 'Scar', 'Glasses', 'Mustache', 'Eyepatch'],
+        hat: ['None', 'Headband', 'Crown', 'Cap', 'Beanie', 'Wizard', 'Helmet', 'Viking', 'Top hat', 'Bunny'], style: ['Plain', 'Stripes', 'Armor', 'Star', 'Hoodie'], build: ['Slim', 'Normal', 'Round'] };
+    const avRnd = n => Math.floor(Math.random() * n);
+    function normAvatar(a) {
+        a = a || {};
+        const c = (v, n) => { v = Math.floor(Number(v)); return v >= 0 && v < n ? v : 0; };
+        return { skin: c(a.skin, 12), shirt: c(a.shirt, 12), style: c(a.style, 5), build: c(a.build == null ? 1 : a.build, 3), eyes: c(a.eyes, 8), mouth: c(a.mouth, 8), hat: c(a.hat != null ? a.hat : a.acc, 10), face: c(a.face, 6) };
+    }
+    function randAvatar() { return { skin: avRnd(12), shirt: avRnd(12), style: avRnd(5), build: avRnd(3), eyes: avRnd(8), mouth: avRnd(8), hat: Math.random() < 0.35 ? 0 : avRnd(10), face: Math.random() < 0.45 ? 0 : avRnd(6) }; }
+    function hashAvatar(s) { let x = 0; String(s).split('').forEach(ch => x = (x * 31 + ch.charCodeAt(0)) >>> 0); return normAvatar({ skin: x % 12, shirt: (x >> 4) % 12, style: (x >> 8) % 5, build: (x >> 10) % 3, eyes: (x >> 12) % 8, mouth: (x >> 15) % 8, hat: (x >> 18) % 10, face: (x >> 21) % 6 }); }
+    function avOf(p) { return p && p.avatar ? normAvatar(p.avatar) : hashAvatar(p ? p.name : ''); }
+    function shade(hex, a) {
+        let n = parseInt(hex.slice(1), 16), f = v => Math.max(0, Math.min(255, Math.round(a > 0 ? v + (255 - v) * a : v * (1 + a))));
+        return '#' + ((1 << 24) + (f(n >> 16) << 16) + (f((n >> 8) & 255) << 8) + f(n & 255)).toString(16).slice(1);
+    }
+    // ---- pixel-art sprite engine: 36x63 grid, 3-tone shading, 1px dark outline, rendered as merged <rect> runs
+    const PW = 20, PH = 27, PK = '#1a1210';
+    const avCache = new Map();
+    const MCOL = { '#': PK, w: '#ffffff', r: '#6b1a1a', t: '#e0707a' };
+    const MOUTHS = [['#....#', '.####.'], ['.####.'], ['.####.', '#rrrr#', '.####.'], ['....#.', '.####.'], ['######', '#wwww#', '.####.'], ['.####.', '#....#'], ['#....#', '.####.', '...tt.'], ['.##.', '#rr#', '.##.']];
+    const EYES = [
+        [[[6, 14], [7, 14], [8, 14]], [[11, 14], [12, 14], [13, 14]]], [[[6, 13], [7, 14], [8, 14]], [[11, 14], [12, 14], [13, 13]]], [[[6, 14], [7, 14], [8, 13]], [[11, 13], [12, 14], [13, 14]]],
+        [[[7, 13], [7, 14], [7, 15]], [[12, 13], [12, 14], [12, 15]]], [[[6, 15], [7, 15], [8, 15]], [[11, 15], [12, 15], [13, 15]]], [[[6, 13], [7, 13], [8, 14]], [[11, 14], [12, 14], [13, 14]]],
+        [[[6, 14], [7, 14], [8, 14]], [[11, 15], [12, 14], [13, 15]]], [[[7, 13], [7, 14], [7, 15]], [[11, 15], [12, 15], [13, 15]]]];
+    // tiny 20x27 sprite: big head, small body, 1px outline added automatically
+    function pixSprite(a, state) {
+        const mk = () => ({ c: new Array(PW * PH).fill(null) }), main = mk(), eyes = mk(), over = mk(), outl = mk();
+        const put = (G, x, y, col) => { if (col && x >= 0 && x < PW && y >= 0 && y < PH) G.c[y * PW + x] = col; };
+        const px = (G, list, col) => list.forEach(q => put(G, q[0], q[1], col));
+        const rect = (G, x, y, w, h, col) => { for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) put(G, x + i, y + j, col); };
+        const disc = (G, cx, cy, r, cols) => {
+            for (let y = Math.floor(cy - r); y <= Math.ceil(cy + r); y++) for (let x = Math.floor(cx - r); x <= Math.ceil(cx + r); x++) {
+                let dx = x + .5 - cx, dy = y + .5 - cy; if (dx * dx + dy * dy > r * r) continue;
+                let v = (dx * -.6 + dy * -.8) / r; put(G, x, y, v > .55 ? cols[0] : v < -.5 ? cols[2] : cols[1]);
+            }
+        };
+        let sk = SKINS[a.skin], sh = SHIRTS[a.shirt], skT = [shade(sk, .32), sk, shade(sk, -.28)], shT = [shade(sh, .3), sh, shade(sh, -.3)], shD = shT[2];
+        let tw = [4, 6, 8][a.build], tx = 10 - tw / 2, dead = state === 'dead', gold = '#f4c542';
+        let sn = parseInt(sk.slice(1), 16), ink = (0.299 * (sn >> 16) + 0.587 * ((sn >> 8) & 255) + 0.114 * (sn & 255)) / 255 < 0.38 ? '#f3ead2' : PK;
+        if (a.hat === 9) { rect(main, 6, 1, 2, 8, skT[1]); rect(main, 12, 1, 2, 8, skT[1]); rect(main, 7, 3, 1, 4, '#f0a8b8'); rect(main, 12, 3, 1, 4, '#f0a8b8'); }
+        rect(main, tx, 24, 2, 2, '#2a2a3a'); rect(main, tx + tw - 2, 24, 2, 2, '#2a2a3a'); rect(main, tx, 25, 2, 1, '#15151c'); rect(main, tx + tw - 2, 25, 2, 1, '#15151c');
+        put(main, tx - 1, 21, shD); put(main, 20 - tx, 21, shD);
+        rect(main, tx - 3, 22, 2, 2, skT[1]); put(main, tx - 3, 22, skT[0]); put(main, tx - 2, 23, skT[2]); rect(main, 21 - tx, 22, 2, 2, skT[1]); put(main, 21 - tx, 22, skT[0]); put(main, 22 - tx, 23, skT[2]);
+        for (let j = 0; j < 3; j++) for (let i = 0; i < tw; i++) put(main, tx + i, 21 + j, i === 0 ? shT[0] : (j === 2 || i === tw - 1) ? shT[2] : shT[1]);
+        if (a.style === 1) for (let i = 1; i < tw - 1; i++) put(main, tx + i, 22, shD);
+        if (a.style === 2) { rect(main, 9, 21, 2, 3, shD); for (let i = 1; i < tw - 1; i++) put(main, tx + i, 23, gold); }
+        if (a.style === 3) px(main, [[9, 21], [8, 22], [9, 22], [10, 22], [9, 23]], gold);
+        if (a.style === 4) { for (let i = 2; i < tw - 2; i++) { put(main, tx + i, 21, shD); put(main, tx + i, 23, shD); } }
+        px(main, [[3, 14], [3, 15], [16, 14], [16, 15]], skT[2]);
+        disc(main, 9.5, 14.5, 5.6, skT);
+        if (a.face === 1) { px(main, [[5, 16], [6, 16], [13, 16], [14, 16]], '#ff7b7b'); }
+        let m = dead ? ['.#.#.#', '#.#.#.'] : MOUTHS[a.mouth];
+        m.forEach((row, j) => [...row].forEach((ch, i) => { let mc = ch === '#' ? ink : MCOL[ch]; if (mc) put(main, (m[0].length === 4 ? 8 : 7) + i, 17 + j, mc); }));
+        if (dead) { px(eyes, [[6, 13], [8, 13], [7, 14], [6, 15], [8, 15], [11, 13], [13, 13], [12, 14], [11, 15], [13, 15]], ink); }
+        else EYES[a.eyes].forEach(list => px(eyes, list, ink));
+        if (a.face === 2) px(over, [[12, 11], [12, 12], [13, 13], [13, 14], [14, 15]], '#b22c2c');
+        if (a.face === 3) { [[5, 12], [10, 12]].forEach(f => { for (let j = 0; j < 4; j++) for (let i = 0; i < 5; i++) put(over, f[0] + i, f[1] + j, (i === 0 || i === 4 || j === 0 || j === 3) ? PK : 'LN'); }); }
+        if (a.face === 4) { px(over, [[7, 16], [8, 16], [11, 16], [12, 16], [6, 17], [13, 17]], '#3a2a1c'); }
+        if (a.face === 5) { rect(over, 5, 12, 4, 4, '#222'); px(over, [[9, 12], [10, 11], [11, 11], [12, 10], [13, 10], [14, 9]], '#222'); px(over, [[5, 12], [4, 11]], '#222'); }
+        const row = (y, x0, x1, c) => { for (let x = x0; x <= x1; x++) put(over, x, y, c); };
+        switch (a.hat) {
+            case 1: row(11, 5, 14, shT[0]); row(12, 4, 15, shD); break;
+            case 2: row(8, 6, 13, gold); px(over, [[6, 7], [9, 7], [10, 7], [13, 7], [9, 6], [10, 6]], gold); put(over, 9, 8, '#d8302c'); put(over, 11, 8, '#3fb0f0'); break;
+            case 3: row(8, 7, 12, shT[0]); row(9, 5, 14, shT[1]); row(10, 4, 15, shT[2]); row(10, 14, 18, shD); put(over, 9, 7, shD); break;
+            case 4: row(7, 7, 12, shT[0]); row(8, 5, 14, shT[1]); row(9, 4, 15, shT[1]); row(10, 4, 15, shD); row(11, 5, 14, shD); rect(over, 9, 5, 2, 2, '#fff'); break;
+            case 5: row(9, 3, 16, '#4a2d85'); row(8, 6, 13, '#5a3a9a'); row(7, 7, 12, '#5a3a9a'); row(6, 8, 11, '#5a3a9a'); row(5, 8, 11, '#7a55c4'); row(4, 9, 10, '#7a55c4'); row(3, 9, 10, '#5a3a9a'); put(over, 10, 2, '#5a3a9a'); put(over, 9, 7, gold); break;
+            case 6: row(8, 7, 12, '#d6dbe3'); row(9, 5, 14, '#b8c0cc'); row(10, 4, 15, '#8a93a1'); rect(over, 9, 6, 2, 2, '#8a93a1'); put(over, 9, 10, gold); break;
+            case 7: row(8, 7, 12, '#c9ced6'); row(9, 5, 14, '#9aa3ad'); row(10, 4, 15, '#6e7782'); px(over, [[4, 9], [3, 8], [3, 7], [4, 6], [15, 9], [16, 8], [16, 7], [15, 6]], '#f2ead2'); break;
+            case 8: row(9, 4, 15, '#252525'); for (let y = 3; y <= 8; y++) row(y, 6, 13, y === 8 ? sh : '#252525'); for (let y = 3; y <= 7; y++) put(over, 6, y, '#454545'); break;
+        }
+        // automatic 1px outline around the whole silhouette (not around the blinking eyes)
+        const filled = (x, y) => x >= 0 && x < PW && y >= 0 && y < PH && (main.c[y * PW + x] || over.c[y * PW + x]);
+        for (let y = 0; y < PH; y++) for (let x = 0; x < PW; x++) if (!filled(x, y) && (filled(x - 1, y) || filled(x + 1, y) || filled(x, y - 1) || filled(x, y + 1))) outl.c[y * PW + x] = PK;
+        return [outl, main, eyes, over];
+    }
+    function pixRects(G) {
+        let out = '';
+        for (let y = 0; y < PH; y++) {
+            let x = 0;
+            while (x < PW) {
+                let c = G.c[y * PW + x]; if (!c) { x++; continue; }
+                let x2 = x + 1; while (x2 < PW && G.c[y * PW + x2] === c) x2++;
+                out += c === 'LN' ? `<rect x="${x}" y="${y}" width="${x2 - x}" height="1" fill="#cfeaff" fill-opacity=".55"/>` : `<rect x="${x}" y="${y}" width="${x2 - x}" height="1" fill="${c}"/>`;
+                x = x2;
+            }
+        }
+        return out;
+    }
+    // mode: falsy = full body, true/'head' = face crop, 'bust' = head+torso. Use heights that are whole multiples of the sprite (27 / 22 / 25) so pixels stay square.
+    function avatarSVG(av, px, mode, state) {
+        let a = normAvatar(av), key = JSON.stringify(a) + '|' + (state || ''), body = avCache.get(key);
+        if (!body) { let L = pixSprite(a, state); body = `<g>${pixRects(L[0])}</g><g>${pixRects(L[1])}</g><g class="av-eyes">${pixRects(L[2])}</g><g>${pixRects(L[3])}</g>`; if (avCache.size > 400) avCache.clear(); avCache.set(key, body); }
+        let m = mode === 'bust' ? ['0 0 20 25', 20, 25] : mode ? ['1 0 18 22', 18, 22] : ['0 0 20 27', 20, 27];
+        return `<svg class="avatar pix${mode ? ' clip' : ''}" viewBox="${m[0]}" width="${Math.round(px * m[1] / m[2])}" height="${px}" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg">${body}</svg>`;
+    }
+    let myAvatar = randAvatar(), menuMates = [randAvatar(), randAvatar(), randAvatar()], editAv = null;
+    const BGS = ['auto', 'night', 'tavern', 'arena', 'felt']; let bgMode = 'auto';
+    function applyBg() { BGS.forEach(b => document.body.classList.remove('bgo-' + b)); if (bgMode !== 'auto') document.body.classList.add('bgo-' + bgMode); }
+    function cycleBg() { bgMode = BGS[(BGS.indexOf(bgMode) + 1) % BGS.length]; applyBg(); toast('Background: ' + bgMode); try { localStorage.setItem('cardBg', bgMode); } catch (e) {} }
+    function initAvatars() {
+        try { let s = localStorage.getItem('cardAvatar'); if (s) myAvatar = normAvatar(JSON.parse(s)); else localStorage.setItem('cardAvatar', JSON.stringify(myAvatar)); } catch (e) {}
+        try { let b = localStorage.getItem('cardBg'); if (BGS.includes(b)) bgMode = b; } catch (e) {}
+        renderMenuAvatar();
+    }
+    function renderMenuAvatar() {
+        let e = document.getElementById('menu-avatar'); if (e) e.innerHTML = avatarSVG(myAvatar, 135);
+        let l = document.getElementById('menu-lineup'); if (l) l.innerHTML = [myAvatar].concat(menuMates).map((a, i) => `<div style="animation-delay:${i * 0.3}s">${avatarSVG(a, i === 0 ? 189 : 135)}</div>`).join('');
+    }
+    let editTab = 'face';
+    function openAvatarEditor() { editAv = normAvatar(myAvatar); editTab = 'face'; renderAvatarEditor(); document.getElementById('avatar-modal').style.display = 'flex'; }
+    function closeAvatarEditor() { document.getElementById('avatar-modal').style.display = 'none'; }
+    function avSet(k, v) { editAv[k] = v; renderAvatarEditor(); }
+    function avTab(t) { editTab = t; renderAvatarEditor(); }
+    function avRandom() { editAv = randAvatar(); renderAvatarEditor(); }
+    function renderAvatarEditor() {
+        const sw = (k, arr) => `<div class="row">` + arr.map((c, i) => `<button class="swatch ${editAv[k] === i ? 'sel' : ''}" style="background:${c}" onclick="avSet('${k}',${i})"></button>`).join('') + '</div>';
+        const opt = (k, mode) => `<div class="row">` + AV_NAMES[k].map((nm, i) => `<button class="optbtn ${editAv[k] === i ? 'sel' : ''}" onclick="avSet('${k}',${i})" title="${nm}">${avatarSVG(Object.assign({}, editAv, { [k]: i }), mode === 'bust' ? 100 : 88, mode)}<small>${nm}</small></button>`).join('') + '</div>';
+        const tabs = { face: '😶 Face', hat: '🎩 Headgear', body: '👕 Body' };
+        let body = editTab === 'face' ? `<b>Skin</b>${sw('skin', SKINS)}<b>Eyes</b>${opt('eyes', 'head')}<b>Mouth</b>${opt('mouth', 'head')}<b>Face extra</b>${opt('face', 'head')}`
+            : editTab === 'hat' ? `<b>Headgear</b>${opt('hat', 'head')}` : `<b>Shirt color</b>${sw('shirt', SHIRTS)}<b>Shirt style</b>${opt('style', 'bust')}<b>Build</b>${opt('build', 'bust')}`;
+        document.getElementById('avatar-editor').innerHTML = `<h2 style="margin-top:0">Customize your avatar</h2><div class="av-edit"><div class="av-prev">${avatarSVG(editAv, 189)}<button onclick="avRandom()" style="margin:8px 0 0;width:100%">🎲 Random</button></div>`
+            + `<div class="av-opts"><div class="av-tabs">${Object.keys(tabs).map(t => `<button class="${editTab === t ? 'sel' : ''}" onclick="avTab('${t}')">${tabs[t]}</button>`).join('')}</div>${body}</div></div>`
+            + `<div class="av-foot"><button class="btn-join" onclick="saveAvatar()">✔ Save</button> <button class="btn-kick" onclick="closeAvatarEditor()">Cancel</button></div>`;
+    }
+    function saveAvatar() {
+        myAvatar = normAvatar(editAv);
+        try { localStorage.setItem('cardAvatar', JSON.stringify(myAvatar)); } catch (e) {}
+        if (isHost) { let p = gameState.players.find(x => x.id === myId); if (p) { p.avatar = myAvatar; broadcastState(); } }
+        else if (clientConn && clientConn.open) clientConn.send({ type: 'AVATAR', avatar: myAvatar });
+        closeAvatarEditor(); renderMenuAvatar();
+    }
+    // hit-chance helpers: show exactly why a chance is what it is
+    function hitMath(a, t, heavy) {
+        let mut = (gameState.mutator || {}).id, def = calculatePlayerStats(t).def + (t.guard ? 4 : 0), atk = calculatePlayerStats(a).atk, luck = a.pity || 0;
+        return { def, atk, luck, heavy: heavy ? 3 : 0, fog: mut === 'fog' ? 3 : 0, mod: atk + luck - (heavy ? 3 : 0) - (mut === 'fog' ? 3 : 0), lucky: mut === 'lucky' };
+    }
+    function rollNeeded(a, t, heavy) { let m = hitMath(a, t, heavy); for (let r = 1; r <= 20; r++) if (r === 20 || (m.lucky && r >= 19) || r === m.def || r + m.mod >= m.def) return r; return 20; }
+    function hitTip(a, t, heavy) { let m = hitMath(a, t, heavy); return `d20 ${m.atk >= 0 ? '+' : '-'} ${Math.abs(m.atk)} ATK + ${m.luck} Luck${m.heavy ? ' - 3 heavy' : ''}${m.fog ? ' - 3 fog' : ''} must reach AC ${m.def}${t.guard ? ' (incl. +4 guard)' : ''}. Rolling exactly the AC always hits.`; }
     const BOT_NAMES = ['Rex', 'Pixel', 'Nova', 'Blitz', 'Zed', 'Echo', 'Luna', 'Taco'];
     function addBot() {
         if (!isHost || (gameState.phase !== 'LOBBY' && gameState.phase !== 'INTERMISSION')) return;
-        if (gameState.players.length >= 8) return toast('Maximaal 8 spelers', 'bad');
+        if (gameState.players.length >= 8) return toast('Maximum 8 players', 'bad');
         let used = gameState.players.map(p => p.name), n = BOT_NAMES.find(x => !used.includes('🤖 ' + x)) || ('Bot' + Math.floor(Math.random() * 99));
-        gameState.players.push({ fresh: gameState.phase === 'INTERMISSION', bot: true, id: 'bot-' + Date.now() + Math.floor(Math.random() * 99), name: '🤖 ' + n, hp: gameState.settings.startHp, maxHp: gameState.settings.startHp, wins: 0, cards: [] });
+        gameState.players.push({ fresh: gameState.phase === 'INTERMISSION', bot: true, id: 'bot-' + Date.now() + Math.floor(Math.random() * 99), name: '🤖 ' + n, avatar: randAvatar(), hp: gameState.settings.startHp, maxHp: gameState.settings.startHp, wins: 0, cards: [] });
         broadcastState();
     }
     function removeBots() { if (!isHost || (gameState.phase !== 'LOBBY' && gameState.phase !== 'INTERMISSION')) return; gameState.players = gameState.players.filter(p => !p.bot); broadcastState(); }
@@ -1517,7 +1740,7 @@ body:not(.scr-screen-menu):not(.scr-screen-title) #howto-card { display: none; }
         }
     }
 
-    const SONGS = [{ id: 'gkv1tbXaIj4', name: 'Monkeys Spinning Monkeys – Kevin MacLeod' }, { id: '6hBDh3dRvLc', name: 'Fluffing a Duck – Kevin MacLeod' }, { id: 'synth', name: 'Ingebouwde muziek (origineel)' }];
+    const SONGS = [{ id: 'gkv1tbXaIj4', name: 'Monkeys Spinning Monkeys – Kevin MacLeod' }, { id: '6hBDh3dRvLc', name: 'Fluffing a Duck – Kevin MacLeod' }, { id: 'synth', name: 'Built-in music (original)' }];
     let ytPlayer = null, ytReady = false, ytLoading = false, musicId = SONGS[0].id, musicOn = false, loadedId = '', synthIv = 0, synthStep = 0;
     function loadYT() {
         if (ytLoading) return; ytLoading = true;
@@ -1525,7 +1748,7 @@ body:not(.scr-screen-menu):not(.scr-screen-title) #howto-card { display: none; }
             ytPlayer = new YT.Player('yt-holder', { width: '2', height: '2', playerVars: { controls: 0, disablekb: 1, playsinline: 1, rel: 0 },
                 events: { onReady: () => { ytReady = true; try { ytPlayer.setVolume(35); } catch (e) {} syncMusic(); },
                     onStateChange: e => { if (e.data === 0 && musicId !== 'synth') try { ytPlayer.playVideo(); } catch (x) {} },
-                    onError: () => { toast('Dit nummer kan hier niet worden afgespeeld: ingebouwde muziek aan'); musicFallback(); } } });
+                    onError: () => { toast('This song cannot be played here: built-in music on'); musicFallback(); } } });
         };
         let s = document.createElement('script'); s.src = 'https://www.youtube.com/iframe_api'; s.onerror = () => musicFallback(); document.head.appendChild(s);
     }
@@ -1548,14 +1771,14 @@ body:not(.scr-screen-menu):not(.scr-screen-title) #howto-card { display: none; }
     function setSong(id) { if (!/^[A-Za-z0-9_-]{4,12}$/.test(id)) return; musicId = id; syncMusic(); let s = document.getElementById('song-select'); if (s && [...s.options].some(o => o.value === id)) s.value = id; }
     function hostSetSong(id) {
         if (!isHost) return;
-        let s = SONGS.find(x => x.id === id), name = s ? s.name : 'Eigen nummer';
+        let s = SONGS.find(x => x.id === id), name = s ? s.name : 'Custom song';
         gameState.music = { id, name }; setSong(id);
-        addEvent('global', null, { text: 'Muziek: ' + name }); broadcastState();
+        addEvent('global', null, { text: 'Music: ' + name }); broadcastState();
     }
     function hostSongUrl() {
         let v = document.getElementById('song-url').value.trim(), m = v.match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([A-Za-z0-9_-]{11})/) || v.match(/^([A-Za-z0-9_-]{11})$/);
-        if (!m) return toast('Geen geldige YouTube-link', 'bad');
-        let sel = document.getElementById('song-select'); if (![...sel.options].some(o => o.value === m[1])) sel.add(new Option('Eigen link', m[1]));
+        if (!m) return toast('Not a valid YouTube link', 'bad');
+        let sel = document.getElementById('song-select'); if (![...sel.options].some(o => o.value === m[1])) sel.add(new Option('Custom link', m[1]));
         sel.value = m[1]; hostSetSong(m[1]); document.getElementById('song-url').value = '';
     }
     function startGame() {  // title screen -> menu (the click also unlocks audio)
@@ -1567,7 +1790,7 @@ body:not(.scr-screen-menu):not(.scr-screen-title) #howto-card { display: none; }
     function closeHowTo() { document.getElementById('howto-modal').style.display = 'none'; }
     function copyLink() {
         let url = location.href.split(/[?#]/)[0] + '?join=' + curHostCode;
-        try { navigator.clipboard.writeText(url); toast('Link gekopieerd!'); } catch (e) { prompt('Kopieer deze link:', url); }
+        try { navigator.clipboard.writeText(url); toast('Link copied!'); } catch (e) { prompt('Copy this link:', url); }
     }
     function popText(id, txt) {
         let el = document.getElementById('player-card-' + id);
@@ -1586,7 +1809,7 @@ body:not(.scr-screen-menu):not(.scr-screen-title) #howto-card { display: none; }
     }
     function turnNotify(id) {
         let mine = gameState.phase === 'TURN' && id === myId;
-        document.title = mine ? '🎯 Jouw beurt! – The Card' : 'The Card';
+        document.title = mine ? '🎯 Your turn! – The Card' : 'The Card';
         let key = gameState.turnIndex + ':' + (gameState.lastRoll ? gameState.lastRoll.id : 0);
         if (mine && key !== lastTurnKey) { lastTurnKey = key; beep(520, 0.15, 'triangle', 0.08); setTimeout(() => beep(780, 0.2, 'triangle', 0.08), 140); }
         if (gameState.phase !== 'GAME_OVER') overPlayed = false;
@@ -1596,11 +1819,11 @@ body:not(.scr-screen-menu):not(.scr-screen-title) #howto-card { display: none; }
         if (gameState.phase === 'CARD_PICK') {
             let activePickerId = gameState.cardPickQueue[gameState.pickerIndex];
             let picker = gameState.players.find(p => p.id === activePickerId);
-            gameState.statusMessage = `Kaartkeuze: ${picker ? picker.name : 'Iemand'} kiest nu een kaart...`;
+            gameState.statusMessage = `Card pick: ${picker ? picker.name : 'Someone'} is choosing a card...`;
         } else if (gameState.phase === 'TURN') {
             let activePId = gameState.turnOrder[gameState.turnIndex];
             let activeP = gameState.players.find(p => p.id === activePId);
-            gameState.statusMessage = `Gevecht: Het is de beurt van ${activeP ? activeP.name : 'iemand'}!`;
+            gameState.statusMessage = `Fight: it is ${activeP ? activeP.name : 'someone'}'s turn!`;
         }
     }
 
@@ -1638,9 +1861,10 @@ body:not(.scr-screen-menu):not(.scr-screen-title) #howto-card { display: none; }
             document.getElementById('target-wins-display').innerText = gameState.settings.targetWins;
             document.getElementById('my-hp').innerText = me.hp;
             document.getElementById('my-max-hp').innerText = myStats.hp;
-            document.getElementById('my-def').innerText = myStats.def;
+            document.getElementById('my-def').innerText = myStats.def + (me && me.guard ? ' (+4 guard)' : '');
             document.getElementById('my-dmg').innerText = myStats.dmg;
             document.getElementById('my-atk').innerText = myStats.atk >= 0 ? `+${myStats.atk}` : myStats.atk;
+            document.getElementById('my-luck').innerText = '+' + ((me && me.pity) || 0);
         }
 
         const banner = document.getElementById('round-result-banner');
@@ -1648,11 +1872,11 @@ body:not(.scr-screen-menu):not(.scr-screen-title) #howto-card { display: none; }
             banner.style.display = 'block';
             if (gameState.roundWinnerId === myId) {
                 banner.className = 'round-banner win';
-                banner.innerText = "🏆 JIJ HEBT DEZE RONDE GEWONNEN! 🏆";
+                banner.innerText = "🏆 YOU WON THIS ROUND! 🏆";
             } else {
                 let winner = gameState.players.find(p => p.id === gameState.roundWinnerId);
                 banner.className = 'round-banner lose';
-                banner.innerText = `💀 ${winner ? winner.name : 'Iemand'} heeft deze ronde gewonnen!`;
+                banner.innerText = `💀 ${winner ? winner.name : 'Someone'} won this round!`;
             }
         } else {
             banner.style.display = 'none';
@@ -1669,7 +1893,7 @@ body:not(.scr-screen-menu):not(.scr-screen-title) #howto-card { display: none; }
                 let rVal = initObj ? initObj.roll : '?';
                 let isCurrent = (pId === activePlayerId);
                 return `<div class="turn-sidebar-item ${isCurrent ? 'active' : ''}">
-                    <span>${idx + 1}. ${p ? p.name : 'Speler'}</span>
+                    <span>${idx + 1}. ${p ? p.name : 'Player'}</span>
                     <strong>🎲${rVal}</strong>
                 </div>`;
             }).join('');
@@ -1677,7 +1901,7 @@ body:not(.scr-screen-menu):not(.scr-screen-title) #howto-card { display: none; }
             turnSidebar.style.display = 'none';
         }
 
-        document.getElementById('status-banner').innerText = (gameState.statusMessage || "Spel bezig...") + (gameState.phase === 'TURN' && gameState.mutator ? `   |   ${gameState.mutator.name}: ${gameState.mutator.desc}` : '');
+        document.getElementById('status-banner').innerText = (gameState.statusMessage || "Game in progress...") + (gameState.phase === 'TURN' && gameState.mutator ? `   |   ${gameState.mutator.name}: ${gameState.mutator.desc}` : '');
         { let cg = document.getElementById('chat-log-g'); cg.innerHTML = (gameState.chat || []).map(m => m.n ? `<div><b style="color:#e0a93b">${m.n}:</b> ${m.t}</div>` : `<div style="color:#888"><i>${m.t}</i></div>`).join(''); cg.scrollTop = cg.scrollHeight; }
         document.getElementById('combat-log').innerHTML = (gameState.log || []).slice().reverse().map((l, i) => `<div style="opacity:${1 - i * 0.15}">${l}</div>`).join('');
 
@@ -1688,15 +1912,15 @@ body:not(.scr-screen-menu):not(.scr-screen-title) #howto-card { display: none; }
             let acts = '';
             if (gameState.phase === 'TURN' && activeTurnPlayerId === myId && me && me.hp > 0 && !gameState.busy && !gameState.paused && p.hp > 0) {
                 let dis = attackCooldownActive ? 'disabled' : '';
-                if (p.id !== myId) acts = `<div class="pc-actions"><button ${dis} onclick="event.stopPropagation();sendAttack('${p.id}','normal')">⚔️ Aanval ${hitChance(me, p)}%</button><button ${dis} class="heavy" onclick="event.stopPropagation();sendAttack('${p.id}','heavy')">🔨 Zwaar ${hitChance(me, p, true)}%</button></div>`;
-                else acts = `<div class="pc-actions"><button ${dis} class="def" onclick="event.stopPropagation();sendDefend()">🛡️ Verdedigen +4 AC</button></div>`;
+                if (p.id !== myId) acts = `<div class="pc-actions"><button ${dis} title="${hitTip(me, p, false)}" onclick="event.stopPropagation();sendAttack('${p.id}','normal')">⚔️ Attack ${hitChance(me, p)}%<small>needs ${rollNeeded(me, p, false)}+</small></button><button ${dis} class="heavy" title="${hitTip(me, p, true)}" onclick="event.stopPropagation();sendAttack('${p.id}','heavy')">🔨 Heavy ${hitChance(me, p, true)}%<small>needs ${rollNeeded(me, p, true)}+</small></button></div>`;
+                else acts = `<div class="pc-actions"><button ${dis} class="def" onclick="event.stopPropagation();sendDefend()">🛡️ Defend +4 AC</button></div>`;
             }
             return `
             <div id="player-card-${p.id}" class="player-card ${p.hp <= 0 ? 'dead' : ''} ${gameState.phase === 'TURN' && activeTurnPlayerId === p.id ? 'active-turn' : ''}" onclick="viewPlayerCards('${p.id}')">
-                <span class="turn-badge">Aan de beurt</span>
-                <strong>${p.name}</strong>${p.left ? ' (vertrokken)' : ''}${p.guard ? ' 🛡️' : ''}<br>
+                <span class="turn-badge">ACTIVE</span>
+                <strong>${p.name}</strong>${p.left ? ' (left)' : ''}${p.guard ? ' 🛡️' : ''}<br>
                 ❤️ ${p.hp}/${st.hp} · 🏆 ${p.wins}<div class="hpbar"><i style="width:${Math.max(0, p.hp / st.hp * 100)}%"></i></div>
-                🛡️ AC: ${st.def}${acts}
+                🛡️ AC: ${st.def + (p.guard ? 4 : 0)}${p.guard ? ' <span class="acbonus">(+4 guard)</span>' : ''}${p.pity > 0 ? ' · 🍀 +' + p.pity : ''}<div class="avatar-wrap">${avatarSVG(avOf(p), 135, false, p.hp <= 0 ? 'dead' : '')}</div>${acts}
             </div>
             `;
         }).join('');
@@ -1711,14 +1935,14 @@ body:not(.scr-screen-menu):not(.scr-screen-title) #howto-card { display: none; }
         const actionArea = document.getElementById('game-action-area');
 
         if (gameState.phase === 'INTERMISSION') {
-            actionArea.innerHTML = `<div class="intermission"><h3>⏸️ Pauze tussen de rondes</h3><p>Nieuwe spelers kunnen nu nog meedoen met deze code:</p><div class="bigcode">${curHostCode}</div>${isHost ? '<button onclick="addBot()">🤖 Bot toevoegen</button> ' : ''}<button onclick="copyLink()">📋 Kopieer uitnodigingslink</button>`
-                + (isHost ? `<div><button class="menu-btn" onclick="hostContinue()">▶ Doorgaan naar de volgende ronde</button></div>` : '<p>Wachten tot de host doorgaat...</p>') + '</div>';
+            actionArea.innerHTML = `<div class="intermission"><h3>⏸️ Break between rounds</h3><p>New players can still join with this code:</p><div class="bigcode">${curHostCode}</div>${isHost ? '<button onclick="addBot()">🤖 Add bot</button> ' : ''}<button onclick="copyLink()">📋 Copy invite link</button>`
+                + (isHost ? `<div><button class="menu-btn" onclick="hostContinue()">▶ Continue to the next round</button></div>` : '<p>Waiting for the host to continue...</p>') + '</div>';
         } else if (gameState.phase === 'CARD_PICK') {
             let activePickerId = gameState.cardPickQueue[gameState.pickerIndex];
             let choices = gameState.cardChoicesMap[activePickerId] || [];
             
             if (activePickerId === myId) {
-                let html = `<h3>Kies 1 kaart om je stats te upgraden:</h3>${(gameState.rerolled || {})[myId] ? '' : '<button onclick="sendReroll()">🔄 Herrol kaarten (1x)</button>'}<div class="card-selection">`;
+                let html = `<h3>Pick 1 card to upgrade your stats:</h3>${(gameState.rerolled || {})[myId] ? '' : '<button onclick="sendReroll()">🔄 Reroll cards (1x)</button>'}<div class="card-selection">`;
                 choices.forEach((c, idx) => {
                     let vTag = c.variant !== 'None' ? `<span class="variant-tag tag-${c.variant}">${c.variant}</span>` : '';
                     html += `
@@ -1734,26 +1958,26 @@ body:not(.scr-screen-menu):not(.scr-screen-title) #howto-card { display: none; }
                 actionArea.innerHTML = html;
             } else {
                 let picker = gameState.players.find(p => p.id === activePickerId);
-                actionArea.innerHTML = `<h3>Wachten tot <strong>${picker ? picker.name : 'iemand'}</strong> een kaart kiest...</h3>`;
+                actionArea.innerHTML = `<h3>Waiting for <strong>${picker ? picker.name : 'someone'}</strong> to pick a card...</h3>`;
             }
         } else if (gameState.phase === 'TURN') {
             if (activeTurnPlayerId === myId) {
                 if (me.hp <= 0) {
-                    actionArea.innerHTML = `<h3>Je bent uitgeschakeld deze ronde! Wacht op de volgende ronde.</h3>`;
+                    actionArea.innerHTML = `<h3>You are out this round! Wait for the next round.</h3>`;
                 } else {
-                    actionArea.innerHTML = '<h3>Jouw beurt! Klik bij een tegenstander op ⚔️ Aanval of 🔨 Zwaar, of verdedig bij je eigen kaart.</h3>';
+                    actionArea.innerHTML = '<h3>Your turn! Click ⚔️ Attack or 🔨 Heavy on an opponent, or defend on your own card.</h3>';
                 }
             } else {
                 let activeP = gameState.players.find(p => p.id === activeTurnPlayerId);
-                actionArea.innerHTML = `<h3>Het is de beurt van <strong>${activeP ? activeP.name : 'iemand'}</strong>...</h3>`;
+                actionArea.innerHTML = `<h3>Waiting for <strong>${activeP ? activeP.name : 'someone'}</strong> to play...</h3>`;
             }
         } else if (gameState.phase === 'GAME_OVER') {
             if (!overPlayed) { overPlayed = true; [523, 659, 784, 1047].forEach((f, i) => setTimeout(() => beep(f, 0.25, 'triangle', 0.08), i * 150)); }
             let html = `<h2 style="color:#e0a93b; text-align:center;">${gameState.statusMessage}</h2>`;
             if (isHost) {
-                html += `<div style="text-align:center;"><button class="menu-btn" onclick="returnToLobby()">Play Again (Terug naar Lobby & Settings)</button></div>`;
+                html += `<div style="text-align:center;"><button class="menu-btn" onclick="returnToLobby()">Play Again (back to Lobby & Settings)</button></div>`;
             } else {
-                html += `<p style="text-align:center;">Wachten tot de host een nieuwe game start...</p>`;
+                html += `<p style="text-align:center;">Waiting for the host to start a new game...</p>`;
             }
             actionArea.innerHTML = html;
         }
@@ -1812,8 +2036,8 @@ body:not(.scr-screen-menu):not(.scr-screen-title) #howto-card { display: none; }
 
     // ================= HOST ADMIN / CUSTOM MODE =================
     let admTarget = '', admCat = false, admSet = false, admVar = 'None', modalPid = '';
-    const SETTING_LIMITS = { targetWins: [1, 50, '🏆 Doel-wins', 1, 'setting-target-wins'], startHp: [1, 999, '❤️ Start-HP', 1, 'setting-start-hp'], startDef: [1, 99, '🛡️ Start-AC', 1, 'setting-start-def'],
-        cardCount: [1, 6, '🃏 Kaartkeuzes', 1, 'setting-card-count'], turnTime: [0, 300, '⏱️ Timer (sec, 0 = uit)', 5, 'setting-turn-time'], rollSpeed: [100, 3000, '🎲 Rol-animatie (ms)', 100, 'setting-roll-speed'] };
+    const SETTING_LIMITS = { targetWins: [1, 50, '🏆 Target wins', 1, 'setting-target-wins'], startHp: [1, 999, '❤️ Start HP', 1, 'setting-start-hp'], startDef: [1, 99, '🛡️ Start AC', 1, 'setting-start-def'],
+        cardCount: [1, 6, '🃏 Card choices', 1, 'setting-card-count'], turnTime: [0, 300, '⏱️ Timer (sec, 0 = off)', 5, 'setting-turn-time'], rollSpeed: [100, 3000, '🎲 Roll animation (ms)', 100, 'setting-roll-speed'] };
     function buildCard(r, i, variant) {
         let t = (CARD_TEMPLATES[r] || [])[i];
         if (!t) return null;
@@ -1838,7 +2062,7 @@ body:not(.scr-screen-menu):not(.scr-screen-title) #howto-card { display: none; }
     function toggleCustom() {
         if (!isHost) return;
         gameState.customMode = !gameState.customMode;
-        addLog(gameState.customMode ? '🛠️ Admin modus AAN' : '🛠️ Admin modus UIT');
+        addLog(gameState.customMode ? '🛠️ Admin mode ON' : '🛠️ Admin mode OFF');
         broadcastState();
     }
     function toggleAdminPanel() { document.getElementById('admin-panel').style.display === 'block' ? closeAdminPanel() : openAdminPanel(); }
@@ -1859,10 +2083,10 @@ body:not(.scr-screen-menu):not(.scr-screen-title) #howto-card { display: none; }
         let c = gameState.customMode, adm = isAdmin(), show = isHost || (c && adm);
         let fab = document.getElementById('admin-fab'), b = document.getElementById('admin-bar');
         fab.style.display = show ? 'block' : 'none';
-        fab.innerText = '🛠️ ADMIN' + (isHost ? (c ? ' (aan)' : ' (uit)') : '');
+        fab.innerText = '🛠️ ADMIN' + (isHost ? (c ? ' (on)' : ' (off)') : '');
         if (!show && document.getElementById('admin-panel').style.display === 'block') closeAdminPanel();
         b.style.display = (!adm && (c || gameState.paused)) ? 'block' : 'none';
-        b.innerHTML = `<div style="color:#d9782d">${c ? '🛠️ Admin modus actief. ' : ''}${gameState.paused ? '⏸️ Gepauzeerd door de host' : ''}</div>`;
+        b.innerHTML = `<div style="color:#d9782d">${c ? '🛠️ Admin mode active. ' : ''}${gameState.paused ? '⏸️ Paused by the host' : ''}</div>`;
         let ae = document.activeElement, typing = ae && (ae.tagName === 'INPUT' || ae.tagName === 'SELECT');
         if (!typing) {
             renderAdminPanel();
@@ -1875,25 +2099,25 @@ body:not(.scr-screen-menu):not(.scr-screen-title) #howto-card { display: none; }
         let c = gameState.customMode, inGame = gameState.phase !== 'LOBBY';
         const bt = (js, l, st) => `<button onclick="${js}" style="width:auto;display:inline-block;margin:2px;padding:6px 10px;min-height:32px;${st || ''}">${l}</button>`;
         let out = `<div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0">🛠️ Admin</h3>${bt('closeAdminPanel()', '✖')}</div>`;
-        if (isHost) out += bt('toggleCustom()', `Admin modus: ${c ? 'AAN' : 'UIT'}`, `background:${c ? '#d9782d' : '#3d2f25'}`);
-        if (!c) { document.getElementById('admin-panel-body').innerHTML = out + '<p style="color:#aaa">Admin modus staat uit. Zet hem aan om kaarten, stats en admin-rechten uit te delen.</p>'; return; }
-        out += '<div>' + bt("adminAll('card')", '🎁 Kaart voor iedereen') + bt("adminAll('clear')", '🗑️ Wis alle kaarten')
-            + (inGame ? bt("adminAll('heal')", '❤️ Genees iedereen') + bt("adminAll('restart')", '🔄 Ronde herstarten') + bt("adminAll('pause')", gameState.paused ? '▶️ Hervat' : '⏸️ Pauze') : '') + '</div>';
+        if (isHost) out += bt('toggleCustom()', `Admin mode: ${c ? 'ON' : 'OFF'}`, `background:${c ? '#d9782d' : '#3d2f25'}`);
+        if (!c) { document.getElementById('admin-panel-body').innerHTML = out + '<p style="color:#aaa">Admin mode is off. Turn it on to hand out cards, stats and admin rights.</p>'; return; }
+        out += '<div>' + bt("adminAll('card')", '🎁 Card for everyone') + bt("adminAll('clear')", '🗑️ Wipe all cards')
+            + (inGame ? bt("adminAll('heal')", '❤️ Heal everyone') + bt("adminAll('restart')", '🔄 Restart round') + bt("adminAll('pause')", gameState.paused ? '▶️ Resume' : '⏸️ Pause') : '') + '</div>';
         out += gameState.players.map(p => {
             let st = calculatePlayerStats(p), id = p.id, q = (k, v, l) => bt(`adminPlayer('${id}','${k}',${v})`, l);
-            return `<div class="arow${Date.now() < (flashUntil[p.id] || 0) ? ' flash' : ''}" style="background:#17110d;border-radius:8px;padding:8px;margin:6px 0"><b>${p.admin ? '👑 ' : ''}${p.name}${p.left ? ' (weg)' : ''}</b> ❤️${p.hp}/${st.hp} 🏆${p.wins} 🃏${p.cards.length}<br>`
+            return `<div class="arow${Date.now() < (flashUntil[p.id] || 0) ? ' flash' : ''}" style="background:#17110d;border-radius:8px;padding:8px;margin:6px 0"><b>${p.admin ? '👑 ' : ''}${p.name}${p.left ? ' (gone)' : ''}</b> ❤️${p.hp}/${st.hp} 🏆${p.wins} 🃏${p.cards.length}<br>`
                 + q('hp', 1, '❤️+') + q('hp', -1, '❤️-') + q('wins', 1, '🏆+') + q('wins', -1, '🏆-') + q('rand', 0, '🎁')
                 + (inGame ? q('revive', 0, '✨') + q('kill', 0, '💀') + (gameState.phase === 'TURN' ? q('win', 0, '🥇') : '') : '')
                 + bt(`viewPlayerCards('${id}')`, '⚙️ Details')
-                + (isHost && id !== myId ? q('grant', 0, p.admin ? '👑 Admin afnemen' : '👑 Admin geven') : '') + '</div>';
+                + (isHost && id !== myId ? q('grant', 0, p.admin ? '👑 Remove admin' : '👑 Make admin') : '') + '</div>';
         }).join('');
         let live = gameState.players.filter(p => !p.left);
         if (!live.some(p => p.id === admTarget)) admTarget = live.length ? live[0].id : '';
-        out += `<details ${admSet ? 'open' : ''} ontoggle="admSet = this.open" style="margin-top:10px"><summary style="cursor:pointer"><b>⚙️ Spelinstellingen</b></summary>`
+        out += `<details ${admSet ? 'open' : ''} ontoggle="admSet = this.open" style="margin-top:10px"><summary style="cursor:pointer"><b>⚙️ Game settings</b></summary>`
             + Object.keys(SETTING_LIMITS).map(k => { let L = SETTING_LIMITS[k]; return `<div style="margin:4px 0">${L[2]}: <b>${gameState.settings[k]}</b> ${bt(`adminSetting('${k}',${-L[3]})`, '−')}${bt(`adminSetting('${k}',${L[3]})`, '+')}</div>`; }).join('')
-            + '<div style="font-size:12px;color:#aaa">Start-HP/AC gelden vanaf de volgende ronde.</div></details>';
-        out += `<details ${admCat ? 'open' : ''} ontoggle="admCat = this.open" style="margin-top:10px"><summary style="cursor:pointer"><b>🃏 Specifieke kaart geven</b></summary>
-            <div style="margin:6px 0">Variant: <select onchange="admVar = this.value; renderAdminPanel()" style="width:auto;display:inline-block">${['None', 'Blessed', 'Cursed'].map(x => `<option value="${x}" ${x === admVar ? 'selected' : ''}>${x === 'None' ? 'Normaal' : x}</option>`).join('')}</select> Aan: <select onchange="admTarget = this.value" style="width:auto;display:inline-block">${live.map(p => `<option value="${p.id}" ${p.id === admTarget ? 'selected' : ''}>${p.name}</option>`).join('')}</select></div>`
+            + '<div style="font-size:12px;color:#aaa">Start HP/AC apply from the next round.</div></details>';
+        out += `<details ${admCat ? 'open' : ''} ontoggle="admCat = this.open" style="margin-top:10px"><summary style="cursor:pointer"><b>🃏 Give a specific card</b></summary>
+            <div style="margin:6px 0">Variant: <select onchange="admVar = this.value; renderAdminPanel()" style="width:auto;display:inline-block">${['None', 'Blessed', 'Cursed'].map(x => `<option value="${x}" ${x === admVar ? 'selected' : ''}>${x === 'None' ? 'Normal' : x}</option>`).join('')}</select> To: <select onchange="admTarget = this.value" style="width:auto;display:inline-block">${live.map(p => `<option value="${p.id}" ${p.id === admTarget ? 'selected' : ''}>${p.name}</option>`).join('')}</select></div>`
             + Object.keys(CARD_TEMPLATES).map(r => `<div style="margin-top:6px;color:#e0a93b"><b>${r}</b></div>` + CARD_TEMPLATES[r].map((t, i) =>
                 `<button onclick="adminGive('${r}',${i})" style="width:100%;text-align:left;margin:2px 0;padding:6px 10px;min-height:32px;background:#17110d">${t.icon} <b>${t.title}</b> <span style="font-size:12px">${cardText(buildCard(r, i, admVar)).replace(/<br>/g, ' · ')}</span></button>`).join('')).join('')
             + '</details>';
@@ -1919,10 +2143,10 @@ body:not(.scr-screen-menu):not(.scr-screen-title) #howto-card { display: none; }
     function execAll(kind, a) {
         if (!isHost || !gameState.customMode) return;
         let ps = gameState.players.filter(p => !p.left), msg = '';
-        if (kind === 'heal') { ps.forEach(p => p.hp = calculatePlayerStats(p).hp); msg = 'Iedereen is genezen'; }
-        else if (kind === 'card') { ps.forEach(p => gainCard(p, generateRandomCard())); msg = 'Iedereen kreeg een kaart'; }
-        else if (kind === 'clear') { ps.forEach(p => { if (p.cards.length) addEvent('clear', p, { n: p.cards.length }); p.cards = []; }); msg = 'Alle kaarten gewist'; }
-        else if (kind === 'pause') { gameState.paused = !gameState.paused; msg = gameState.paused ? 'Spel gepauzeerd' : 'Spel hervat'; }
+        if (kind === 'heal') { ps.forEach(p => p.hp = calculatePlayerStats(p).hp); msg = 'Everyone was healed'; }
+        else if (kind === 'card') { ps.forEach(p => gainCard(p, generateRandomCard())); msg = 'Everyone got a card'; }
+        else if (kind === 'clear') { ps.forEach(p => { if (p.cards.length) addEvent('clear', p, { n: p.cards.length }); p.cards = []; }); msg = 'All cards wiped'; }
+        else if (kind === 'pause') { gameState.paused = !gameState.paused; msg = gameState.paused ? 'Game paused' : 'Game resumed'; }
         else if (kind === 'set') {
             let L = SETTING_LIMITS[a && a.key];
             if (!L) return;
@@ -1932,7 +2156,7 @@ body:not(.scr-screen-menu):not(.scr-screen-title) #howto-card { display: none; }
             if (a.key === 'turnTime') timerKey = '';
             msg = `${L[2]} = ${val}`;
         }
-        else if (kind === 'restart') { if (gameState.phase !== 'TURN' && gameState.phase !== 'CARD_PICK') return; gameState.busy = false; startCombatPhase(); msg = 'Ronde herstart'; }
+        else if (kind === 'restart') { if (gameState.phase !== 'TURN' && gameState.phase !== 'CARD_PICK') return; gameState.busy = false; startCombatPhase(); msg = 'Round restarted'; }
         else return;
         addLog('🛠️ ' + msg); if (kind !== 'card' && kind !== 'clear') addEvent('global', null, { text: msg });
         adminDone();
@@ -1944,17 +2168,17 @@ body:not(.scr-screen-menu):not(.scr-screen-title) #howto-card { display: none; }
         let msg = '', n = Math.max(-5, Math.min(5, Number(v) || 0));
         if (k === 'hp') { p.hp = Math.max(0, Math.min(999, p.hp + n)); msg = `${p.name} HP ${n > 0 ? '+' : ''}${n}`; addEvent('hp', p, { v: n }); }
         else if (k === 'wins') { p.wins = Math.max(0, p.wins + n); msg = `${p.name} wins ${n > 0 ? '+' : ''}${n}`; addEvent('wins', p, { v: n }); }
-        else if (k === 'revive') { p.hp = calculatePlayerStats(p).hp; msg = `${p.name} is hersteld`; addEvent('revive', p); }
-        else if (k === 'kill') { p.hp = 0; msg = `${p.name} is uitgeschakeld`; addEvent('kill', p); }
-        else if (k === 'win') { if (gameState.phase !== 'TURN') return; gameState.players.forEach(y => { if (y !== p) y.hp = 0; }); p.hp = Math.max(1, p.hp); msg = `${p.name} wint de ronde`; addEvent('win', p); }
-        else if (k === 'rand') { gainCard(p, generateRandomCard()); msg = `${p.name} kreeg een random kaart`; }
-        else if (k === 'rm') { let c = p.cards.splice(Number(v), 1)[0]; if (!c) return; addEvent('card-', p, cardInfo(c)); msg = `${p.name} verloor kaart ${c.title}`; }
+        else if (k === 'revive') { p.hp = calculatePlayerStats(p).hp; msg = `${p.name} was revived`; addEvent('revive', p); }
+        else if (k === 'kill') { p.hp = 0; msg = `${p.name} was knocked out`; addEvent('kill', p); }
+        else if (k === 'win') { if (gameState.phase !== 'TURN') return; gameState.players.forEach(y => { if (y !== p) y.hp = 0; }); p.hp = Math.max(1, p.hp); msg = `${p.name} wins the round`; addEvent('win', p); }
+        else if (k === 'rand') { gainCard(p, generateRandomCard()); msg = `${p.name} got a random card`; }
+        else if (k === 'rm') { let c = p.cards.splice(Number(v), 1)[0]; if (!c) return; addEvent('card-', p, cardInfo(c)); msg = `${p.name} lost card ${c.title}`; }
         else if (k === 'give') {
             let parts = String(v).split('|'), variant = ['Blessed', 'Cursed'].includes(parts[2]) ? parts[2] : 'None';
             let card = buildCard(parts[0], Number(parts[1]), variant);
             if (!card) return;
             gainCard(p, card);
-            msg = `${p.name} kreeg ${variant !== 'None' ? variant + ' ' : ''}${card.title}`;
+            msg = `${p.name} got ${variant !== 'None' ? variant + ' ' : ''}${card.title}`;
         }
         else if (k === 'custom') {
             x = x || {};
@@ -1963,9 +2187,9 @@ body:not(.scr-screen-menu):not(.scr-screen-title) #howto-card { display: none; }
                 let q = Math.max(-99, Math.min(99, parseInt(x[s]) || 0));
                 if (q > 0) card.buffs[s] = q; else if (q < 0) card.debuffs[s] = q;
             });
-            gainCard(p, card); msg = `${p.name} kreeg kaart "${card.title}"`;
+            gainCard(p, card); msg = `${p.name} got card "${card.title}"`;
         }
-        else if (k === 'grant') { if (p.id === myId) return; p.admin = !p.admin; addEvent('grant', p, { on: p.admin }); msg = `${p.name} ${p.admin ? 'is nu admin' : 'is geen admin meer'}`; }
+        else if (k === 'grant') { if (p.id === myId) return; p.admin = !p.admin; addEvent('grant', p, { on: p.admin }); msg = `${p.name} ${p.admin ? 'is now admin' : 'is no longer admin'}`; }
         else return;
         addLog('🛠️ ' + msg);
         if (gameState.phase === 'TURN' && !gameState.busy) checkRoundEnd(false);
@@ -1974,13 +2198,13 @@ body:not(.scr-screen-menu):not(.scr-screen-title) #howto-card { display: none; }
     function adminTools(p) {
         if (!isAdmin()) return '';
         let id = p.id, out = '';
-        if (isHost && id !== myId) out += `<button class="btn-kick" onclick="kickPlayer('${id}');closeModal()">Kick</button>` + (gameState.phase === 'TURN' && gameState.turnOrder[gameState.turnIndex] === id ? `<button class="btn-kick" onclick="skipTurn();closeModal()">Beurt overslaan</button>` : '');
+        if (isHost && id !== myId) out += `<button class="btn-kick" onclick="kickPlayer('${id}');closeModal()">Kick</button>` + (gameState.phase === 'TURN' && gameState.turnOrder[gameState.turnIndex] === id ? `<button class="btn-kick" onclick="skipTurn();closeModal()">Skip turn</button>` : '');
         if (gameState.customMode) {
             const b = (k, v, l) => `<button onclick="adminPlayer('${id}','${k}',${v})" style="width:auto;display:inline-block;margin:2px">${l}</button>`;
             const f = (s) => `${s.toUpperCase()} <input id="adm-${s}" type="number" value="0" style="width:56px;display:inline-block;margin:2px">`;
-            out += `<div style="margin:8px 0;padding:8px;border:1px dashed #d9782d;border-radius:8px"><b>🛠️ Admin</b><br>${b('hp', 1, '❤️ +1')}${b('hp', -1, '❤️ -1')}${b('wins', 1, '🏆 +1')}${b('wins', -1, '🏆 -1')}${b('rand', 0, '🎁 Random kaart')}`
-                + `<br><input id="adm-title" placeholder="Kaartnaam" maxlength="16" style="width:120px;display:inline-block;margin:2px"> ${f('hp')}${f('def')}${f('dmg')}${f('atk')}`
-                + `<button onclick="adminPlayer('${id}','custom',0)" style="width:auto;display:inline-block;margin:2px">➕ Eigen kaart geven</button></div>`;
+            out += `<div style="margin:8px 0;padding:8px;border:1px dashed #d9782d;border-radius:8px"><b>🛠️ Admin</b><br>${b('hp', 1, '❤️ +1')}${b('hp', -1, '❤️ -1')}${b('wins', 1, '🏆 +1')}${b('wins', -1, '🏆 -1')}${b('rand', 0, '🎁 Random card')}`
+                + `<br><input id="adm-title" placeholder="Card name" maxlength="16" style="width:120px;display:inline-block;margin:2px"> ${f('hp')}${f('def')}${f('dmg')}${f('atk')}`
+                + `<button onclick="adminPlayer('${id}','custom',0)" style="width:auto;display:inline-block;margin:2px">➕ Give custom card</button></div>`;
         }
         return out;
     }
@@ -1992,7 +2216,7 @@ body:not(.scr-screen-menu):not(.scr-screen-title) #howto-card { display: none; }
 
         let st = calculatePlayerStats(player);
 
-        document.getElementById('modal-player-name').innerText = `Details van ${player.name}`;
+        document.getElementById('modal-player-name').innerText = `Details of ${player.name}`;
         
         document.getElementById('modal-player-stats').innerHTML = `
             <div class="stat-box">🏆 Wins: ${player.wins}/${gameState.settings.targetWins}</div>
@@ -2004,7 +2228,7 @@ body:not(.scr-screen-menu):not(.scr-screen-title) #howto-card { display: none; }
 
         const container = document.getElementById('modal-player-cards');
         if (player.cards.length === 0) {
-            container.innerHTML = "<p>Deze speler heeft nog geen kaarten.</p>";
+            container.innerHTML = "<p>This player has no cards yet.</p>";
         } else {
             container.innerHTML = player.cards.map((c, ci) => `
                 <div class="mini-card rarity-${c.rarity} variant-${c.variant}">
@@ -2044,7 +2268,7 @@ const INITIAL_STATE = JSON.stringify(gameState);
             d.style.cssText = `left:${Math.random() * 96}%;--m:${cols[i % 5]};animation-duration:${16 + Math.random() * 18}s;animation-delay:${-Math.random() * 30}s;--r0:${(Math.random() * 60 - 30) | 0}deg;--r1:${(Math.random() * 120 - 60) | 0}deg`;
             d.innerHTML = '<span>' + ic[i % ic.length] + '</span>'; bg.appendChild(d);
         }
-        showScreen('screen-title');
+        initAvatars(); applyBg(); showScreen('screen-title');
         setTimeout(() => { let b = document.getElementById('boot'); if (b) b.remove(); }, 3600);
     })();
 </script>
