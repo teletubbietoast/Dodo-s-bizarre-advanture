@@ -1,18 +1,18 @@
 # Dodo-s-bizarre-advanture
 **Teamleden:**
 
-Kas Verheijen (kasdepas-gitguthub) : Manager
+kasdepas-gitguthub : Manager
 
-Teun Spelten (teletubbie toast): Product
+teletubbie toast: Product
 
-Luuk Munnik (luukmunnik1610-crypto): Marketing
+luukmunnik1610-crypto: Marketing
 
-Dogu Senyurt (misteregg211-tech): Kwaliteit
+misteregg211-tech: Kwaliteit
 
 ## The Cards
 
 ## Klantwens
-[Wie is de klant en wat wil die kunnen doen?]
+De klant is Poki.com, en de wens is wil meer herspeelbare webgames op het platform om spelers vaker te laten terugkeren en snelle uitval na één sessie te verminderen.
 
 # Hoofdissues
 - [D) Klantvraag en ontwerp](https://github.com/teletubbietoast/Dodo-s-bizarre-advanture/issues/9)
@@ -21,8 +21,9 @@ Dogu Senyurt (misteregg211-tech): Kwaliteit
 - [M) Uitleg en samenwerking](https://github.com/teletubbietoast/Dodo-s-bizarre-advanture/issues/12)
 
 ## Zo gebruik je het
-1. [Waar begin je?]
-2. [Wat doe je en wat zie je daarna?]
+1. Je download de index.html en opent het om naar de website te gaan.
+2. Je maakt een lobby of joined een lobby
+3. Je speelt het
 
 ## Code en demo
 - [Broncode](https://github.com/TEAM/REPO)
