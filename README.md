@@ -26,5 +26,5 @@ De klant is Poki.com, en de wens is wil meer herspeelbare webgames op het platfo
 3. Je speelt het
 
 ## Code en demo
-- [Broncode](https://github.com/TEAM/REPO)
+- [Broncode](https://github.com/teletubbietoast/Dodo-s-bizarre-advanture/blob/main/index.html)
 - [Open de demo](https://JULLIE-DEMO)
