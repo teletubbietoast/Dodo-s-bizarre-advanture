@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>The Card</title>
+    <title>The Cards</title>
     <script src="https://unpkg.com/peerjs@1.5.2/dist/peerjs.min.js"></script>
     <style>
         * { box-sizing: border-box; }
@@ -559,159 +559,234 @@ body.scr-screen-game #bg-cards, body.scr-screen-lobby #bg-cards { display: none;
 .avatar-btn { width: 108px; height: 146px; } .optbtn { width: 100px; height: auto; gap: 2px; }
 .av-prev { width: 230px; }
 .avatar-wrap { min-height: 135px; } .optbtn { width: 104px; }
+
+/* ===== lobby layout ===== */
+.lobby-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; margin-bottom: 8px; } .lobby-actions { display: flex; gap: 8px; flex-wrap: wrap; } .lobby-actions button { margin: 0; }
+.lobby-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 16px; margin-top: 10px; align-items: start; }
+.lobby-col { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.panel { background: #211913; border: 3px solid #0b0806; box-shadow: 4px 4px 0 #0b0806; padding: 12px 14px; } .panel h3 { margin: 0 0 10px; color: #e0a93b; } #host-settings-area { display: none; flex-direction: column; gap: 14px; }
+.lobby-players { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; }
+.lp { background: #3d2f25; border: 3px solid #0b0806; padding: 8px; text-align: center; display: flex; flex-direction: column; gap: 6px; align-items: center; } .lp button { margin: 0; padding: 4px 10px; min-height: 28px; font-size: 12px; }
+.lp.team0 { border-color: #d8302c; } .lp.team1 { border-color: #3fb0f0; } .teambtn.t0 { background: #d8302c; } .teambtn.t1 { background: #3fb0f0; color: #111; }
+.chat-log { background: #17110d; height: 160px; overflow-y: auto; padding: 8px; font-size: 14px; margin-bottom: 6px; }
+.check { display: flex; gap: 8px; align-items: center; } .check input { width: auto; margin: 0; } .muted { color: #8a7a68; font-size: 13px; } .sumlist { margin: 0; padding-left: 18px; line-height: 1.7; }
+.start-big { width: 100%; font-size: 20px; padding: 14px; } .settings-grid > div > label { display: block; font-size: 13px; margin-bottom: 3px; }
+@media (max-width: 900px) { .lobby-grid { grid-template-columns: 1fr; } }
+/* ===== game extras ===== */
+.mode-chip { font-weight: 700; color: #e0a93b; min-height: 0; margin: 4px 0; } .mode-chip:empty { display: none; }
+.dice-calc { margin-top: 8px; font-size: 18px; font-weight: 700; text-align: center; } .dice-calc .hitw { color: #7fd36b; } .dice-calc .missw { color: #e0705a; }
+.ally { font-size: 13px; color: #8ec7ff; padding: 8px 0; text-align: center; width: 100%; }
+.player-card[data-team="0"] { border-left: 8px solid #d8302c; } .player-card[data-team="1"] { border-left: 8px solid #3fb0f0; }
+.card-back { background: repeating-linear-gradient(45deg, #5a3a2a 0 8px, #3d2618 8px 16px) !important; color: #f3e6c8 !important; text-align: center; } .card-back .card-title, .card-back .card-stats { color: #f3e6c8 !important; text-shadow: none !important; } .card-back .card-icon { font-size: 64px !important; filter: none !important; color: #e0a93b; }
+.podium { display: flex; justify-content: center; align-items: flex-end; gap: 14px; margin: 14px 0; flex-wrap: wrap; }
+.pod { background: #211913; border: 3px solid #0b0806; padding: 8px 14px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 120px; } .pod.p0 { border-color: #e0a93b; padding-bottom: 20px; } .pod span { color: #e0a93b; }
+/* ===== screen effects ===== */
+#fx-flash { position: fixed; inset: 0; opacity: 0; pointer-events: none; z-index: 96; } #fx-layer { position: fixed; inset: 0; pointer-events: none; z-index: 97; overflow: hidden; }
+#fx-layer i { position: absolute; width: 7px; height: 7px; animation: part .8s ease-out forwards; } #fx-layer b { position: absolute; top: -14px; width: 9px; height: 14px; animation: fall linear forwards; }
+@keyframes part { from { transform: translate(0, 0) rotate(0); opacity: 1; } to { transform: translate(var(--dx), calc(var(--dy) + 60px)) rotate(var(--rot)); opacity: 0; } }
+@keyframes fall { to { transform: translate(var(--sw), 108vh) rotate(720deg); } }
+.player-card.hurt { animation: hurtJit .45s; } .player-card.lunge { animation: lungeUp .35s; }
+@keyframes hurtJit { 0%, 100% { transform: none; } 15% { transform: translate(-7px, 2px) rotate(-1.5deg); filter: brightness(2); } 35% { transform: translate(6px, -2px) rotate(1.2deg); } 60% { transform: translate(-3px, 1px); } }
+@keyframes lungeUp { 0%, 100% { transform: none; } 40% { transform: translateY(-14px) scale(1.04); } }
+.target-damage-pop { font-size: 28px !important; text-shadow: 2px 2px 0 #000, -1px -1px 0 #000 !important; } .crit-pop { font-size: 36px !important; color: #f4c542 !important; }
+#fx-btn { position: fixed; top: 10px; right: 106px; z-index: 90; margin: 0; padding: 6px 10px; min-height: 36px; background: #3d2f25; }
+
+/* ===== admin drawer v2 ===== */
+#admin-panel { width: min(440px, 94vw) !important; } .adm-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; } .adm-head h3 { margin: 0; } .adm-head button { margin: 0; }
+.adm-label { margin: 10px 0 4px; font-weight: 700; color: #e0a93b; font-size: 13px; text-transform: uppercase; letter-spacing: .06em; } .adm-label small { color: #8a7a68; text-transform: none; letter-spacing: 0; font-weight: 400; }
+.chips { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 8px; } .chip { flex: none; display: flex; flex-direction: column; align-items: center; width: 84px; padding: 6px 4px; margin: 0; background: #3d2f25; font-size: 12px; line-height: 1.25; text-transform: none; letter-spacing: 0; }
+.chip.sel { outline: 3px solid #e0a93b; background: #5a4636; } .chip span { max-width: 76px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 700; } .chip small { opacity: .85; }
+.adm-card { background: #17110d; border: 2px solid #0b0806; padding: 10px; margin: 6px 0 10px; } .adm-card h4 { margin: 0 0 6px; color: #f3e6c8; }
+.stepper { display: flex; align-items: center; gap: 6px; margin: 6px 0; flex-wrap: wrap; } .stepper b { font-size: 14px; } .stepper button, .sq { margin: 2px; padding: 6px 10px; min-height: 34px; font-size: 13px; }
+.adm-actions { display: flex; flex-wrap: wrap; gap: 4px; } .adm-actions button, .adm-actions select { margin: 2px; padding: 7px 10px; min-height: 34px; font-size: 13px; width: auto; }
+.owned { display: flex; gap: 8px; flex-wrap: wrap; } .own { position: relative; background: #efe3c2; border: 2px solid #0b0806; padding: 3px; border-left-width: 5px; } .own button { position: absolute; top: -9px; right: -9px; width: 22px; height: 22px; min-height: 0; padding: 0; margin: 0; font-size: 11px; background: #c8452f; border-radius: 50%; }
+.adm-sec { margin: 8px 0; background: #211913; border: 2px solid #0b0806; padding: 6px 10px; } .adm-sec summary { cursor: pointer; font-weight: 700; padding: 6px 0; } .adm-sec[open] summary { border-bottom: 1px dashed #5a4636; margin-bottom: 8px; }
+.adm-filters { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; margin-bottom: 6px; } .pill { margin: 0; padding: 4px 10px; min-height: 28px; font-size: 12px; background: #3d2f25; border-radius: 14px; } .pill.sel { background: #e0a93b; color: #111; } .adm-filters select { width: auto; margin: 0 0 0 auto; padding: 4px; }
+.adm-search { width: 100%; box-sizing: border-box; margin: 0 0 8px; } .catalog { display: grid; grid-template-columns: repeat(auto-fill, minmax(116px, 1fr)); gap: 6px; max-height: 360px; overflow-y: auto; }
+.cat { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 4px; margin: 0; background: #f1e6c9; color: #1d140e; border: 2px solid #0b0806; border-left-width: 6px; text-transform: none; letter-spacing: 0; box-shadow: none; font-size: 12px; line-height: 1.2; } .cat b { font-size: 13px; } .cat small { font-size: 11px; opacity: .8; } .cat:hover { background: #fff6dc; transform: translateY(-2px); }
+.cat.r-Common, .own.r-Common { border-left-color: #8c8c8c; } .cat.r-Uncommon, .own.r-Uncommon { border-left-color: #6cc55a; } .cat.r-Rare, .own.r-Rare { border-left-color: #3fb0f0; } .cat.r-Legendary, .own.r-Legendary { border-left-color: #e8b53a; }
+.custom-form input { width: 100%; box-sizing: border-box; } .cf-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 6px 0; } .cf-grid label { font-size: 12px; } .cf-grid input { width: 100%; padding: 4px; }
+.adm-quick { margin: 8px 0; padding: 8px; border: 1px dashed #d9782d; } .adm-quick button { margin: 4px 0 0; }
+.card-icon, .ct-icon, .mc-icon { filter: none !important; display: flex; justify-content: center; align-items: center; } .picon { image-rendering: pixelated; }
+
+/* pick / break screens: put the thing you must act on above the player list */
+.game-main { display: flex; flex-direction: column; min-width: 0; }
+#screen-game[data-phase="CARD_PICK"] #game-action-area, #screen-game[data-phase="INTERMISSION"] #game-action-area, #screen-game[data-phase="GAME_OVER"] #game-action-area { order: -5; }
+#screen-game[data-phase="CARD_PICK"] #status-banner, #screen-game[data-phase="INTERMISSION"] #status-banner, #screen-game[data-phase="GAME_OVER"] #status-banner, #mode-chip, #timer-badge { order: -9; }
+#game-action-area .card-selection { gap: 12px; }
+
+/* ===== v3: menus, tutorial, focused game screen ===== */
+body.scr-screen-menu .container, body.scr-screen-title .container { width: min(680px, calc(100% - 32px)) !important; }
+.menu-panel { width: min(640px, 100%); padding: 22px; }
+.menu-who { display: flex; gap: 14px; margin-bottom: 16px; align-items: flex-end; } .menu-who-fields { flex: 1; } .menu-who-fields input { margin-bottom: 4px !important; }
+.link-btn { background: none !important; border: 0 !important; box-shadow: none !important; color: #e0a93b; text-transform: none; letter-spacing: 0; padding: 4px 0; min-height: 0; text-decoration: underline; font-size: 14px; width: auto !important; margin: 0 !important; } .link-btn:hover { color: #fff; transform: none; }
+.menu-choices { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.choice { background: #211913; border: 2px solid #0b0806; border-top-width: 6px; padding: 12px; display: flex; flex-direction: column; gap: 6px; } .choice.host { border-top-color: #d9782d; } .choice.join { border-top-color: #3f8f86; }
+.choice h4 { margin: 0; font-size: 20px; } .choice p { margin: 0 0 4px; font-size: 13px; color: #a79884; flex: 1; } .choice button, .choice input { width: 100% !important; margin: 0 !important; box-sizing: border-box; max-width: none !important; }
+.menu-foot { margin-top: 12px; text-align: center; } .title-btns { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+@media (max-width: 560px) { .menu-choices { grid-template-columns: 1fr; } }
+#help-btn { position: fixed; top: 10px; right: 154px; z-index: 90; margin: 0; padding: 6px 10px; min-height: 36px; background: #3d2f25; }
+/* tutorial */
+.howto { max-width: 820px !important; width: min(820px, 96vw); max-height: 94vh; overflow-y: auto; } .howto h2 { margin: 6px 0 10px; }
+.tut-head { display: flex; justify-content: space-between; align-items: center; color: #8a7a68; font-size: 13px; } .tut-head button { margin: 0; }
+.tut-stage { background: radial-gradient(circle at 50% 25%, #3a2c22, #17110d 75%); border: 3px solid #0b0806; padding: 18px; min-height: 230px; display: flex; flex-direction: column; gap: 14px; align-items: center; justify-content: center; }
+.tut-row { display: flex; align-items: flex-end; justify-content: center; gap: 14px; flex-wrap: wrap; } .tut-row.small { gap: 8px; align-items: center; } .tut-title { font-size: clamp(36px, 7vw, 64px) !important; margin: 0 !important; }
+.bobbing { animation: bob 2.4s ease-in-out infinite; } .tarrow { font-size: 34px; color: #e0a93b; align-self: center; } .vs { font-weight: 700; color: #8a7a68; align-self: center; font-size: 20px; }
+.tcode { background: #f6ecd2; color: #1d140e; border: 3px solid #0b0806; padding: 8px 16px; text-align: center; align-self: center; box-shadow: 4px 4px 0 #0b0806; } .tcode small { display: block; font-size: 12px; } .tcode b { font: 30px 'Permanent Marker', 'Segoe Print', cursive; letter-spacing: .12em; }
+.tstats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-self: center; } .tbub { display: flex; align-items: center; gap: 8px; background: #2a2019; border: 2px solid #0b0806; padding: 6px 10px; } .tbub small { display: block; color: #a79884; font-size: 12px; } .tbub b { font-size: 16px; }
+.tcard { width: 118px; background: #fff; color: #1d140e; border: 2px solid #111; box-shadow: 4px 4px 0 #0b0806; display: flex; flex-direction: column; align-items: center; padding: 4px 4px 8px; text-align: center; gap: 2px;
+  background-image: linear-gradient(90deg, transparent 15%, var(--m, #8c8c8c) 15%, var(--m, #8c8c8c) calc(15% + 2px), transparent calc(15% + 2px)), repeating-linear-gradient(180deg, transparent 0 15px, rgba(63,176,240,.7) 15px 16px); }
+.tcard.r-Uncommon { --m: #6cc55a; } .tcard.r-Rare { --m: #3fb0f0; } .tcard.r-Legendary { --m: #e8b53a; } .tcard .rar { align-self: flex-end; font: 700 12px 'Patrick Hand', cursive; color: var(--m, #8c8c8c); } .tcard b { font: 16px 'Permanent Marker', 'Segoe Print', cursive; } .tcard span:last-child { font: 15px 'Patrick Hand', 'Segoe Print', cursive; }
+.tdie { width: 58px; height: 58px; background: #d8302c; border: 3px solid #0b0806; box-shadow: 3px 3px 0 #0b0806; display: flex; align-items: center; justify-content: center; font: 28px 'Alfa Slab One', Georgia, serif; color: #fff; }
+.eqbox { display: flex; align-items: center; gap: 8px; align-self: center; font-size: 26px; } .eqbox .big { font-size: 32px; color: #e0a93b; } .tbadge { display: flex; align-items: center; gap: 4px; background: #2a2019; border: 2px solid #0b0806; padding: 3px 8px; font-weight: 700; font-size: 20px; }
+.res { font: 26px 'Alfa Slab One', Georgia, serif; align-self: center; padding: 4px 10px; border: 3px solid #0b0806; } .res.hit { background: #6cc55a; color: #12301a; animation: pulseBtn .7s infinite alternate; } .res.miss { background: #8c8c8c; color: #222; font-size: 18px; }
+.tpanel { background: #2a2019; border: 3px solid #0b0806; padding: 12px 18px; display: flex; flex-direction: column; align-items: center; gap: 6px; min-width: 190px; text-align: center; } .tpanel small { color: #a79884; } .tp-ico.bub { position: relative; } .shieldbub { position: absolute; right: -18px; top: 0; }
+.progress { width: min(380px, 90%); height: 28px; background: #17110d; border: 3px solid #0b0806; position: relative; } .progress i { display: block; height: 100%; background: #e0a93b; } .progress span { position: absolute; inset: 0; text-align: center; font-weight: 700; line-height: 22px; text-shadow: 1px 1px 0 #000; color: #fff; }
+.team { padding: 10px; border: 3px solid #0b0806; display: flex; align-items: flex-end; gap: 6px; flex-wrap: wrap; justify-content: center; } .team b { width: 100%; text-align: center; } .team.red { background: #4a1d1b; } .team.blue { background: #1b3548; }
+.chips2 { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; } .chips2 span { background: #2a2019; border: 2px solid #0b0806; padding: 4px 10px; font-weight: 700; font-size: 14px; }
+.tut-text { margin: 12px 0 4px; line-height: 1.5; } .tut-text p { margin: 6px 0; }
+.tut-nav { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 10px; } .tut-nav button { margin: 0; } .dots span { width: 12px; height: 12px; display: inline-block; background: #5a4636; margin: 0 3px; cursor: pointer; } .dots .on { background: #e0a93b; }
+/* game screen */
+body.scr-screen-game .container > h1 { display: none; }
+.gtop { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; background: #211913; border: 3px solid #0b0806; padding: 8px 12px; box-shadow: 4px 4px 0 #0b0806; }
+.gme { display: flex; align-items: center; gap: 8px; } .gme-av { background: #17110d; border: 2px solid #0b0806; padding: 2px; } .gme b { font-size: 17px; } .gme-wins { color: #e0a93b; font-size: 13px; font-weight: 700; }
+.gtop .stat-boxes-group { display: flex !important; gap: 6px; flex: none; } .gtop .stat-box { padding: 4px 10px; font-size: 16px; font-weight: 700; border-radius: 0; }
+.gstatus { flex: 1; min-width: 220px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; } .gstatus .status-banner { flex: 1; margin: 0; padding: 7px 10px; font-size: 15px; box-shadow: none; } .timer-badge { font-weight: 700; color: #e0a93b; font-size: 18px; } .timer-badge:empty { display: none; }
+.turn-strip { display: flex; gap: 4px; align-items: center; overflow-x: auto; padding: 8px 0 2px; min-height: 0; } .turn-strip:empty { display: none; } .ts-label { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: #8a7a68; margin-right: 6px; }
+.ts { display: flex; flex-direction: column; align-items: center; opacity: .6; padding: 2px 6px; border: 2px solid transparent; } .ts small { font-size: 11px; max-width: 64px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .ts.on { opacity: 1; border-color: #d9782d; background: #3d2f25; } .ts.out { opacity: .3; filter: grayscale(1); } .ts-arrow { color: #5a4636; font-size: 20px; }
+.arena { grid-template-columns: repeat(auto-fill, minmax(200px, 250px)) !important; gap: 14px !important; margin-top: 10px; justify-content: start; }
+.ptile { padding: 10px 12px 12px !important; display: flex; flex-direction: column; gap: 4px; position: relative; } .pt-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; } .pt-name { font-weight: 700; font-size: 16px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pt-ac { background: #2b3a52; border: 2px solid #0b0806; padding: 0 6px; font-weight: 700; font-size: 14px; flex: none; } .pt-ac.guard { background: #2f7a74; }
+.ptile .avatar-wrap { margin: 2px 0; min-height: 108px; } .pt-hp { display: flex; align-items: center; gap: 8px; } .hpbar.big { flex: 1; height: 18px; position: relative; margin: 0; } .hpbar.big em { position: absolute; inset: 0; text-align: center; font: 700 12px/14px 'Barlow', sans-serif; font-style: normal; color: #fff; text-shadow: 1px 1px 0 #000; } .pt-wins { font-weight: 700; font-size: 14px; color: #e0a93b; }
+.ptile .pc-actions { margin-top: 6px; } .ptile .turn-badge { top: -11px !important; }
+#screen-game[data-phase="CARD_PICK"] .ptile .avatar-wrap, #screen-game[data-phase="CARD_PICK"] .ptile .pc-actions { display: none; }
+#screen-game[data-phase="CARD_PICK"] .arena { grid-template-columns: repeat(auto-fill, minmax(170px, 200px)) !important; }
+#game-action-area > h3, #game-action-area > h4 { font-size: 16px; margin: 8px 0; color: #d6c7a8; } .dice-container { margin: 6px 0; }
+#info-btn { position: fixed; right: 16px; bottom: 16px; z-index: 81; margin: 0; padding: 10px 16px; background: #3d2f25; } .badge { background: #d8302c; padding: 0 7px; border-radius: 10px; font-size: 12px; }
+#info-drawer { position: fixed; right: 16px; bottom: 70px; width: min(340px, 92vw); max-height: 72vh; overflow-y: auto; background: #211913; border: 3px solid #0b0806; box-shadow: 5px 5px 0 #0b0806; padding: 10px; z-index: 80; display: none; flex-direction: column; gap: 6px; } #info-drawer.open { display: flex; }
+#info-drawer .combat-log { min-height: 96px; max-height: 96px; } #info-drawer .chat-log { height: 120px; margin: 0; }
+body:not(.scr-screen-game) #info-btn, body:not(.scr-screen-game) #info-drawer { display: none !important; }
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Barlow:wght@400;600;700&family=Permanent+Marker&family=Patrick+Hand&display=swap" rel="stylesheet">
 </head>
 <body>
 <div id="toast-stack"></div>
+<div id="fx-flash"></div><div id="fx-layer"></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="ink"><feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.5"/></filter></svg>
 
 <div id="boot" onclick="this.remove()"><div class="boot-logo"><div class="boot-dd">DDba</div><div class="boot-prod">Productions</div></div></div>
 <div id="bg-cards" aria-hidden="true"></div>
-<div id="menu-art" aria-hidden="true"><div class="logo-fan"><div class="logo-card lc1"><span>🛡️</span></div><div class="logo-card lc3"><span>⚡</span></div><div class="logo-card lc2"><span>⚔️</span></div></div><div class="big-title"><span class="c1">T</span><span class="c1">H</span><span class="c1">E</span> <span class="c2">C</span><span class="c3">A</span><span class="c4">R</span><span class="c5">D</span></div><div id="menu-lineup" class="lineup"></div></div>
+<div id="menu-art" aria-hidden="true"><div class="logo-fan"><div class="logo-card lc1"><span>🛡️</span></div><div class="logo-card lc3"><span>⚡</span></div><div class="logo-card lc2"><span>⚔️</span></div></div><div class="big-title"><span class="c1">T</span><span class="c1">H</span><span class="c1">E</span> <span class="c2">C</span><span class="c3">A</span><span class="c4">R</span><span class="c5">D</span><span class="c1">S</span></div><div id="menu-lineup" class="lineup"></div></div>
 <div id="yt-holder-wrap" style="position:fixed;left:-9999px;top:0;width:2px;height:2px;overflow:hidden"><div id="yt-holder"></div></div>
 <div class="container" id="main-container">
-    <h1>The Card</h1>
+    <h1>The Cards</h1>
     <button id="mute-btn" onclick="toggleMute()" title="Sound and music">🔊</button>
     <button id="bg-btn" onclick="cycleBg()" title="Change background">🖼️</button>
+    <button id="fx-btn" onclick="toggleFx()" title="Screen effects on/off">💥</button>
+    <button id="help-btn" onclick="openHowTo()" title="How to play">❓</button>
     <button id="leave-btn" onclick="leaveGame()">🚪 Leave</button>
     <div id="admin-bar" style="display:none;margin:8px 0"></div>
 
     <!-- 0. TITLE -->
     <div id="screen-title" class="screen active">
-        <div class="menu-logo mobile-logo"><span class="c1">T</span><span class="c1">H</span><span class="c1">E</span> <span class="c2">C</span><span class="c3">A</span><span class="c4">R</span><span class="c5">D</span></div>
+        <div class="menu-logo mobile-logo"><span class="c1">T</span><span class="c1">H</span><span class="c1">E</span> <span class="c2">C</span><span class="c3">A</span><span class="c4">R</span><span class="c5">D</span><span class="c1">S</span></div>
         <p class="tagline">Collect cards. Roll the dice. Be the last one standing.</p>
-        <button class="btn-host start-btn" onclick="startGame()">▶ Start</button>
+        <div class="title-btns"><button class="btn-host start-btn" onclick="startGame()">▶ Start</button><button class="link-btn" onclick="openHowTo()">❓ How to play</button></div>
         <p class="credit">🎵 Music: Kevin MacLeod (incompetech.com), CC BY</p>
     </div>
 
     <!-- 1. MAIN MENU -->
     <div id="screen-menu" class="screen">
         <div class="menu-panel">
-            <div class="menu-logo mobile-logo"><span class="c1">T</span><span class="c1">H</span><span class="c1">E</span> <span class="c2">C</span><span class="c3">A</span><span class="c4">R</span><span class="c5">D</span></div>
-            <div class="avatar-row">
+            <div class="menu-logo mobile-logo"><span class="c1">T</span><span class="c1">H</span><span class="c1">E</span> <span class="c2">C</span><span class="c3">A</span><span class="c4">R</span><span class="c5">D</span><span class="c1">S</span></div>
+            <div class="menu-who">
                 <div id="menu-avatar" class="avatar-btn" onclick="openAvatarEditor()" title="Customize your avatar"></div>
-                <div style="flex:1"><label for="username">Your name</label><input type="text" id="username" placeholder="Name" maxlength="16"></div>
+                <div class="menu-who-fields"><label for="username">Your name</label><input type="text" id="username" placeholder="Enter a name" maxlength="16"><button class="link-btn" onclick="openAvatarEditor()">🎨 Customize avatar</button></div>
             </div>
-            <button class="btn-avatar" onclick="openAvatarEditor()">🎨 Customize avatar</button>
-            <button class="btn-host" onclick="createHost()">🎴 Host a new game</button>
-            <div class="menu-or"><span>or join a game</span></div>
-            <div class="chatrow"><input type="text" id="join-code" placeholder="CODE" maxlength="14" style="text-transform:uppercase"><button class="btn-join" onclick="joinGame()">Join</button></div>
+            <div class="menu-choices">
+                <div class="choice host"><h4>🎴 Host</h4><p>Create a lobby and invite your friends.</p><button class="btn-host" onclick="createHost()">Host a game</button></div>
+                <div class="choice join"><h4>🔑 Join</h4><p>Got a code? Jump into a friend's game.</p><input type="text" id="join-code" placeholder="CODE" maxlength="14" style="text-transform:uppercase"><button class="btn-join" onclick="joinGame()">Join game</button></div>
+            </div>
             <div id="menu-conn-status" class="conn-status"></div>
+            <div class="menu-foot"><button class="link-btn" onclick="openHowTo()">❓ How to play</button></div>
         </div>
         <button id="howto-card" onclick="openHowTo()" title="How does the game work?"><span class="q">?</span><small>How to play</small></button>
     </div>
 
-    <!-- 2. LOBBY & INSTELLINGEN -->
+    <!-- 2. LOBBY -->
     <div id="screen-lobby" class="screen">
-        <h2>Lobby Code: <span id="display-code" style="color:#e0a93b;"></span></h2>
-        <p>Share this code with your friends so they can join.</p>
-        <button onclick="copyLink()">📋 Copy invite link</button> <button onclick="openAvatarEditor()" style="background:#7a4a6d">🎨 Customize avatar</button>
-        
-        <div id="lobby-conn-status" class="conn-status"></div>
-
-        <h3>Players in Lobby:</h3>
-        <div id="lobby-players" style="display:flex; gap:10px; flex-wrap:wrap;"></div>
-
-        <h3>💬 Lobby chat</h3>
-        <div id="chat-log" style="background:#17110d;border-radius:8px;padding:10px;height:140px;overflow-y:auto;font-size:14px;margin-bottom:6px"></div>
-        <div class="chatrow"><input type="text" id="chat-input" maxlength="200" placeholder="Type a message..." onkeydown="if(event.key==='Enter')sendChat()" style="max-width:none;width:calc(100% - 100px)">
-        <button onclick="sendChat()">Send</button></div>
-        <div id="host-settings-area" class="settings-box" style="display:none;">
-        <div id="host-extras" style="margin-bottom:12px">
-            <div style="display:flex;gap:8px;flex-wrap:wrap"><button onclick="addBot()" style="margin:0">🤖 Add bot</button><button onclick="removeBots()" class="btn-kick" style="margin:0">Remove bots</button></div>
-            <div style="margin-top:10px">🎵 Music: <select id="song-select" onchange="hostSetSong(this.value)" style="width:auto;display:inline-block"></select></div>
-            <div class="chatrow"><input type="text" id="song-url" placeholder="Your own YouTube link (use copyright-free music)"><button onclick="hostSongUrl()">Use</button></div>
+        <div class="lobby-head">
+            <div><h2 style="margin:0">Lobby <span id="display-code" style="color:#e0a93b;letter-spacing:.12em"></span></h2><p class="muted" style="margin:4px 0 0">Share this code or the invite link with your friends.</p></div>
+            <div class="lobby-actions"><button onclick="copyLink()">📋 Invite link</button><button onclick="openAvatarEditor()" style="background:#7a4a6d">🎨 Avatar</button></div>
         </div>
-            <h3>⚙️ Game Settings</h3>
-            <div class="settings-grid">
-                <div>
-                    <label>Wins needed to win:</label>
-                    <input type="number" id="setting-target-wins" value="5" min="1" max="50" onchange="updateSettings()">
+        <div id="lobby-conn-status" class="conn-status"></div>
+        <div class="lobby-grid">
+            <div class="lobby-col">
+                <section class="panel"><h3>👥 Players</h3><div id="lobby-players" class="lobby-players"></div></section>
+                <section class="panel"><h3>💬 Chat</h3>
+                    <div id="chat-log" class="chat-log"></div>
+                    <div class="chatrow"><input type="text" id="chat-input" maxlength="200" placeholder="Type a message..." onkeydown="if(event.key==='Enter')sendChat()"><button onclick="sendChat()">Send</button></div>
+                </section>
+            </div>
+            <div class="lobby-col">
+                <section class="panel" id="lobby-summary" style="display:none"></section>
+                <div id="host-settings-area" style="display:none">
+                    <section class="panel"><h3>🎮 Game mode</h3>
+                        <label class="check"><input type="checkbox" id="setting-teams" onchange="updateSettings()"> Teams (Red vs Blue, no friendly fire)</label>
+                        <label for="setting-mode" style="margin-top:8px;display:block">Mode</label>
+                        <select id="setting-mode" onchange="updateSettings(); updateLobbyUI()"><option value="ffa">Free for all</option><option value="chaos">Chaos</option><option value="sudden">Sudden death</option><option value="blind">Blind picks</option></select>
+                        <p id="mode-desc" class="muted"></p>
+                    </section>
+                    <section class="panel"><h3>📜 Rules</h3>
+                        <div class="settings-grid">
+                            <div><label>Wins needed to win</label><input type="number" id="setting-target-wins" value="5" min="1" max="50" onchange="updateSettings()"></div>
+                            <div><label>Base HP</label><input type="number" id="setting-start-hp" value="5" min="1" max="999" onchange="updateSettings()"></div>
+                            <div><label>Base AC</label><input type="number" id="setting-start-def" value="10" min="1" max="99" onchange="updateSettings()"></div>
+                            <div><label>Who picks cards after a round?</label><select id="setting-card-rule" onchange="updateSettings()"><option value="losers" selected>Losers only</option><option value="all">All players</option><option value="winner">Winner only</option></select></div>
+                            <div><label>Card choices per pick (1-12)</label><input type="number" id="setting-card-count" value="3" min="1" max="12" onchange="updateSettings()"></div>
+                            <div><label>Turn/pick timer (sec, 0 = off)</label><input type="number" id="setting-turn-time" value="30" min="0" max="300" onchange="updateSettings()"></div>
+                            <div><label>Roll animation (ms)</label><input type="number" id="setting-roll-speed" value="600" min="100" max="3000" step="100" onchange="updateSettings()"></div>
+                        </div>
+                    </section>
+                    <section class="panel" id="host-extras"><h3>🤖 Bots &amp; 🎵 music</h3>
+                        <div style="display:flex;gap:8px;flex-wrap:wrap"><button onclick="addBot()" style="margin:0">🤖 Add bot</button><button onclick="removeBots()" class="btn-kick" style="margin:0">Remove bots</button></div>
+                        <div style="margin-top:10px">🎵 <select id="song-select" onchange="hostSetSong(this.value)" style="width:auto;display:inline-block"></select></div>
+                        <div class="chatrow"><input type="text" id="song-url" placeholder="Your own YouTube link (copyright-free music)"><button onclick="hostSongUrl()">Use</button></div>
+                    </section>
                 </div>
-                <div>
-                    <label>Base HP:</label>
-                    <input type="number" id="setting-start-hp" value="5" min="1" max="999" onchange="updateSettings()">
-                </div>
-                <div>
-                    <label>Base Defense (AC):</label>
-                    <input type="number" id="setting-start-def" value="10" min="1" max="99" onchange="updateSettings()">
-                </div>
-                <div>
-                    <label>Who picks cards after a round?</label>
-                    <select id="setting-card-rule" onchange="updateSettings()">
-                        <option value="losers" selected>Losers only</option>
-                        <option value="all">All players</option>
-                        <option value="winner">Winner only</option>
-                    </select>
-                </div>
-                <div>
-                    <label>Card choices per pick:</label>
-                    <input type="number" id="setting-card-count" value="3" min="1" max="6" onchange="updateSettings()">
-                </div>
-                <div>
-                    <label>Turn/pick timer (sec, 0 = off):</label><input type="number" id="setting-turn-time" value="30" min="0" max="300" onchange="updateSettings()"><label style="margin-top:8px">Roll animation time (ms):</label>
-                    <input type="number" id="setting-roll-speed" value="600" min="100" max="3000" step="100" onchange="updateSettings()">
-                </div>
+                <div id="host-start-btn" style="display:none;"><button class="menu-btn start-big" onclick="hostStartGame()">▶ Start game</button></div>
+                <p id="client-wait-msg" style="display:none;">Waiting for the host to start the game...</p>
             </div>
         </div>
-
-        <br>
-        <div id="host-start-btn" style="display:none;">
-            <button class="menu-btn" onclick="hostStartGame()">Start Game!</button>
-        </div>
-        <p id="client-wait-msg" style="display:none;">Waiting for the host to start the game...</p>
     </div>
 
-    <!-- 3. GAME SCHERM MET SIDEBAR -->
+    <!-- 3. GAME -->
     <div id="screen-game" class="screen">
         <div id="round-result-banner" class="round-banner"></div>
-
-        <div class="stats-dashboard">
-            <div class="stats-dashboard-title">
-                <h3 style="margin:0;"><span id="my-name-display">Player</span> (Wins: <span id="my-wins">0</span>/<span id="target-wins-display">5</span>)</h3>
-            </div>
+        <div class="gtop">
+            <div class="gme"><div id="gme-av" class="gme-av"></div><div><b id="my-name-display">Player</b><div class="gme-wins">🏆 <span id="my-wins">0</span>/<span id="target-wins-display">5</span></div></div></div>
             <div class="stat-boxes-group">
-                <div class="stat-box">❤️ HP: <span id="my-hp">5</span>/<span id="my-max-hp">5</span></div>
-                <div class="stat-box">🛡️ AC: <span id="my-def">10</span></div>
-                <div class="stat-box">⚔️ DMG: <span id="my-dmg">1</span></div>
-                <div class="stat-box">🎯 ATK: <span id="my-atk">+0</span></div>
-                <div class="stat-box" title="Every miss gives +1 to your next rolls. It resets when you hit.">🍀 Luck: <span id="my-luck">+0</span></div>
+                <div class="stat-box" title="Health">❤️ <span id="my-hp">5</span>/<span id="my-max-hp">5</span></div>
+                <div class="stat-box" title="Armor class: how hard you are to hit">🛡️ <span id="my-def">10</span></div>
+                <div class="stat-box" title="Damage per hit">⚔️ <span id="my-dmg">1</span></div>
+                <div class="stat-box" title="Attack bonus added to your roll">🎯 <span id="my-atk">+0</span></div>
             </div>
+            <div class="gstatus"><div class="status-banner" id="status-banner">Waiting for action...</div><span id="mode-chip" class="mode-chip"></span><span id="timer-badge" class="timer-badge"></span></div>
         </div>
-
-        <div class="game-layout">
-            <div class="game-main">
-                <div class="status-banner" id="status-banner">Waiting for action...</div>
-                <div id="timer-badge" style="text-align:right;font-weight:bold;color:#e0a93b;min-height:20px"></div>
-
-                <p><strong>Players (click for details):</strong></p>
-                <div id="game-players-list" class="players-grid"></div>
-                
-                <div class="dice-container" id="dice-area" style="display:none;">
-                    <div id="dice" class="dice">20</div>
-                </div>
-
-                
-
-                <hr style="border-color: #4a3a2d;">
-
-                <div id="game-action-area">
-                    <h3>Waiting for the game...</h3>
-                </div>
-            </div>
-
-            <div class="side-col"><div id="turn-sidebar" class="turn-sidebar" style="display:none;">
-                <h4>🎲 Turn order</h4>
-                <div class="turn-sidebar-list" id="turn-sidebar-list"></div>
-            </div>
-<details style="margin:8px 0"><summary style="cursor:pointer;color:#e0a93b">💬 Chat</summary>
-                    <div id="chat-log-g" style="background:#17110d;border-radius:8px;padding:8px;height:110px;overflow-y:auto;font-size:14px;margin:6px 0"></div>
-                    <div class="chatrow"><input type="text" id="chat-input-g" maxlength="200" placeholder="Message..." onkeydown="if(event.key==='Enter')sendChat('-g')" style="max-width:none;width:calc(100% - 100px)">
-                    <button onclick="sendChat('-g')">Send</button></div></details>
-                <div id="combat-log" class="combat-log"></div>
-                <div class="reactbar"><button onclick="sendReact('👏')">👏</button><button onclick="sendReact('😂')">😂</button><button onclick="sendReact('💀')">💀</button><button onclick="sendReact('🔥')">🔥</button><button onclick="sendReact('😮')">😮</button><button onclick="sendReact('❤️')">❤️</button></div></div>
+        <div id="turn-strip" class="turn-strip"></div>
+        <div class="game-main">
+            <div id="game-players-list" class="players-grid arena"></div>
+            <div class="dice-container" id="dice-area" style="display:none;"><div id="dice" class="dice">20</div><div id="dice-calc" class="dice-calc"></div></div>
+            <div id="game-action-area"><h3>Waiting for the game...</h3></div>
+        </div>
+        <button id="info-btn" onclick="toggleInfo()">💬 Chat</button>
+        <div id="info-drawer">
+            <div id="turn-sidebar" class="turn-sidebar" style="display:none;"><h4>🎲 Turn order</h4><div class="turn-sidebar-list" id="turn-sidebar-list"></div></div>
+            <div class="adm-label">Last moves</div><div id="combat-log" class="combat-log"></div>
+            <div class="adm-label">Chat</div><div id="chat-log-g" class="chat-log"></div>
+            <div class="chatrow"><input type="text" id="chat-input-g" maxlength="200" placeholder="Message..." onkeydown="if(event.key==='Enter')sendChat('-g')"><button onclick="sendChat('-g')">Send</button></div>
+            <div class="reactbar"><button onclick="sendReact('👏')">👏</button><button onclick="sendReact('😂')">😂</button><button onclick="sendReact('💀')">💀</button><button onclick="sendReact('🔥')">🔥</button><button onclick="sendReact('😮')">😮</button><button onclick="sendReact('❤️')">❤️</button></div>
         </div>
     </div>
 </div>
@@ -719,17 +794,7 @@ body.scr-screen-game #bg-cards, body.scr-screen-lobby #bg-cards { display: none;
 <button id="admin-fab" onclick="toggleAdminPanel()" style="display:none;position:fixed;right:0;top:38%;z-index:70;width:auto;writing-mode:vertical-rl;border-radius:10px 0 0 10px;background:#d9782d;padding:14px 8px;box-shadow:-2px 2px 8px rgba(0,0,0,.5);transition:right .2s">🛠️ ADMIN</button>
 <div id="avatar-modal" class="modal" onclick="if(event.target === this) closeAvatarEditor()"><div class="modal-content" id="avatar-editor"></div></div>
 
-<div id="howto-modal" class="modal" onclick="if(event.target === this) closeHowTo()">
-    <div class="modal-content howto">
-        <h2 style="margin-top:0">How to play</h2>
-        <div class="step"><span class="ico">🌐</span><div><b>1. Host or join</b><br>One player hosts and shares the code or link. Everyone else enters that code. No friends around? The host can add 🤖 bots.</div></div>
-        <div class="step"><span class="ico">🃏</span><div><b>2. Pick cards</b><br>Every card changes your stats: <b>❤️ HP</b>, <b>🛡️ AC</b> (how hard you are to hit), <b>⚔️ DMG</b> (damage) and <b>🎯 ATK</b> (bonus to hit).</div></div>
-        <div class="step"><span class="ico">🎲</span><div><b>3. Attack</b><br>Roll a d20 and add your ATK. Equal to or higher than your opponent's AC = <b>hit!</b> A 20 is a <b>crit</b> with double damage.<div class="eq"><span>🎲 14</span> + <span>🎯 0</span> <b>≥</b> <span>🛡️ 12</span> → 💥</div></div></div>
-        <div class="step"><span class="ico">🔨</span><div><b>4. Heavy or defend</b><br>A heavy attack deals 1.5x damage but is harder to land (-3). Defending gives you +4 AC until your next turn. Misses build up Luck, which makes your next rolls better.</div></div>
-        <div class="step"><span class="ico">🏆</span><div><b>5. Win rounds</b><br>The last one standing wins the round. The first to enough round wins takes the game. Each round may come with a special rule!</div></div>
-        <button onclick="closeHowTo()" style="margin-top:10px">Begrepen!</button>
-    </div>
-</div>
+<div id="howto-modal" class="modal" onclick="if(event.target === this) closeHowTo()"><div class="modal-content howto" id="howto-body"></div></div>
 
 <div id="admin-panel" style="display:none;position:fixed;top:0;right:0;bottom:0;width:min(380px,92vw);z-index:60;background:#2a2019;overflow-y:auto;padding:14px;box-shadow:-4px 0 16px rgba(0,0,0,.6);box-sizing:border-box"><div id="admin-panel-body"></div></div>
 
@@ -814,7 +879,7 @@ body.scr-screen-game #bg-cards, body.scr-screen-lobby #bg-cards { display: none;
         lastRoll: null, 
         statusMessage: "",
         roundWinnerId: null,
-        settings: { targetWins: 5, startHp: 5, startDef: 10, cardRule: 'losers', cardCount: 3, rollSpeed: 600, turnTime: 30 }
+        settings: { targetWins: 5, startHp: 5, startDef: 10, cardRule: 'losers', cardCount: 3, rollSpeed: 600, turnTime: 30, teams: false, mode: 'ffa' }
     };
     let clientConn = null;
 
@@ -961,7 +1026,7 @@ body.scr-screen-game #bg-cards, body.scr-screen-lobby #bg-cards { display: none;
             myId = id;
             isHost = true;
             gameState.players = [{ 
-                id: myId, name: myName, avatar: myAvatar, hp: gameState.settings.startHp, maxHp: gameState.settings.startHp, 
+                id: myId, name: myName, avatar: myAvatar, team: 0, hp: gameState.settings.startHp, maxHp: gameState.settings.startHp, 
                 wins: 0, cards: [] 
             }];
             
@@ -1049,9 +1114,10 @@ body.scr-screen-game #bg-cards, body.scr-screen-lobby #bg-cards { display: none;
         s.startHp = n('setting-start-hp', 5, 1, 999);
         s.startDef = n('setting-start-def', 10, 1, 99);
         s.cardRule = document.getElementById('setting-card-rule').value;
-        s.cardCount = n('setting-card-count', 3, 1, 6);
+        s.cardCount = n('setting-card-count', 3, 1, 12);
         s.rollSpeed = n('setting-roll-speed', 600, 100, 3000);
         s.turnTime = n('setting-turn-time', 30, 0, 300);
+        s.teams = document.getElementById('setting-teams').checked; s.mode = document.getElementById('setting-mode').value; if (s.teams) autoTeams(false);
         broadcastState();
     }
 
@@ -1088,7 +1154,7 @@ body.scr-screen-game #bg-cards, body.scr-screen-lobby #bg-cards { display: none;
     function cardToast(e, gain) {
         let st = document.getElementById('toast-stack'), d = document.createElement('div');
         d.className = 'card-toast ' + (gain ? 'gain' : 'loss') + ' rarity-' + e.rarity + ' variant-' + e.variant;
-        d.innerHTML = `<div class="ct-head">${gain ? 'Card received' : 'Card lost'}</div><div class="ct-icon">${e.icon}</div><div class="ct-title">${e.title}</div>${e.variant && e.variant !== 'None' ? `<div class="ct-var">${e.variant}</div>` : ''}`;
+        d.innerHTML = `<div class="ct-head">${gain ? 'Card received' : 'Card lost'}</div><div class="ct-icon">${iconHTML(e, 72)}</div><div class="ct-title">${e.title}</div>${e.variant && e.variant !== 'None' ? `<div class="ct-var">${e.variant}</div>` : ''}`;
         st.appendChild(d); setTimeout(() => d.remove(), 3100);
     }
     function popFx(id, txt, color, good) {
@@ -1103,8 +1169,8 @@ body.scr-screen-game #bg-cards, body.scr-screen-lobby #bg-cards { display: none;
     function playEvent(e) {
         let mine = e.pid === myId, G = '#9ccf6a', R = '#e0705a';
         flashUntil[e.pid] = Date.now() + 1500;
-        if (e.t === 'card+') { beep(520, 0.12, 'triangle', 0.08); setTimeout(() => beep(780, 0.18, 'triangle', 0.08), 120); mine ? cardToast(e, true) : toast(`${e.name} got ${e.icon} ${e.title}`); popFx(e.pid, '+ CARD', G, true); }
-        else if (e.t === 'card-') { beep(200, 0.3, 'sawtooth', 0.07); mine ? cardToast(e, false) : toast(`${e.name} lost ${e.icon} ${e.title}`, 'bad'); popFx(e.pid, '− CARD', R, false); }
+        if (e.t === 'card+') { beep(520, 0.12, 'triangle', 0.08); setTimeout(() => beep(780, 0.18, 'triangle', 0.08), 120); mine ? cardToast(e, true) : toast(`${e.name} got ${e.title}`); popFx(e.pid, '+ CARD', G, true); }
+        else if (e.t === 'card-') { beep(200, 0.3, 'sawtooth', 0.07); mine ? cardToast(e, false) : toast(`${e.name} lost ${e.title}`, 'bad'); popFx(e.pid, '− CARD', R, false); }
         else if (e.t === 'clear') { beep(160, 0.35, 'sawtooth', 0.07); toast(mine ? 'All your cards were wiped' : `${e.name} lost all cards`, 'bad'); popFx(e.pid, '− ' + e.n + ' CARDS', R, false); }
         else if (e.t === 'hp') { beep(e.v > 0 ? 600 : 220, 0.15, 'triangle', 0.07); popFx(e.pid, (e.v > 0 ? '+' : '') + e.v + ' HP', e.v > 0 ? G : R, e.v > 0); }
         else if (e.t === 'wins') popFx(e.pid, (e.v > 0 ? '+' : '') + e.v + ' 🏆', e.v > 0 ? G : R, e.v > 0);
@@ -1112,6 +1178,7 @@ body.scr-screen-game #bg-cards, body.scr-screen-lobby #bg-cards { display: none;
         else if (e.t === 'kill') popFx(e.pid, 'OUT', R, false);
         else if (e.t === 'win') toast(`${e.name} wins the round (admin)`, 'admin');
         else if (e.t === 'grant') toast(mine ? (e.on ? '👑 You are now admin' : 'Your admin rights were revoked') : `${e.name}: ${e.on ? 'now admin' : 'no longer admin'}`, 'admin');
+        else if (e.t === 'confetti') confetti(70);
         else if (e.t === 'react') { let d = document.createElement('div'); d.className = 'float-emoji'; d.style.left = (6 + Math.random() * 84) + '%'; d.innerHTML = `${e.e}<small>${e.name}</small>`; document.body.appendChild(d); setTimeout(() => d.remove(), 2600); }
         else if (e.t === 'global') toast('🛠️ ' + e.text, 'admin');
     }
@@ -1157,7 +1224,7 @@ body.scr-screen-game #bg-cards, body.scr-screen-lobby #bg-cards { display: none;
             }
             let base = clean(data.name) || 'Player', nm = base, n = 2;
             while (gameState.players.some(p => p.name === nm)) nm = base + n++;
-            addChat('', nm + ' joined'); gameState.players.push({ fresh: gameState.phase === 'INTERMISSION', avatar: normAvatar(data.avatar), id: conn.peer, name: nm, hp: gameState.settings.startHp, maxHp: gameState.settings.startHp, wins: 0, cards: [] });
+            addChat('', nm + ' joined'); gameState.players.push({ fresh: gameState.phase === 'INTERMISSION', avatar: normAvatar(data.avatar), team: nextTeam(), id: conn.peer, name: nm, hp: gameState.settings.startHp, maxHp: gameState.settings.startHp, wins: 0, cards: [] });
             updateLobbyUI();
             broadcastState();
         }
@@ -1168,6 +1235,7 @@ body.scr-screen-game #bg-cards, body.scr-screen-lobby #bg-cards { display: none;
             gainCard(p, c);
             advanceCardPick();
         }
+        if (data.type === 'TEAM') { let tp = gameState.players.find(x => x.id === conn.peer); if (tp && gameState.phase === 'LOBBY') { tp.team = tm(tp) === 0 ? 1 : 0; broadcastState(); } }
         if (data.type === 'AVATAR') { let ap = gameState.players.find(x => x.id === conn.peer); if (ap) { ap.avatar = normAvatar(data.avatar); broadcastState(); } }
         if (data.type === 'REACT') hostReact(conn.peer, data.e);
         if (data.type === 'ADMIN') {
@@ -1182,15 +1250,23 @@ body.scr-screen-game #bg-cards, body.scr-screen-lobby #bg-cards { display: none;
     }
 
     function updateLobbyUI() {
+        let teams = gameState.settings.teams;
         document.getElementById('lobby-players').innerHTML = gameState.players.map(p => `
-            <div class="player-card" style="flex: 1 1 140px;">
-                <div class="lob-av">${avatarSVG(avOf(p), 88, true)}</div><strong>${p.name}</strong>
+            <div class="lp ${teams ? 'team' + tm(p) : ''}">
+                <div class="lob-av">${avatarSVG(avOf(p), 88, true)}</div>
+                <strong>${p.name}${p.admin ? ' 👑' : ''}</strong>
+                ${teams ? `<button class="teambtn t${tm(p)}" onclick="switchTeam('${p.id}')" ${(isHost || p.id === myId) ? '' : 'disabled'}>${TEAMS[tm(p)].e} ${TEAMS[tm(p)].n}</button>` : ''}
                 ${isHost && p.id !== myId ? `<button class="btn-kick" onclick="kickPlayer('${p.id}')">Kick</button>` : ''}
-            </div>
-        `).join('');
+            </div>`).join('');
         let log = document.getElementById('chat-log');
         log.innerHTML = (gameState.chat || []).map(m => m.n ? `<div><b style="color:#e0a93b">${m.n}:</b> ${m.t}</div>` : `<div style="color:#888"><i>${m.t}</i></div>`).join('');
         log.scrollTop = log.scrollHeight;
+        let s = gameState.settings, sm = document.getElementById('lobby-summary');
+        if (isHost) { sm.style.display = 'none'; let md = document.getElementById('mode-desc'); if (md) md.innerText = MODE_DESC[document.getElementById('setting-mode').value] || ''; }
+        else {
+            sm.style.display = 'block';
+            sm.innerHTML = `<h3>📜 Game setup</h3><ul class="sumlist"><li>Mode: <b>${{ ffa: 'Free for all', chaos: 'Chaos', sudden: 'Sudden death', blind: 'Blind picks' }[s.mode] || 'Free for all'}</b>${s.teams ? ' · <b>Teams</b>' : ''}</li><li>First to <b>${s.targetWins}</b> round wins</li><li>HP <b>${s.startHp}</b> · AC <b>${s.startDef}</b></li><li>Card choices: <b>${s.cardCount}</b> (${{ losers: 'losers pick', all: 'everyone picks', winner: 'winner picks' }[s.cardRule]})</li><li>Timer: <b>${s.turnTime ? s.turnTime + 's' : 'off'}</b></li></ul><p class="muted">${MODE_DESC[s.mode] || ''}</p>`;
+        }
     }
 
     let timerKey = '', deadline = 0, localDeadline = 0, lastSeen = {};
@@ -1226,7 +1302,7 @@ body.scr-screen-game #bg-cards, body.scr-screen-lobby #bg-cards { display: none;
         if (gameState.paused || !gameState.settings.turnTime || !deadline || now < deadline || gameState.busy) return;
         deadline = 0;
         if (gameState.phase === 'TURN') {
-            let id = gameState.turnOrder[gameState.turnIndex], ts = gameState.players.filter(p => p.hp > 0 && p.id !== id);
+            let id = gameState.turnOrder[gameState.turnIndex], ts = gameState.players.filter(p => p.hp > 0 && isFoe(gameState.players.find(x => x.id === id), p));
             if (ts.length) performAttack(id, ts[Math.floor(Math.random() * ts.length)].id);
         } else if (gameState.phase === 'CARD_PICK') {
             let id = gameState.cardPickQueue[gameState.pickerIndex], p = gameState.players.find(x => x.id === id), ch = gameState.cardChoicesMap[id];
@@ -1335,6 +1411,7 @@ body.scr-screen-game #bg-cards, body.scr-screen-lobby #bg-cards { display: none;
 
     function hostStartGame() {
         if (gameState.players.length < 2) return setConnStatus("lobby-conn-status", "⚠️ You need at least 2 players to start.", "error");
+        if (gameState.settings.teams) { autoTeams(false); if (new Set(gameState.players.map(tm)).size < 2) return setConnStatus("lobby-conn-status", "⚠️ Teams mode needs players on both teams.", "error"); }
         gameState.log = []; gameState.lastRoll = null; gameState.busy = false;
         gameState.players.forEach(p => {
             if (!gameState.customMode) { p.wins = 0; p.cards = []; }
@@ -1378,8 +1455,8 @@ body.scr-screen-game #bg-cards, body.scr-screen-lobby #bg-cards { display: none;
     function startCombatPhase() {
         gameState.players.forEach(p => {
             let st = calculatePlayerStats(p);
-            p.hp = p.left ? 0 : st.hp; p.pity = 0; p.guard = false;
-            p.maxHp = st.hp;
+            p.hp = p.left ? 0 : (gameState.settings.mode === 'sudden' ? Math.min(2, st.hp) : st.hp); p.guard = false;
+            p.maxHp = gameState.settings.mode === 'sudden' ? Math.min(2, st.hp) : st.hp;
         });
         pickMutator(); gameState.phase = 'TURN'; gameState.lastRoll = null;
         setTimeout(() => { if (gameState.phase === 'TURN' && gameState.players.filter(p => p.hp > 0).length < 2) { checkRoundEnd(false); updateStatusBanner(); broadcastState(); } }, 50);
@@ -1406,45 +1483,58 @@ body.scr-screen-game #bg-cards, body.scr-screen-lobby #bg-cards { display: none;
     let reconnects = 0, rejected = false, lastSeenRoll = 0, rollSeq = 0, muted = false, AC = null, lastTurnKey = '', overPlayed = false;
 
     function addLog(t) { (gameState.log = gameState.log || []).push(t); if (gameState.log.length > 6) gameState.log.shift(); }
-    function hitChance(a, t, heavy) { let mut = (gameState.mutator || {}).id, def = calculatePlayerStats(t).def + (t.guard ? 4 : 0), mod = calculatePlayerStats(a).atk + (a.pity || 0) - (heavy ? 3 : 0) - (mut === 'fog' ? 3 : 0), n = 0; for (let r = 1; r <= 20; r++) if (r === 20 || (mut === 'lucky' && r >= 19) || r === def || r + mod >= def) n++; return n * 5; }
-
+    
     function nextAlive() {
         let n = gameState.turnOrder.length, i = 0;
         do { gameState.turnIndex = (gameState.turnIndex + 1) % n; i++; }
         while (i <= n && gameState.players.find(p => p.id === gameState.turnOrder[gameState.turnIndex]).hp <= 0);
     }
 
+    const TEAMS = [{ n: 'Red', c: '#d8302c', e: '🔴' }, { n: 'Blue', c: '#3fb0f0', e: '🔵' }];
+    const MODE_DESC = { ffa: 'Free for all: the last one standing wins the round.', chaos: 'Chaos: a new random round rule every single turn.', sudden: 'Sudden death: everyone fights with at most 2 HP.', blind: 'Blind picks: card choices are face-down mystery cards.' };
+    const tm = p => (p && p.team === 1 ? 1 : 0);
+    function isFoe(a, t) { if (!a || !t || a.id === t.id) return false; return !gameState.settings.teams || tm(a) !== tm(t); }
+    function nextTeam() { let c = [0, 0]; gameState.players.forEach(p => { if (p.team === 0 || p.team === 1) c[p.team]++; }); return c[0] <= c[1] ? 0 : 1; }
+    function autoTeams(force) { if (force) gameState.players.forEach(p => { p.team = undefined; }); gameState.players.forEach(p => { if (p.team !== 0 && p.team !== 1) p.team = nextTeam(); }); }
+    function switchTeam(id) {
+        if (gameState.phase !== 'LOBBY') return;
+        if (isHost) { let p = gameState.players.find(x => x.id === id); if (p) { p.team = tm(p) === 0 ? 1 : 0; broadcastState(); } }
+        else if (id === myId && clientConn && clientConn.open) clientConn.send({ type: 'TEAM' });
+    }
+    function modeChip() { let s = gameState.settings, o = []; if (s.teams) o.push('🔴🔵 Teams'); if (s.mode && s.mode !== 'ffa') o.push({ chaos: '🌀 Chaos', sudden: '☠️ Sudden death', blind: '🎴 Blind picks' }[s.mode]); return o.join(' · '); }
     const MUTATORS = [
         { id: 'double', name: '🔥 Double damage', desc: 'All damage x2' },
         { id: 'fog', name: '🌫️ Fog', desc: 'Everyone gets -3 to hit' },
         { id: 'vamp', name: '🧛 Vampire round', desc: 'Every hit heals you 1 HP' },
         { id: 'lucky', name: '🍀 Lucky charm', desc: 'Crit on a 19 and a 20' },
         { id: 'glass', name: '🔮 Glass cannons', desc: 'Half HP, but +1 DMG' }];
-    function pickMutator() {
-        let m = Math.random() < 0.35 ? null : MUTATORS[Math.floor(Math.random() * MUTATORS.length)];
+    function pickMutator(turn) {
+        let pool = turn ? MUTATORS.filter(x => x.id !== 'glass') : MUTATORS, m = Math.random() < 0.35 ? null : pool[Math.floor(Math.random() * pool.length)];
         gameState.mutator = m ? { id: m.id, name: m.name, desc: m.desc } : null;
         if (!m) return;
-        if (m.id === 'glass') gameState.players.forEach(p => { if (p.hp > 0) p.hp = Math.max(1, Math.ceil(p.hp / 2)); });
+        if (m.id === 'glass' && !turn) gameState.players.forEach(p => { if (p.hp > 0) p.hp = Math.max(1, Math.ceil(p.hp / 2)); });
         addLog(`🎲 Round rule: ${m.name} (${m.desc})`);
         addEvent('global', null, { text: `Round rule: ${m.name} – ${m.desc}` });
     }
-    function finishRound(winner) {
-        winner.wins++;
-        gameState.roundWinnerId = winner.id;
+    function finishRound(winners, lead) {
+        winners.forEach(w => { w.wins++; });
+        gameState.roundWinnerId = lead.id; gameState.roundWinnerIds = winners.map(w => w.id);
         gameState.mutator = null;
-        if (winner.wins >= gameState.settings.targetWins) {
+        let teams = gameState.settings.teams, who = teams ? `Team ${TEAMS[tm(lead)].n}` : lead.name;
+        addEvent('confetti', null, {});
+        if (winners.some(w => w.wins >= gameState.settings.targetWins)) {
             gameState.phase = 'GAME_OVER';
-            gameState.statusMessage = `🎉 ${winner.name} WON THE GAME! 🎉`;
+            gameState.statusMessage = `🎉 ${who} WON THE GAME! 🎉`;
             return;
         }
         gameState.phase = 'INTERMISSION';
-        gameState.statusMessage = `Round over! ${winner.name} wins this round.`;
-        addLog(`🏆 ${winner.name} wins the round!`);
+        gameState.statusMessage = `Round over! ${who} wins this round.`;
+        addLog(`🏆 ${who} wins the round!`);
     }
     function hostContinue() {
         if (!isHost || gameState.phase !== 'INTERMISSION') return;
-        let winner = gameState.roundWinnerId, rule = gameState.settings.cardRule, live = gameState.players.filter(p => !p.left);
-        let q = rule === 'winner' ? live.filter(p => p.id === winner) : rule === 'all' ? live.slice() : live.filter(p => p.id !== winner);
+        let wids = gameState.roundWinnerIds || [gameState.roundWinnerId], rule = gameState.settings.cardRule, live = gameState.players.filter(p => !p.left);
+        let q = rule === 'winner' ? live.filter(p => wids.includes(p.id)) : rule === 'all' ? live.slice() : live.filter(p => !wids.includes(p.id));
         live.forEach(p => { if (p.fresh && !q.includes(p)) q.push(p); p.fresh = false; });
         gameState.cardPickQueue = q.map(p => p.id);
         gameState.pickerIndex = 0;
@@ -1456,10 +1546,13 @@ body.scr-screen-game #bg-cards, body.scr-screen-lobby #bg-cards { display: none;
 
     function checkRoundEnd(advance) {
         if (gameState.phase !== 'TURN') return;
-        let alive = gameState.players.filter(p => p.hp > 0);
-        if (alive.length === 0) gameState.phase = 'LOBBY';
-        else if (alive.length === 1) finishRound(alive[0]);
-        else if (advance || gameState.players.find(p => p.id === gameState.turnOrder[gameState.turnIndex]).hp <= 0) nextAlive();
+        let alive = gameState.players.filter(p => p.hp > 0), teams = gameState.settings.teams;
+        if (alive.length === 0) { gameState.phase = 'LOBBY'; return; }
+        if (teams ? new Set(alive.map(tm)).size <= 1 : alive.length === 1) {
+            finishRound(teams ? gameState.players.filter(p => !p.left && tm(p) === tm(alive[0])) : [alive[0]], alive[0]);
+            return;
+        }
+        if (advance || gameState.players.find(p => p.id === gameState.turnOrder[gameState.turnIndex]).hp <= 0) nextAlive();
     }
 
     function handleLeave(id) {
@@ -1494,7 +1587,7 @@ body.scr-screen-game #bg-cards, body.scr-screen-lobby #bg-cards { display: none;
         addLog(`🛡️ ${p.name} defends (+4 AC until their next turn)`);
         gameState.busy = true;
         broadcastState();
-        setTimeout(() => { gameState.busy = false; checkRoundEnd(true); updateStatusBanner(); broadcastState(); }, 800);
+        setTimeout(() => { gameState.busy = false; checkRoundEnd(true); if (gameState.settings.mode === 'chaos' && gameState.phase === 'TURN') pickMutator(true); updateStatusBanner(); broadcastState(); }, 800);
     }
     function rerollFor(id) {
         if (gameState.phase !== 'CARD_PICK' || gameState.cardPickQueue[gameState.pickerIndex] !== id || (gameState.rerolled || {})[id]) return;
@@ -1507,28 +1600,31 @@ body.scr-screen-game #bg-cards, body.scr-screen-lobby #bg-cards { display: none;
     function performAttack(attackerId, targetId, mode) {
         if (gameState.phase !== 'TURN' || gameState.busy || gameState.paused || attackerId !== gameState.turnOrder[gameState.turnIndex]) return;
         let attacker = gameState.players.find(p => p.id === attackerId), target = gameState.players.find(p => p.id === targetId);
-        if (!attacker || !target || target.id === attacker.id || target.hp <= 0 || attacker.hp <= 0) return;
+        if (!attacker || !target || !isFoe(attacker, target) || target.hp <= 0 || attacker.hp <= 0) return;
         let aStats = calculatePlayerStats(attacker), tStats = calculatePlayerStats(target);
         let mut = gameState.mutator ? gameState.mutator.id : '', heavy = mode === 'heavy';
         let def = tStats.def + (target.guard ? 4 : 0);
-        let mod = aStats.atk + (attacker.pity || 0) - (heavy ? 3 : 0) - (mut === 'fog' ? 3 : 0);
-        let roll = Math.floor(Math.random() * 20) + 1;
+        let mod = aStats.atk - (heavy ? 3 : 0) - (mut === 'fog' ? 3 : 0);
+        let roll = Math.floor(Math.random() * 20) + 1, total = roll + mod;
         let isCrit = roll === 20 || (mut === 'lucky' && roll >= 19);
-        let hit = isCrit || roll === def || roll + mod >= def;   // rolling exactly the AC is always a hit
+        let hit = isCrit || total >= def;
         attacker.guard = false;
-        attacker.pity = hit ? 0 : (attacker.pity || 0) + 1;
         let dmg = Math.ceil((aStats.dmg + (mut === 'glass' ? 1 : 0)) * (heavy ? 1.5 : 1)) * (isCrit ? 2 : 1) * (mut === 'double' ? 2 : 1), killed = false;
         if (hit) {
             target.hp = Math.max(0, target.hp - dmg);
             killed = target.hp <= 0;
             if (mut === 'vamp') attacker.hp = Math.min(aStats.hp, attacker.hp + 1);
         }
-        gameState.lastRoll = { id: ++rollSeq, attacker: attacker.name, targetId: target.id, roll, isCrit, hit, dmg, killed };
-        let calc = `🎲${roll}${mod >= 0 ? '+' : ''}${mod}=${roll + mod} vs AC ${def}`;
+        gameState.lastRoll = { id: ++rollSeq, aid: attackerId, attacker: attacker.name, targetId: target.id, roll, mod, def, total, isCrit, hit, dmg, killed, heavy };
+        let calc = `🎲${roll}${mod >= 0 ? '+' : ''}${mod}=${total} vs AC ${def}`;
         addLog(hit ? `${isCrit ? '💥 CRIT! ' : '⚔️ '}${attacker.name} hits ${target.name} for ${dmg}${killed ? ' 💀' : ''} (${calc})` : `💨 ${attacker.name} misses ${target.name} (${calc})`);
         gameState.busy = true;
         broadcastState();
-        setTimeout(() => { gameState.busy = false; checkRoundEnd(true); updateStatusBanner(); broadcastState(); }, (gameState.settings.rollSpeed || 600) + 600);
+        setTimeout(() => {
+            gameState.busy = false; checkRoundEnd(true);
+            if (gameState.settings.mode === 'chaos' && gameState.phase === 'TURN') pickMutator(true);
+            updateStatusBanner(); broadcastState();
+        }, (gameState.settings.rollSpeed || 600) + 600);
     }
 
     function beep(f, d, type = 'square', v = 0.05) {
@@ -1561,7 +1657,7 @@ body.scr-screen-game #bg-cards, body.scr-screen-lobby #bg-cards { display: none;
         isHost = false; hostConnections = []; lastSeen = {}; peer = null; clientConn = null; myId = ''; curHostCode = ''; evPrimed = false; reconnects = 0;
         gameState = JSON.parse(INITIAL_STATE);
         closeAdminPanel(); document.getElementById('admin-fab').style.display = 'none'; document.getElementById('admin-bar').style.display = 'none';
-        document.title = 'The Card';
+        document.title = 'The Cards';
         showScreen('screen-menu');
         setConnStatus('menu-conn-status', 'You left the game.', 'success');
     }
@@ -1699,19 +1795,69 @@ body.scr-screen-game #bg-cards, body.scr-screen-lobby #bg-cards { display: none;
         else if (clientConn && clientConn.open) clientConn.send({ type: 'AVATAR', avatar: myAvatar });
         closeAvatarEditor(); renderMenuAvatar();
     }
-    // hit-chance helpers: show exactly why a chance is what it is
+    // hit rule (one place, shown everywhere): d20 + ATK - heavy(3) - fog(3) must be >= the target's AC (+4 while guarding). A natural 20 always hits.
     function hitMath(a, t, heavy) {
-        let mut = (gameState.mutator || {}).id, def = calculatePlayerStats(t).def + (t.guard ? 4 : 0), atk = calculatePlayerStats(a).atk, luck = a.pity || 0;
-        return { def, atk, luck, heavy: heavy ? 3 : 0, fog: mut === 'fog' ? 3 : 0, mod: atk + luck - (heavy ? 3 : 0) - (mut === 'fog' ? 3 : 0), lucky: mut === 'lucky' };
+        let mut = (gameState.mutator || {}).id, def = calculatePlayerStats(t).def + (t.guard ? 4 : 0), atk = calculatePlayerStats(a).atk, hv = heavy ? 3 : 0, fg = mut === 'fog' ? 3 : 0;
+        return { def, atk, heavy: hv, fog: fg, mod: atk - hv - fg, lucky: mut === 'lucky' };
     }
-    function rollNeeded(a, t, heavy) { let m = hitMath(a, t, heavy); for (let r = 1; r <= 20; r++) if (r === 20 || (m.lucky && r >= 19) || r === m.def || r + m.mod >= m.def) return r; return 20; }
-    function hitTip(a, t, heavy) { let m = hitMath(a, t, heavy); return `d20 ${m.atk >= 0 ? '+' : '-'} ${Math.abs(m.atk)} ATK + ${m.luck} Luck${m.heavy ? ' - 3 heavy' : ''}${m.fog ? ' - 3 fog' : ''} must reach AC ${m.def}${t.guard ? ' (incl. +4 guard)' : ''}. Rolling exactly the AC always hits.`; }
+    function rollNeeded(a, t, heavy) { let m = hitMath(a, t, heavy); for (let r = 1; r <= 20; r++) if (r === 20 || (m.lucky && r >= 19) || r + m.mod >= m.def) return r; return 20; }
+    function hitChance(a, t, heavy) { let m = hitMath(a, t, heavy), n = 0; for (let r = 1; r <= 20; r++) if (r === 20 || (m.lucky && r >= 19) || r + m.mod >= m.def) n++; return n * 5; }
+    function hitTip(a, t, heavy) { let m = hitMath(a, t, heavy); return `d20 ${m.atk >= 0 ? '+' : '-'} ${Math.abs(m.atk)} ATK${m.heavy ? ' - 3 heavy' : ''}${m.fog ? ' - 3 fog' : ''} must be at least AC ${m.def}${t.guard ? ' (incl. +4 guard)' : ''}. A natural 20 always hits.`; }
+    // ---- pixel card icons (hand-drawn bitmaps, auto-outlined, centred on a 12x12 canvas)
+    const ICPAL = { w: '#ffffff', g: '#c9ced6', G: '#8a93a1', b: '#9a6b3f', B: '#6b4426', r: '#d8302c', R: '#8f1d1d', y: '#f4c542', Y: '#c99a1b', c: '#6fc7f0', C: '#2f78b8', n: '#6cc55a', N: '#3f8a38', p: '#9a6bd1', P: '#5e3a9a', o: '#f08a2e', s: '#f2c9a0', S: '#d9a272', d: '#3a3a48', e: '#e0707a' };
+    const PIXICONS = {
+        heart: [".rrr..rrr.", "rwwrrrrrrR", "rwrrrrrrrR", "rrrrrrrrrR", ".rrrrrrrR.", "..rrrrrR..", "...rrrR...", "....rR...."],
+        shield: [".cccccccc.", "cwCCyyCCCC", "cCCCyyCCCC", "cyyyyyyyyC", "cCCCyyCCCC", ".CCCyyCCC.", "..CCCCCC..", "...CCCC...", "....CC...."],
+        sword: ["........wg", ".......wg.", "......wg..", ".....wg...", "....wg....", "...wg.....", ".yyyyy....", "..bb......", ".bb.......", "yb........"],
+        swords: ["g........g", ".wg....gw.", "..wg..gw..", "...wggw...", "....gg....", "...gwwg...", "..yg..gy..", ".bby..ybb.", "bb......bb", "y........y"],
+        dagger: [".......wg.", "......wg..", ".....wg...", "....wg....", "..yyyy....", "...bb.....", "..bb......"],
+        axe: [".ggggg....", "gwwwwgb...", "gwwwwGb...", "gwwwGGb...", "..GGb.....", "...bb.....", "...bb.....", "...bB.....", "...bB.....", "...yy....."],
+        hammer: ["gggggggg..", "gwwwwwwG..", "gwwwwwwG..", "GGGGGGGG..", "...bb.....", "...bb.....", "...bB.....", "...bB.....", "...bB.....", "...yy....."],
+        bow: ["...bb.....", "..b.b.....", ".b..b.....", "b...b.....", "bwwwwwwwwg", "b...b.....", ".b..b.....", "..b.b.....", "...bb....."],
+        target: ["..rrrrrr..", ".rwwwwwwr.", "rwwrrrrwwr", "rwrrwwrrwr", "rwrwwwwrwr", "rwrwwwwrwr", "rwrrwwrrwr", "rwwrrrrwwr", ".rwwwwwwr.", "..rrrrrr.."],
+        bolt: ["....yyyy..", "...yyyy...", "..yyyy....", ".yyyyyyyy.", "...yyyyy..", "....yyy...", "...yyy....", "..yy......", "..y......."],
+        boot: ["..bbbb....", "..bBBb....", "..bBBb....", "..bBBb....", "..bBBBbb..", "..bBBBBbb.", ".bbbbbbbbb", ".dddddddd."],
+        fist: ["..ssssss..", ".sssssssss", ".sSsSsSsss", ".sssssssss", ".sssssssS.", "..sssssSS.", "...ssssS..", "...rrrr...", "...rrrr..."],
+        fire: ["....o.....", "...ooo.o..", "..ooooooo.", ".ooooyyooo", ".oooyyyyoo", ".ooyyyyyyo", ".ooyywwyyo", "..oyywwyo.", "...oyyyo.."],
+        eye: ["...wwww...", ".wwwwwwww.", "wwwcCCcwww", "wwcCddCcww", "wwcCddCcww", "wwwcCCcwww", ".wwwwwwww.", "...wwww..."],
+        crown: ["y...yy...y", "yy.yyyy.yy", "yyyyyyyyyy", "yYyyrryyYy", "yyyyyyyyyy", "YYYYYYYYYY"],
+        skull: ["..wwwwww..", ".wwwwwwww.", "wwwwwwwwww", "wddwwwwddw", "wddwwwwddw", "wwwwddwwww", ".wwwwwwww.", "..wdwdww..", "..wwwwww.."],
+        gem: ["..cccccc..", ".cwwwcccC.", "cwwcccccCC", ".cwccccCC.", "..ccccCC..", "...cccC...", "....cC....", ".....C...."],
+        potion: ["...bbbb...", "....gg....", "....gg....", "...gggg...", "..grrrrg..", ".grrwrrrrg", ".grrwrrrrg", ".grrrrrrRg", "..gRRRRg..", "...gggg..."],
+        helm: ["...gggg...", "..gwwwwg..", ".gwwwwwwG.", ".gwwwwwwG.", ".gddddddG.", ".gwwddwwG.", ".gwwddwwG.", ".GGG..GGG."],
+        tower: ["gg.gggg.gg", "gggggggggg", ".gwwwwwwG.", ".gwwwwwwG.", ".gwwddwwG.", ".gwwddwwG.", ".gwwddwwG.", ".GGGGGGGG."],
+        rock: ["...gggg...", "..gwwwgg..", ".gwwwggGG.", "gwwggggGGG", "gwgggggGGG", "ggggggGGGG", ".GGGGGGGG."],
+        star: ["....yy....", "...yyyy...", "yyyyyyyyyy", "..yyyyyy..", "...yyyy...", "..yyyyyy..", ".yyy..yyy.", ".yy....yy."],
+        trophy: ["yyyyyyyyyy", "y.ywyyyY.y", "y.ywyyyY.y", ".yywyyyYy.", "..yyyyyY..", "...yyyY...", "....yY....", "....yY....", "..YYYYYY..", "..bbbbbb.."],
+        mask: ["w........w", "ww......ww", ".rrrrrrrr.", "rrrrrrrrrr", "ryyrrrryyr", "rrrrrrrrrr", ".rwrwrwrr.", "..rrrrrr.."]
+    };
+    const ICONMAP = { 'Strike': 'bolt', 'Focus': 'target', 'Vitality': 'heart', 'Toughness': 'potion', 'Guard': 'shield', 'Skirmisher': 'dagger', 'Footwork': 'boot', 'Stalwart': 'tower', 'Heavy Blow': 'hammer', 'Power Cleave': 'axe', 'Eagle Eye': 'eye', 'Precision': 'bow', 'Iron Skin': 'rock', 'Endurance': 'potion', 'Shield Wall': 'tower', 'Duelist': 'sword', 'Bruiser': 'fist', 'Reckless': 'fire', 'Executioner': 'swords', 'Sniper': 'target', 'Juggernaut': 'rock', 'Fortress': 'tower', 'Glass Cannon': 'star', 'Ironclad': 'helm', 'Assassin': 'dagger', 'Bastion': 'shield', 'Double Trouble': 'bolt', "Titan's Blood": 'crown', 'Deadeye': 'eye', 'Aegis': 'shield', 'Berserker': 'mask', 'Grandmaster': 'target', 'Colossus': 'rock', 'Invincible': 'gem', 'Warlord': 'trophy' };
+    const icCache = {};
+    function iconKey(c) {
+        if (ICONMAP[c.title]) return ICONMAP[c.title];
+        let b = c.buffs || {}, best = 'star', top = 0, map = { dmg: 'sword', atk: 'target', def: 'shield', hp: 'heart' };
+        for (let k in b) if (map[k] && Number(b[k]) > top) { top = Number(b[k]); best = map[k]; }
+        return best;
+    }
+    function iconHTML(c, px) {
+        let key = iconKey(c), body = icCache[key];
+        if (!body) {
+            const bm = PIXICONS[key] || PIXICONS.star, G = new Array(144).fill(null), w = Math.max(...bm.map(r => r.length)), ox = 1 + Math.floor((10 - w) / 2), oy = 1 + Math.floor((10 - bm.length) / 2);
+            bm.forEach((row, y) => [...row].forEach((ch, x) => { if (ICPAL[ch]) G[(oy + y) * 12 + ox + x] = ICPAL[ch]; }));
+            let F = (x, y) => x >= 0 && x < 12 && y >= 0 && y < 12 && G[y * 12 + x], O = new Array(144).fill(null);
+            for (let y = 0; y < 12; y++) for (let x = 0; x < 12; x++) if (!F(x, y) && (F(x - 1, y) || F(x + 1, y) || F(x, y - 1) || F(x, y + 1))) O[y * 12 + x] = '#1a1210';
+            body = '';
+            [O, G].forEach(L => { for (let y = 0; y < 12; y++) { let x = 0; while (x < 12) { let col = L[y * 12 + x]; if (!col) { x++; continue; } let x2 = x + 1; while (x2 < 12 && L[y * 12 + x2] === col) x2++; body += `<rect x="${x}" y="${y}" width="${x2 - x}" height="1" fill="${col}"/>`; x = x2; } } });
+            icCache[key] = body;
+        }
+        return `<svg class="picon" viewBox="0 0 12 12" width="${px}" height="${px}" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg">${body}</svg>`;
+    }
     const BOT_NAMES = ['Rex', 'Pixel', 'Nova', 'Blitz', 'Zed', 'Echo', 'Luna', 'Taco'];
     function addBot() {
         if (!isHost || (gameState.phase !== 'LOBBY' && gameState.phase !== 'INTERMISSION')) return;
         if (gameState.players.length >= 8) return toast('Maximum 8 players', 'bad');
         let used = gameState.players.map(p => p.name), n = BOT_NAMES.find(x => !used.includes('🤖 ' + x)) || ('Bot' + Math.floor(Math.random() * 99));
-        gameState.players.push({ fresh: gameState.phase === 'INTERMISSION', bot: true, id: 'bot-' + Date.now() + Math.floor(Math.random() * 99), name: '🤖 ' + n, avatar: randAvatar(), hp: gameState.settings.startHp, maxHp: gameState.settings.startHp, wins: 0, cards: [] });
+        gameState.players.push({ fresh: gameState.phase === 'INTERMISSION', bot: true, id: 'bot-' + Date.now() + Math.floor(Math.random() * 99), name: '🤖 ' + n, avatar: randAvatar(), team: nextTeam(), hp: gameState.settings.startHp, maxHp: gameState.settings.startHp, wins: 0, cards: [] });
         broadcastState();
     }
     function removeBots() { if (!isHost || (gameState.phase !== 'LOBBY' && gameState.phase !== 'INTERMISSION')) return; gameState.players = gameState.players.filter(p => !p.bot); broadcastState(); }
@@ -1720,7 +1866,7 @@ body.scr-screen-game #bg-cards, body.scr-screen-lobby #bg-cards { display: none;
         if (gameState.phase === 'TURN' && !gameState.busy) {
             let id = gameState.turnOrder[gameState.turnIndex], b = gameState.players.find(p => p.id === id);
             if (!b || !b.bot || b.hp <= 0) return;
-            let foes = gameState.players.filter(p => p.hp > 0 && p.id !== id);
+            let foes = gameState.players.filter(p => p.hp > 0 && isFoe(b, p));
             if (!foes.length) return;
             if (b.hp <= 2 && Math.random() < 0.3) { performDefend(id); return; }
             let best = null;
@@ -1786,8 +1932,39 @@ body.scr-screen-game #bg-cards, body.scr-screen-lobby #bg-cards { display: none;
         musicOn = true; syncMusic();
         showScreen('screen-menu');
     }
-    function openHowTo() { document.getElementById('howto-modal').style.display = 'flex'; }
+    // ---- illustrated tutorial
+    const TAV = { hero: { skin: 2, shirt: 5, style: 3, build: 1, eyes: 0, mouth: 0, hat: 3, face: 0 }, foe: { skin: 7, shirt: 0, style: 2, build: 2, eyes: 1, mouth: 4, hat: 7, face: 0 }, f1: { skin: 1, shirt: 1, style: 4, build: 0, eyes: 6, mouth: 0, hat: 0, face: 3 }, f2: { skin: 4, shirt: 4, style: 1, build: 1, eyes: 3, mouth: 3, hat: 5, face: 1 }, king: { skin: 0, shirt: 2, style: 3, build: 1, eyes: 0, mouth: 0, hat: 2, face: 0 }, red: { skin: 1, shirt: 0, style: 1, build: 1, eyes: 1, mouth: 0, hat: 1, face: 0 }, blue: { skin: 3, shirt: 5, style: 1, build: 1, eyes: 0, mouth: 4, hat: 1, face: 0 } };
+    const tAv = (k, px) => avatarSVG(TAV[k], px), tIc = (t, px) => iconHTML({ title: t }, px);
+    const tCard = (title, rar, stat) => `<div class="tcard r-${rar}"><span class="rar">${rar}</span>${tIc(title, 60)}<b>${title}</b><span>${stat}</span></div>`;
+    const tBub = (ic, name, txt) => `<div class="tbub">${tIc(ic, 48)}<div><b>${name}</b><small>${txt}</small></div></div>`;
+    const TUT = [
+        { t: 'Welcome to The Cards', stage: () => `<div class="tut-row">${['hero', 'f1', 'foe', 'f2'].map((k, i) => `<div class="bobbing" style="animation-delay:${i * 0.25}s">${tAv(k, i ? 135 : 162)}</div>`).join('')}</div><div class="big-title tut-title">${'<span class="c1">T</span><span class="c1">H</span><span class="c1">E</span> <span class="c2">C</span><span class="c3">A</span><span class="c4">R</span><span class="c5">D</span><span class="c1">S</span>'}</div>`,
+            text: '<p><b>The Cards</b> is a quick card brawler for 2 to 8 players, online with friends or against bots. Collect cards that change your stats, then roll the dice and knock your rivals out.</p><p>This tutorial takes about a minute. Use the arrows (or ← →) to move through it.</p>' },
+        { t: '1. Host or join', stage: () => `<div class="tut-row">${tAv('hero', 135)}<div class="tcode"><small>Game code</small><b>K7Q2M</b></div><span class="tarrow">➜</span>${tAv('f1', 108)}${tAv('f2', 108)}${tAv('foe', 108)}</div>`,
+            text: '<p>One player <b>hosts</b> a game and gets a short code (or an invite link). Everyone else types that code under <b>Join</b>.</p><p>No friends around? The host can add 🤖 <b>bots</b> in the lobby. Pick a name and customize your pixel avatar first!</p>' },
+        { t: '2. Know your stats', stage: () => `<div class="tut-row">${tAv('hero', 189)}<div class="tstats">${tBub('Vitality', 'HP', 'Damage you can take')}${tBub('Guard', 'AC', 'How hard you are to hit')}${tBub('Strike', 'DMG', 'Damage you deal')}${tBub('Focus', 'ATK', 'Bonus when you roll to hit')}</div></div>`,
+            text: '<p>Everyone starts the same. When your <b>HP</b> hits zero you are out for the round. <b>AC</b> is the number rivals must reach to hit you. <b>DMG</b> is how much a hit hurts and <b>ATK</b> is added to your dice roll.</p>' },
+        { t: '3. Pick cards', stage: () => `<div class="tut-row">${tCard('Strike', 'Common', '+1 DMG')}${tCard('Guard', 'Uncommon', '+2 AC')}${tCard('Executioner', 'Rare', '+5 DMG · -3 AC')}<span class="tarrow">➜</span>${tAv('hero', 135)}</div>`,
+            text: '<p>Between rounds you choose a card to power up (and sometimes it comes with a price). Rarity goes <b style="color:#8c8c8c">Common</b>, <b style="color:#6cc55a">Uncommon</b>, <b style="color:#3fb0f0">Rare</b>, <b style="color:#e8b53a">Legendary</b>. <b>Blessed</b> and <b>Cursed</b> versions are stronger but riskier. Don\'t like the choices? Reroll once!</p>' },
+        { t: '4. Roll to hit', stage: () => `<div class="tut-row">${tAv('hero', 135)}<div class="eqbox"><div class="tdie">14</div><span>+</span><div class="tbadge">${tIc('Focus', 36)}<b>2</b></div><span>=</span><b class="big">16</b></div><span class="vs">vs</span><div class="tbadge">${tIc('Guard', 48)}<b>12</b></div><div class="res hit">HIT!</div>${tAv('foe', 135)}</div><div class="tut-row small"><div class="tdie">8</div><span>+</span><div class="tbadge">${tIc('Focus', 36)}<b>2</b></div><span>=</span><b class="big">10</b><span class="vs">vs</span><div class="tbadge">${tIc('Guard', 36)}<b>12</b></div><div class="res miss">MISS</div></div>`,
+            text: '<p>On your turn pick a rival and roll a <b>d20</b>. Add your <b>ATK</b>. If the total <b>reaches their AC, you hit</b> and deal your DMG. A natural <b>20</b> always hits as a <b>crit</b> for double damage.</p>' },
+        { t: '5. Heavy attack or defend', stage: () => `<div class="tut-row"><div class="tpanel"><div class="tp-ico">${tIc('Heavy Blow', 72)}</div><b>🔨 Heavy attack</b><small>-3 to hit, but 1.5x damage</small></div><div class="tpanel"><div class="tp-ico bub">${tAv('hero', 108)}<span class="shieldbub">${tIc('Guard', 36)}</span></div><b>🛡️ Defend</b><small>+4 AC until your next turn</small></div></div>`,
+            text: '<p>You can attack normally, go for a <b>heavy</b> attack (harder to land, hits harder), or <b>defend</b> and skip your attack to be tougher to hit. The attack buttons show your exact chance, and the dice always show the full sum.</p>' },
+        { t: '6. Win rounds, win the game', stage: () => `<div class="tut-row">${tIc('Warlord', 96)}${tAv('king', 162)}${tIc('Warlord', 96)}</div><div class="progress"><i style="width:60%"></i><span>3 / 5 round wins</span></div>`,
+            text: '<p>Be the last one standing to <b>win the round</b>. After each round there is a <b>break</b>: players who just lost pick a new card, and new players can still join with the game code. The first to reach the target number of round wins takes the whole game!</p>' },
+        { t: '7. Modes and extras', stage: () => `<div class="tut-row"><div class="team red">${tAv('red', 108)}${tAv('red', 108)}<b>Red</b></div><span class="vs">vs</span><div class="team blue">${tAv('blue', 108)}${tAv('blue', 108)}<b>Blue</b></div></div><div class="chips2"><span>🔴🔵 Teams</span><span>🌀 Chaos</span><span>☠️ Sudden death</span><span>🎴 Blind picks</span><span>🌫️ Fog</span><span>🧛 Vampire</span><span>🍀 Lucky</span></div>`,
+            text: '<p>The host can switch on <b>Teams</b> (no friendly fire) and special modes: <b>Chaos</b> changes the rule every turn, <b>Sudden death</b> limits everyone to 2 HP, and <b>Blind picks</b> hides the cards. Each round may also get a random <b>round rule</b> like Fog or Vampire. Send emoji reactions, change the background (🖼️) and turn screen effects (💥) on or off at the top right.</p>' }
+    ];
+    let tutIdx = 0;
+    function renderTutorial() {
+        let s = TUT[tutIdx], last = tutIdx === TUT.length - 1;
+        document.getElementById('howto-body').innerHTML = `<div class="tut-head"><span>Step ${tutIdx + 1} / ${TUT.length}</span><button class="sq" onclick="closeHowTo()" title="Close">✖</button></div><h2>${s.t}</h2><div class="tut-stage">${s.stage()}</div><div class="tut-text">${s.text}</div>`
+            + `<div class="tut-nav"><button ${tutIdx ? '' : 'disabled'} onclick="tutGo(-1)">◀ Back</button><div class="dots">${TUT.map((x, i) => `<span class="${i === tutIdx ? 'on' : ''}" onclick="tutIdx=${i};renderTutorial()"></span>`).join('')}</div><button class="btn-join" onclick="${last ? 'closeHowTo()' : 'tutGo(1)'}">${last ? "Let's play!" : 'Next ▶'}</button></div>`;
+    }
+    function tutGo(d) { tutIdx = Math.max(0, Math.min(TUT.length - 1, tutIdx + d)); renderTutorial(); }
+    function openHowTo() { tutIdx = 0; renderTutorial(); document.getElementById('howto-modal').style.display = 'flex'; }
     function closeHowTo() { document.getElementById('howto-modal').style.display = 'none'; }
+    document.addEventListener('keydown', e => { if (document.getElementById('howto-modal').style.display === 'flex') { if (e.key === 'ArrowRight') tutGo(1); if (e.key === 'ArrowLeft') tutGo(-1); } });
     function copyLink() {
         let url = location.href.split(/[?#]/)[0] + '?join=' + curHostCode;
         try { navigator.clipboard.writeText(url); toast('Link copied!'); } catch (e) { prompt('Copy this link:', url); }
@@ -1800,16 +1977,16 @@ body.scr-screen-game #bg-cards, body.scr-screen-lobby #bg-cards { display: none;
         el.appendChild(p); setTimeout(() => p.remove(), 1200);
     }
     function onNewRoll(lr) {
-        document.getElementById('dice-area').style.display = 'block'; document.getElementById('dice-area').style.visibility = 'visible';
+        let da = document.getElementById('dice-area'); da.style.display = 'block'; da.style.visibility = 'visible';
         if (lr.id === lastSeenRoll) return;
         lastSeenRoll = lr.id;
         animateDice(lr);
-        if (lr.hit) triggerDamageEffect(-lr.dmg, lr.isCrit, lr.targetId, lr.killed);
-        else { popText(lr.targetId, 'MISS 💨'); beep(300, 0.2, 'sine'); }
+        if (lr.hit) triggerDamageEffect(-lr.dmg, lr.isCrit, lr.targetId, lr.killed, lr);
+        else missFx(lr);
     }
     function turnNotify(id) {
         let mine = gameState.phase === 'TURN' && id === myId;
-        document.title = mine ? '🎯 Your turn! – The Card' : 'The Card';
+        document.title = mine ? '🎯 Your turn! – The Cards' : 'The Cards';
         let key = gameState.turnIndex + ':' + (gameState.lastRoll ? gameState.lastRoll.id : 0);
         if (mine && key !== lastTurnKey) { lastTurnKey = key; beep(520, 0.15, 'triangle', 0.08); setTimeout(() => beep(780, 0.2, 'triangle', 0.08), 140); }
         if (gameState.phase !== 'GAME_OVER') overPlayed = false;
@@ -1827,32 +2004,69 @@ body.scr-screen-game #bg-cards, body.scr-screen-lobby #bg-cards { display: none;
         }
     }
 
-    function triggerDamageEffect(dmgValue, isCrit, targetPlayerId, wasKilled) {
+    let fxOn = true;
+    try { fxOn = localStorage.getItem('cardFx') !== '0' && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (e) {}
+    function toggleFx() { fxOn = !fxOn; try { localStorage.setItem('cardFx', fxOn ? '1' : '0'); } catch (e) {} document.getElementById('fx-btn').style.opacity = fxOn ? 1 : 0.45; toast('Screen effects ' + (fxOn ? 'on' : 'off')); }
+    function shakeScreen(power) {
+        if (!fxOn) return; let el = document.querySelector('.container'); if (!el || !el.animate) return;
+        let fr = [{ transform: 'translate(0,0) rotate(0)' }];
+        for (let i = 0; i < 8; i++) { let k = (1 - i / 8) * power; fr.push({ transform: `translate(${(Math.random() * 2 - 1) * k}px,${(Math.random() * 2 - 1) * k}px) rotate(${(Math.random() * 2 - 1) * k / 14}deg)` }); }
+        fr.push({ transform: 'translate(0,0) rotate(0)' }); el.animate(fr, { duration: 140 + power * 16, easing: 'ease-out' });
+    }
+    function flashScreen(color, op) { if (!fxOn) return; let f = document.getElementById('fx-flash'); if (!f.animate) return; f.style.background = color; f.animate([{ opacity: op }, { opacity: 0 }], { duration: 380 }); }
+    function burst(x, y, n, cols, spd) {
+        if (!fxOn) return; let L = document.getElementById('fx-layer');
+        for (let i = 0; i < n; i++) { let q = document.createElement('i'), a = Math.random() * Math.PI * 2, s = 20 + Math.random() * (spd || 70); q.style.cssText = `left:${x}px;top:${y}px;background:${cols[i % cols.length]};--dx:${Math.cos(a) * s}px;--dy:${Math.sin(a) * s - 20}px;--rot:${Math.random() * 360}deg`; L.appendChild(q); setTimeout(() => q.remove(), 850); }
+    }
+    function burstAt(id, n, cols, spd) { let el = document.getElementById('player-card-' + id); if (!el) return; let r = el.getBoundingClientRect(); burst(r.left + r.width / 2, r.top + r.height * 0.45, n, cols, spd); }
+    function confetti(n) {
+        if (!fxOn) return; let L = document.getElementById('fx-layer'); const cols = ['#e0a93b', '#d8302c', '#3fb0f0', '#6cc55a', '#f0a8c0', '#ffffff'];
+        for (let i = 0; i < (n || 70); i++) { let q = document.createElement('b'); q.style.cssText = `left:${Math.random() * 100}vw;background:${cols[i % 6]};animation-duration:${1.8 + Math.random() * 1.8}s;animation-delay:${Math.random() * 0.6}s;--sw:${(Math.random() * 2 - 1) * 90}px`; L.appendChild(q); setTimeout(() => q.remove(), 4400); }
+    }
+    function cardFx(id, cls, ms) { let el = document.getElementById('player-card-' + id); if (el) { el.classList.add(cls); setTimeout(() => el.classList.remove(cls), ms); } }
+    function missFx(lr) { popText(lr.targetId, 'MISS'); beep(300, 0.2, 'sine'); burstAt(lr.targetId, 8, ['#8a7a68', '#b9a98f', '#5a4636'], 36); if (lr.aid) cardFx(lr.aid, 'lunge', 350); }
+    function triggerDamageEffect(dmgValue, isCrit, targetPlayerId, wasKilled, lr) {
         beep(wasKilled ? 110 : isCrit ? 880 : 200, wasKilled ? 0.5 : 0.15, 'sawtooth', 0.07);
-        document.body.classList.add('flash-damage');
-        if (isCrit || wasKilled) document.querySelector('.container').classList.add('shake');
-        setTimeout(() => {
-            document.body.classList.remove('flash-damage');
-            document.querySelector('.container').classList.remove('shake');
-        }, 300);
-
+        let mine = targetPlayerId === myId;
+        shakeScreen(wasKilled ? 24 : isCrit ? 17 : Math.min(12, 4 + Math.abs(dmgValue) * 2));
+        flashScreen(wasKilled ? '#ff2a2a' : isCrit ? '#ffffff' : mine ? '#c8452f' : '#e0a93b', wasKilled ? 0.55 : isCrit ? 0.5 : mine ? 0.35 : 0.16);
+        burstAt(targetPlayerId, wasKilled ? 28 : isCrit ? 22 : 12, wasKilled ? ['#d8302c', '#1a1210', '#ffffff'] : isCrit ? ['#f4c542', '#ffffff', '#e0a93b'] : ['#f08a2e', '#f4c542', '#ffffff'], wasKilled ? 120 : isCrit ? 95 : 62);
+        if (lr && lr.aid) cardFx(lr.aid, 'lunge', 350);
+        cardFx(targetPlayerId, 'hurt', 450);
         const targetCardElem = document.getElementById(`player-card-${targetPlayerId}`);
         if (targetCardElem) {
-            if (wasKilled) {
-                targetCardElem.classList.add('just-killed');
-                setTimeout(() => targetCardElem.classList.remove('just-killed'), 1000);
-            }
-
+            if (wasKilled) { targetCardElem.classList.add('just-killed'); setTimeout(() => targetCardElem.classList.remove('just-killed'), 1000); }
             const pop = document.createElement('div');
-            let popClass = `target-damage-pop ${isCrit ? 'crit-pop' : ''} ${wasKilled ? 'kill-pop' : ''}`;
-            pop.className = popClass;
+            pop.className = `target-damage-pop ${isCrit ? 'crit-pop' : ''} ${wasKilled ? 'kill-pop' : ''}`;
             pop.innerText = wasKilled ? `${dmgValue} 💀` : (isCrit ? `CRIT! ${dmgValue}` : `${dmgValue}`);
             targetCardElem.appendChild(pop);
             setTimeout(() => pop.remove(), 1200);
         }
     }
 
+    let infoOpen = false, chatSeen = 0;
+    function toggleInfo() {
+        infoOpen = !infoOpen; document.getElementById('info-drawer').classList.toggle('open', infoOpen);
+        if (infoOpen) { let cg = document.getElementById('chat-log-g'); cg.scrollTop = cg.scrollHeight; }
+        updateInfoBtn();
+    }
+    function updateInfoBtn() {
+        let b = document.getElementById('info-btn'); if (!b) return;
+        let total = (gameState.chat || []).length, n = total - chatSeen;
+        if (infoOpen) chatSeen = total;
+        b.innerHTML = '💬 Chat / log' + (n > 0 && !infoOpen ? ` <span class="badge">${n}</span>` : '');
+    }
+    function renderTurnStrip() {
+        let el = document.getElementById('turn-strip'); if (!el) return;
+        if (gameState.phase !== 'TURN' || !gameState.turnOrder) { el.innerHTML = ''; return; }
+        let act = gameState.turnOrder[gameState.turnIndex];
+        el.innerHTML = '<span class="ts-label">Turn order</span>' + gameState.turnOrder.map(id => {
+            let p = gameState.players.find(x => x.id === id); if (!p) return '';
+            return `<span class="ts ${id === act ? 'on' : ''} ${p.hp <= 0 ? 'out' : ''}">${avatarSVG(avOf(p), 44, true, p.hp <= 0 ? 'dead' : '')}<small>${p.name}</small></span>`;
+        }).join('<span class="ts-arrow">›</span>');
+    }
     function renderGameUI() {
+        { let sg = document.getElementById('screen-game'); if (sg) sg.dataset.phase = gameState.phase; }
         const me = gameState.players.find(p => p.id === myId);
         if (me) {
             let myStats = calculatePlayerStats(me);
@@ -1864,19 +2078,19 @@ body.scr-screen-game #bg-cards, body.scr-screen-lobby #bg-cards { display: none;
             document.getElementById('my-def').innerText = myStats.def + (me && me.guard ? ' (+4 guard)' : '');
             document.getElementById('my-dmg').innerText = myStats.dmg;
             document.getElementById('my-atk').innerText = myStats.atk >= 0 ? `+${myStats.atk}` : myStats.atk;
-            document.getElementById('my-luck').innerText = '+' + ((me && me.pity) || 0);
+            
         }
 
         const banner = document.getElementById('round-result-banner');
         if (gameState.roundWinnerId && (gameState.phase === 'CARD_PICK' || gameState.phase === 'INTERMISSION')) {
             banner.style.display = 'block';
-            if (gameState.roundWinnerId === myId) {
+            if ((gameState.roundWinnerIds || [gameState.roundWinnerId]).includes(myId)) {
                 banner.className = 'round-banner win';
                 banner.innerText = "🏆 YOU WON THIS ROUND! 🏆";
             } else {
                 let winner = gameState.players.find(p => p.id === gameState.roundWinnerId);
                 banner.className = 'round-banner lose';
-                banner.innerText = `💀 ${winner ? winner.name : 'Someone'} won this round!`;
+                banner.innerText = gameState.settings.teams && winner ? `💀 Team ${TEAMS[tm(winner)].n} won this round!` : `💀 ${winner ? winner.name : 'Someone'} won this round!`;
             }
         } else {
             banner.style.display = 'none';
@@ -1903,24 +2117,29 @@ body.scr-screen-game #bg-cards, body.scr-screen-lobby #bg-cards { display: none;
 
         document.getElementById('status-banner').innerText = (gameState.statusMessage || "Game in progress...") + (gameState.phase === 'TURN' && gameState.mutator ? `   |   ${gameState.mutator.name}: ${gameState.mutator.desc}` : '');
         { let cg = document.getElementById('chat-log-g'); cg.innerHTML = (gameState.chat || []).map(m => m.n ? `<div><b style="color:#e0a93b">${m.n}:</b> ${m.t}</div>` : `<div style="color:#888"><i>${m.t}</i></div>`).join(''); cg.scrollTop = cg.scrollHeight; }
+        document.getElementById('mode-chip').innerText = modeChip();
         document.getElementById('combat-log').innerHTML = (gameState.log || []).slice().reverse().map((l, i) => `<div style="opacity:${1 - i * 0.15}">${l}</div>`).join('');
 
         let activeTurnPlayerId = gameState.turnOrder ? gameState.turnOrder[gameState.turnIndex] : null;
         turnNotify(activeTurnPlayerId);
+        renderTurnStrip(); updateInfoBtn();
+        { let ga = document.getElementById('gme-av'); if (ga && me) ga.innerHTML = avatarSVG(avOf(me), 54, true, me.hp <= 0 ? 'dead' : ''); }
         document.getElementById('game-players-list').innerHTML = gameState.players.map(p => {
-            let st = calculatePlayerStats(p);
+            let st = calculatePlayerStats(p), ac = st.def + (p.guard ? 4 : 0);
             let acts = '';
             if (gameState.phase === 'TURN' && activeTurnPlayerId === myId && me && me.hp > 0 && !gameState.busy && !gameState.paused && p.hp > 0) {
                 let dis = attackCooldownActive ? 'disabled' : '';
-                if (p.id !== myId) acts = `<div class="pc-actions"><button ${dis} title="${hitTip(me, p, false)}" onclick="event.stopPropagation();sendAttack('${p.id}','normal')">⚔️ Attack ${hitChance(me, p)}%<small>needs ${rollNeeded(me, p, false)}+</small></button><button ${dis} class="heavy" title="${hitTip(me, p, true)}" onclick="event.stopPropagation();sendAttack('${p.id}','heavy')">🔨 Heavy ${hitChance(me, p, true)}%<small>needs ${rollNeeded(me, p, true)}+</small></button></div>`;
-                else acts = `<div class="pc-actions"><button ${dis} class="def" onclick="event.stopPropagation();sendDefend()">🛡️ Defend +4 AC</button></div>`;
+                if (p.id !== myId && !isFoe(me, p)) acts = '<div class="pc-actions"><span class="ally">🤝 Teammate</span></div>';
+                else if (p.id !== myId) acts = `<div class="pc-actions"><button ${dis} title="${hitTip(me, p, false)}" onclick="event.stopPropagation();sendAttack('${p.id}','normal')">⚔️ ${hitChance(me, p)}%<small>needs ${rollNeeded(me, p, false)}+</small></button><button ${dis} class="heavy" title="${hitTip(me, p, true)}" onclick="event.stopPropagation();sendAttack('${p.id}','heavy')">🔨 ${hitChance(me, p, true)}%<small>needs ${rollNeeded(me, p, true)}+</small></button></div>`;
+                else acts = `<div class="pc-actions"><button ${dis} class="def" onclick="event.stopPropagation();sendDefend()">🛡️ Defend<small>+4 AC</small></button></div>`;
             }
             return `
-            <div id="player-card-${p.id}" class="player-card ${p.hp <= 0 ? 'dead' : ''} ${gameState.phase === 'TURN' && activeTurnPlayerId === p.id ? 'active-turn' : ''}" onclick="viewPlayerCards('${p.id}')">
-                <span class="turn-badge">ACTIVE</span>
-                <strong>${p.name}</strong>${p.left ? ' (left)' : ''}${p.guard ? ' 🛡️' : ''}<br>
-                ❤️ ${p.hp}/${st.hp} · 🏆 ${p.wins}<div class="hpbar"><i style="width:${Math.max(0, p.hp / st.hp * 100)}%"></i></div>
-                🛡️ AC: ${st.def + (p.guard ? 4 : 0)}${p.guard ? ' <span class="acbonus">(+4 guard)</span>' : ''}${p.pity > 0 ? ' · 🍀 +' + p.pity : ''}<div class="avatar-wrap">${avatarSVG(avOf(p), 135, false, p.hp <= 0 ? 'dead' : '')}</div>${acts}
+            <div id="player-card-${p.id}" data-team="${gameState.settings.teams ? tm(p) : ''}" class="player-card ptile ${p.hp <= 0 ? 'dead' : ''} ${gameState.phase === 'TURN' && activeTurnPlayerId === p.id ? 'active-turn' : ''}" onclick="viewPlayerCards('${p.id}')">
+                <span class="turn-badge">▶ TURN</span>
+                <div class="pt-top"><span class="pt-name">${gameState.settings.teams ? TEAMS[tm(p)].e + ' ' : ''}${p.name}${p.left ? ' (left)' : ''}</span><span class="pt-ac ${p.guard ? 'guard' : ''}" title="Armor class${p.guard ? ' (+4 while defending)' : ''}">🛡️ ${ac}</span></div>
+                <div class="avatar-wrap">${avatarSVG(avOf(p), 108, false, p.hp <= 0 ? 'dead' : '')}</div>
+                <div class="pt-hp"><div class="hpbar big"><i style="width:${Math.max(0, p.hp / st.hp * 100)}%"></i><em>${p.hp}/${st.hp}</em></div><span class="pt-wins" title="Round wins">🏆 ${p.wins}</span></div>
+                ${acts}
             </div>
             `;
         }).join('');
@@ -1942,15 +2161,16 @@ body.scr-screen-game #bg-cards, body.scr-screen-lobby #bg-cards { display: none;
             let choices = gameState.cardChoicesMap[activePickerId] || [];
             
             if (activePickerId === myId) {
-                let html = `<h3>Pick 1 card to upgrade your stats:</h3>${(gameState.rerolled || {})[myId] ? '' : '<button onclick="sendReroll()">🔄 Reroll cards (1x)</button>'}<div class="card-selection">`;
+                let html = `<h3>Pick 1 card to upgrade your stats:</h3>${((gameState.rerolled || {})[myId] || gameState.settings.mode === 'blind') ? '' : '<button onclick="sendReroll()">🔄 Reroll cards (1x)</button>'}<div class="card-selection">`;
                 choices.forEach((c, idx) => {
+                    if (gameState.settings.mode === 'blind') { html += `<div class="game-card card-back" onclick="selectCard(${idx})"><div class="card-title">Mystery card</div><div class="card-icon">?</div><div class="card-stats">Click to reveal</div></div>`; return; }
                     let vTag = c.variant !== 'None' ? `<span class="variant-tag tag-${c.variant}">${c.variant}</span>` : '';
                     html += `
                     <div class="game-card rarity-${c.rarity} variant-${c.variant}" onclick="selectCard(${idx})">
                         ${vTag}
                         <div class="card-rarity-bar">${c.rarity}</div>
                         <div class="card-title">${c.title}</div>
-                        <div class="card-icon">${c.icon}</div>
+                        <div class="card-icon">${iconHTML(c, 72)}</div>
                         <div class="card-stats">${cardText(c)}</div><div class="card-preview">${previewText(me, c)}</div>
                     </div>`;
                 });
@@ -1973,7 +2193,7 @@ body.scr-screen-game #bg-cards, body.scr-screen-lobby #bg-cards { display: none;
             }
         } else if (gameState.phase === 'GAME_OVER') {
             if (!overPlayed) { overPlayed = true; [523, 659, 784, 1047].forEach((f, i) => setTimeout(() => beep(f, 0.25, 'triangle', 0.08), i * 150)); }
-            let html = `<h2 style="color:#e0a93b; text-align:center;">${gameState.statusMessage}</h2>`;
+            let html = `<h2 style="color:#e0a93b; text-align:center;">${gameState.statusMessage}</h2><div class="podium">` + gameState.players.slice().sort((a, b) => b.wins - a.wins).map((p, i) => `<div class="pod p${i}">${avatarSVG(avOf(p), 108, true)}<b>${['🥇', '🥈', '🥉'][i] || ''} ${p.name}</b><span>🏆 ${p.wins}</span></div>`).join('') + '</div>';
             if (isHost) {
                 html += `<div style="text-align:center;"><button class="menu-btn" onclick="returnToLobby()">Play Again (back to Lobby & Settings)</button></div>`;
             } else {
@@ -1984,14 +2204,15 @@ body.scr-screen-game #bg-cards, body.scr-screen-lobby #bg-cards { display: none;
     }
 
     function animateDice(lr) {
-        const dice = document.getElementById('dice');
-        dice.classList.add('rolling'); dice.classList.remove('crit');
+        const dice = document.getElementById('dice'), calc = document.getElementById('dice-calc');
+        dice.classList.add('rolling'); dice.classList.remove('crit'); calc.innerText = '';
         let iv = setInterval(() => { dice.innerText = 1 + Math.floor(Math.random() * 20); }, 70);
         setTimeout(() => {
             clearInterval(iv);
             dice.classList.remove('rolling');
             dice.innerText = lr.roll;
             if (lr.isCrit) dice.classList.add('crit');
+            calc.innerHTML = `${lr.roll} ${lr.mod >= 0 ? '+' : '−'} ${Math.abs(lr.mod)} = <b>${lr.total}</b> vs AC <b>${lr.def}</b> → <span class="${lr.hit ? 'hitw' : 'missw'}">${lr.isCrit ? 'CRIT!' : lr.hit ? 'HIT' : 'MISS'}</span>${lr.roll === 20 ? ' (natural 20)' : ''}`;
         }, gameState.settings.rollSpeed || 600);
     }
 
@@ -2037,7 +2258,7 @@ body.scr-screen-game #bg-cards, body.scr-screen-lobby #bg-cards { display: none;
     // ================= HOST ADMIN / CUSTOM MODE =================
     let admTarget = '', admCat = false, admSet = false, admVar = 'None', modalPid = '';
     const SETTING_LIMITS = { targetWins: [1, 50, '🏆 Target wins', 1, 'setting-target-wins'], startHp: [1, 999, '❤️ Start HP', 1, 'setting-start-hp'], startDef: [1, 99, '🛡️ Start AC', 1, 'setting-start-def'],
-        cardCount: [1, 6, '🃏 Card choices', 1, 'setting-card-count'], turnTime: [0, 300, '⏱️ Timer (sec, 0 = off)', 5, 'setting-turn-time'], rollSpeed: [100, 3000, '🎲 Roll animation (ms)', 100, 'setting-roll-speed'] };
+        cardCount: [1, 12, '🃏 Card choices', 1, 'setting-card-count'], turnTime: [0, 300, '⏱️ Timer (sec, 0 = off)', 5, 'setting-turn-time'], rollSpeed: [100, 3000, '🎲 Roll animation (ms)', 100, 'setting-roll-speed'] };
     function buildCard(r, i, variant) {
         let t = (CARD_TEMPLATES[r] || [])[i];
         if (!t) return null;
@@ -2069,7 +2290,7 @@ body.scr-screen-game #bg-cards, body.scr-screen-lobby #bg-cards { display: none;
     function openAdminPanel() {
         if (!isAdmin() || !(isHost || gameState.customMode)) return;
         document.getElementById('admin-panel').style.display = 'block';
-        document.getElementById('admin-fab').style.right = 'min(380px,92vw)';
+        document.getElementById('admin-fab').style.right = 'min(440px,94vw)';
         renderAdminPanel();
     }
     function closeAdminPanel() {
@@ -2093,35 +2314,54 @@ body.scr-screen-game #bg-cards, body.scr-screen-lobby #bg-cards { display: none;
             if (modalPid && document.getElementById('player-modal').style.display === 'flex') viewPlayerCards(modalPid);
         }
     }
+    let admSel = '', admFilter = 'All', admSearch = '', admOpen = { cards: true, everyone: true, game: false, custom: false };
+    function admPick(id) { admSel = id; renderAdminPanel(); }
+    function admFilterSet(f) { admFilter = f; renderAdminPanel(); }
+    function admVarSet(v) { admVar = v; renderAdminPanel(); }
+    function adminMode(v) { adm('all', { kind: 'mode', val: v }); }
+    function adminTeams() { adm('all', { kind: 'teams' }); }
+    function renderCatalog() {
+        let el = document.getElementById('adm-catalog'); if (!el) return;
+        let q = admSearch.toLowerCase(), rows = [];
+        Object.keys(CARD_TEMPLATES).forEach(r => {
+            if (admFilter !== 'All' && admFilter !== r) return;
+            CARD_TEMPLATES[r].forEach((t, i) => {
+                if (q && !t.title.toLowerCase().includes(q)) return;
+                let c = buildCard(r, i, admVar), txt = cardText(c).replace(/<br>/g, ' · ');
+                rows.push(`<button class="cat r-${r}" onclick="adminGive('${r}',${i})" title="${txt.replace(/<[^>]+>/g, '')}">${iconHTML(c, 36)}<b>${t.title}</b><small>${txt}</small></button>`);
+            });
+        });
+        el.innerHTML = rows.join('') || '<p class="muted">No cards match.</p>';
+    }
     function renderAdminPanel() {
         let el = document.getElementById('admin-panel');
         if (el.style.display !== 'block') return;
-        let c = gameState.customMode, inGame = gameState.phase !== 'LOBBY';
-        const bt = (js, l, st) => `<button onclick="${js}" style="width:auto;display:inline-block;margin:2px;padding:6px 10px;min-height:32px;${st || ''}">${l}</button>`;
-        let out = `<div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0">🛠️ Admin</h3>${bt('closeAdminPanel()', '✖')}</div>`;
-        if (isHost) out += bt('toggleCustom()', `Admin mode: ${c ? 'ON' : 'OFF'}`, `background:${c ? '#d9782d' : '#3d2f25'}`);
-        if (!c) { document.getElementById('admin-panel-body').innerHTML = out + '<p style="color:#aaa">Admin mode is off. Turn it on to hand out cards, stats and admin rights.</p>'; return; }
-        out += '<div>' + bt("adminAll('card')", '🎁 Card for everyone') + bt("adminAll('clear')", '🗑️ Wipe all cards')
-            + (inGame ? bt("adminAll('heal')", '❤️ Heal everyone') + bt("adminAll('restart')", '🔄 Restart round') + bt("adminAll('pause')", gameState.paused ? '▶️ Resume' : '⏸️ Pause') : '') + '</div>';
-        out += gameState.players.map(p => {
-            let st = calculatePlayerStats(p), id = p.id, q = (k, v, l) => bt(`adminPlayer('${id}','${k}',${v})`, l);
-            return `<div class="arow${Date.now() < (flashUntil[p.id] || 0) ? ' flash' : ''}" style="background:#17110d;border-radius:8px;padding:8px;margin:6px 0"><b>${p.admin ? '👑 ' : ''}${p.name}${p.left ? ' (gone)' : ''}</b> ❤️${p.hp}/${st.hp} 🏆${p.wins} 🃏${p.cards.length}<br>`
-                + q('hp', 1, '❤️+') + q('hp', -1, '❤️-') + q('wins', 1, '🏆+') + q('wins', -1, '🏆-') + q('rand', 0, '🎁')
-                + (inGame ? q('revive', 0, '✨') + q('kill', 0, '💀') + (gameState.phase === 'TURN' ? q('win', 0, '🥇') : '') : '')
-                + bt(`viewPlayerCards('${id}')`, '⚙️ Details')
-                + (isHost && id !== myId ? q('grant', 0, p.admin ? '👑 Remove admin' : '👑 Make admin') : '') + '</div>';
-        }).join('');
-        let live = gameState.players.filter(p => !p.left);
-        if (!live.some(p => p.id === admTarget)) admTarget = live.length ? live[0].id : '';
-        out += `<details ${admSet ? 'open' : ''} ontoggle="admSet = this.open" style="margin-top:10px"><summary style="cursor:pointer"><b>⚙️ Game settings</b></summary>`
-            + Object.keys(SETTING_LIMITS).map(k => { let L = SETTING_LIMITS[k]; return `<div style="margin:4px 0">${L[2]}: <b>${gameState.settings[k]}</b> ${bt(`adminSetting('${k}',${-L[3]})`, '−')}${bt(`adminSetting('${k}',${L[3]})`, '+')}</div>`; }).join('')
-            + '<div style="font-size:12px;color:#aaa">Start HP/AC apply from the next round.</div></details>';
-        out += `<details ${admCat ? 'open' : ''} ontoggle="admCat = this.open" style="margin-top:10px"><summary style="cursor:pointer"><b>🃏 Give a specific card</b></summary>
-            <div style="margin:6px 0">Variant: <select onchange="admVar = this.value; renderAdminPanel()" style="width:auto;display:inline-block">${['None', 'Blessed', 'Cursed'].map(x => `<option value="${x}" ${x === admVar ? 'selected' : ''}>${x === 'None' ? 'Normal' : x}</option>`).join('')}</select> To: <select onchange="admTarget = this.value" style="width:auto;display:inline-block">${live.map(p => `<option value="${p.id}" ${p.id === admTarget ? 'selected' : ''}>${p.name}</option>`).join('')}</select></div>`
-            + Object.keys(CARD_TEMPLATES).map(r => `<div style="margin-top:6px;color:#e0a93b"><b>${r}</b></div>` + CARD_TEMPLATES[r].map((t, i) =>
-                `<button onclick="adminGive('${r}',${i})" style="width:100%;text-align:left;margin:2px 0;padding:6px 10px;min-height:32px;background:#17110d">${t.icon} <b>${t.title}</b> <span style="font-size:12px">${cardText(buildCard(r, i, admVar)).replace(/<br>/g, ' · ')}</span></button>`).join('')).join('')
-            + '</details>';
+        let c = gameState.customMode, inGame = gameState.phase !== 'LOBBY', s = gameState.settings;
+        const bt = (js, l, st) => `<button onclick="${js}" style="${st || ''}">${l}</button>`;
+        const sec = (key, title, inner) => `<details ${admOpen[key] ? 'open' : ''} ontoggle="admOpen['${key}'] = this.open" class="adm-sec"><summary>${title}</summary>${inner}</details>`;
+        let out = `<div class="adm-head"><h3>🛠️ Admin</h3>${bt('closeAdminPanel()', '✖')}</div>`;
+        if (isHost) out += bt('toggleCustom()', `Admin mode: ${c ? 'ON' : 'OFF'}`, `width:100%;background:${c ? '#d9782d' : '#3d2f25'}`);
+        if (!c) { document.getElementById('admin-panel-body').innerHTML = out + '<p class="muted">Admin mode is off. Turn it on to hand out cards, edit stats and give admin rights.</p>'; return; }
+        let players = gameState.players.filter(p => !p.left);
+        if (!players.some(p => p.id === admSel)) admSel = players[0] ? players[0].id : '';
+        let sel = players.find(p => p.id === admSel);
+        out += `<div class="adm-label">Players <small>(tap one to edit)</small></div><div class="chips">` + players.map(p => `<button class="chip ${p.id === admSel ? 'sel' : ''}" onclick="admPick('${p.id}')">${avatarSVG(avOf(p), 44, true)}<span>${p.admin ? '👑 ' : ''}${p.name}</span><small>❤️${p.hp} 🏆${p.wins} 🃏${p.cards.length}</small></button>`).join('') + '</div>';
+        if (sel) {
+            let id = sel.id, st = calculatePlayerStats(sel), q = (k, v, l, tip) => `<button class="sq" title="${tip || ''}" onclick="adminPlayer('${id}','${k}',${v})">${l}</button>`;
+            out += `<div class="adm-card"><h4>${sel.name}</h4>
+                <div class="stepper"><b>❤️ HP ${sel.hp}/${st.hp}</b>${q('hp', -1, '−')}${q('hp', 1, '+')}<b>🏆 Wins ${sel.wins}</b>${q('wins', -1, '−')}${q('wins', 1, '+')}</div>
+                <div class="adm-actions">${inGame ? q('revive', 0, '✨ Revive') + q('kill', 0, '💀 Knock out') + (gameState.phase === 'TURN' ? q('win', 0, '🥇 Win round') : '') : ''}${q('rand', 0, '🎁 Random card')}${s.teams && gameState.phase === 'LOBBY' ? q('team', 0, '🔴🔵 Switch team') : ''}${isHost ? q('grant', 0, sel.admin ? '👑 Remove admin' : '👑 Make admin') + (id !== myId ? `<button class="sq" onclick="kickPlayer('${id}')">🚪 Kick</button>` : '') + (gameState.phase === 'TURN' && gameState.turnOrder[gameState.turnIndex] === id ? '<button class="sq" onclick="skipTurn()">⏭ Skip turn</button>' : '') : ''}</div>
+                <div class="adm-label">Cards (${sel.cards.length})</div><div class="owned">${sel.cards.map((cd, ci) => `<div class="own r-${cd.rarity}" title="${cd.title}">${iconHTML(cd, 36)}<button onclick="adminPlayer('${id}','rm',${ci})" title="Remove">✖</button></div>`).join('') || '<span class="muted">No cards yet.</span>'}</div></div>`;
+        }
+        out += sec('cards', '🃏 Give a card to ' + (sel ? sel.name : '…'), `<div class="adm-filters">${['All', ...Object.keys(CARD_TEMPLATES)].map(f => `<button class="pill ${admFilter === f ? 'sel' : ''}" onclick="admFilterSet('${f}')">${f}</button>`).join('')}
+            <select onchange="admVarSet(this.value)">${['None', 'Blessed', 'Cursed'].map(x => `<option value="${x}" ${x === admVar ? 'selected' : ''}>${x === 'None' ? 'Normal' : x}</option>`).join('')}</select></div>
+            <input type="text" placeholder="🔍 Search cards..." value="${admSearch.replace(/"/g, '')}" oninput="admSearch = this.value; renderCatalog()" class="adm-search"><div id="adm-catalog" class="catalog"></div>`);
+        out += sec('custom', '✏️ Custom card', `<div class="custom-form"><input id="adm-title" placeholder="Card name" maxlength="16"><div class="cf-grid">${['hp', 'def', 'dmg', 'atk'].map(k => `<label>${SL[k]}<input id="adm-${k}" type="number" value="0"></label>`).join('')}</div>${bt(`adminPlayer('${admSel}','custom',0)`, '➕ Give custom card', 'width:100%')}</div>`);
+        out += sec('everyone', '👥 Everyone', `<div class="adm-actions">${bt("adminAll('card')", '🎁 Card for all')}${bt("adminAll('clear')", '🗑️ Wipe cards')}${inGame ? bt("adminAll('heal')", '❤️ Heal all') + bt("adminAll('restart')", '🔄 Restart round') + bt("adminAll('pause')", gameState.paused ? '▶️ Resume' : '⏸️ Pause') : ''}</div>`);
+        out += sec('game', '⚙️ Game', `<div class="adm-actions">${gameState.phase === 'LOBBY' ? bt('adminTeams()', `${s.teams ? '✅' : '⬜'} Teams`) : ''}<select onchange="adminMode(this.value)">${Object.keys(MODE_DESC).map(m => `<option value="${m}" ${m === s.mode ? 'selected' : ''}>${{ ffa: 'Free for all', chaos: 'Chaos', sudden: 'Sudden death', blind: 'Blind picks' }[m]}</option>`).join('')}</select></div>`
+            + Object.keys(SETTING_LIMITS).map(k => { let L = SETTING_LIMITS[k]; return `<div class="stepper"><span style="flex:1">${L[2]}</span><b>${s[k]}</b>${bt(`adminSetting('${k}',${-L[3]})`, '−')}${bt(`adminSetting('${k}',${L[3]})`, '+')}</div>`; }).join(''));
         document.getElementById('admin-panel-body').innerHTML = out;
+        renderCatalog();
     }
 
     // Everything below is executed by the host only; admin clients send {type:'ADMIN'} which the host validates.
@@ -2130,7 +2370,7 @@ body.scr-screen-game #bg-cards, body.scr-screen-lobby #bg-cards { display: none;
         else if (isAdmin() && clientConn && clientConn.open) clientConn.send({ type: 'ADMIN', fn, a });
     }
     function adminAll(kind) { adm('all', { kind }); }
-    function adminGive(r, i) { if (admTarget) adm('player', { id: admTarget, k: 'give', v: r + '|' + i + '|' + admVar }); }
+    function adminGive(r, i) { if (admSel) adm('player', { id: admSel, k: 'give', v: r + '|' + i + '|' + admVar }); }
     function adminPlayer(id, k, v) {
         let x = null, val = s => { let e = document.getElementById(s); return e ? e.value : ''; };
         if (k === 'custom') x = { title: val('adm-title'), hp: val('adm-hp'), def: val('adm-def'), dmg: val('adm-dmg'), atk: val('adm-atk') };
@@ -2156,6 +2396,8 @@ body.scr-screen-game #bg-cards, body.scr-screen-lobby #bg-cards { display: none;
             if (a.key === 'turnTime') timerKey = '';
             msg = `${L[2]} = ${val}`;
         }
+        else if (kind === 'mode') { let v = a && a.val; if (!MODE_DESC[v]) return; gameState.settings.mode = v; let sm = document.getElementById('setting-mode'); if (sm) sm.value = v; msg = 'Mode: ' + v; }
+        else if (kind === 'teams') { if (gameState.phase !== 'LOBBY') return; gameState.settings.teams = !gameState.settings.teams; if (gameState.settings.teams) autoTeams(false); let ck = document.getElementById('setting-teams'); if (ck) ck.checked = gameState.settings.teams; msg = 'Teams ' + (gameState.settings.teams ? 'on' : 'off'); }
         else if (kind === 'restart') { if (gameState.phase !== 'TURN' && gameState.phase !== 'CARD_PICK') return; gameState.busy = false; startCombatPhase(); msg = 'Round restarted'; }
         else return;
         addLog('🛠️ ' + msg); if (kind !== 'card' && kind !== 'clear') addEvent('global', null, { text: msg });
@@ -2170,7 +2412,7 @@ body.scr-screen-game #bg-cards, body.scr-screen-lobby #bg-cards { display: none;
         else if (k === 'wins') { p.wins = Math.max(0, p.wins + n); msg = `${p.name} wins ${n > 0 ? '+' : ''}${n}`; addEvent('wins', p, { v: n }); }
         else if (k === 'revive') { p.hp = calculatePlayerStats(p).hp; msg = `${p.name} was revived`; addEvent('revive', p); }
         else if (k === 'kill') { p.hp = 0; msg = `${p.name} was knocked out`; addEvent('kill', p); }
-        else if (k === 'win') { if (gameState.phase !== 'TURN') return; gameState.players.forEach(y => { if (y !== p) y.hp = 0; }); p.hp = Math.max(1, p.hp); msg = `${p.name} wins the round`; addEvent('win', p); }
+        else if (k === 'win') { if (gameState.phase !== 'TURN') return; gameState.players.forEach(y => { if (isFoe(p, y)) y.hp = 0; }); p.hp = Math.max(1, p.hp); msg = `${p.name} wins the round`; addEvent('win', p); }
         else if (k === 'rand') { gainCard(p, generateRandomCard()); msg = `${p.name} got a random card`; }
         else if (k === 'rm') { let c = p.cards.splice(Number(v), 1)[0]; if (!c) return; addEvent('card-', p, cardInfo(c)); msg = `${p.name} lost card ${c.title}`; }
         else if (k === 'give') {
@@ -2189,6 +2431,7 @@ body.scr-screen-game #bg-cards, body.scr-screen-lobby #bg-cards { display: none;
             });
             gainCard(p, card); msg = `${p.name} got card "${card.title}"`;
         }
+        else if (k === 'team') { p.team = tm(p) === 0 ? 1 : 0; msg = `${p.name} switched team`; }
         else if (k === 'grant') { if (p.id === myId) return; p.admin = !p.admin; addEvent('grant', p, { on: p.admin }); msg = `${p.name} ${p.admin ? 'is now admin' : 'is no longer admin'}`; }
         else return;
         addLog('🛠️ ' + msg);
@@ -2199,16 +2442,9 @@ body.scr-screen-game #bg-cards, body.scr-screen-lobby #bg-cards { display: none;
         if (!isAdmin()) return '';
         let id = p.id, out = '';
         if (isHost && id !== myId) out += `<button class="btn-kick" onclick="kickPlayer('${id}');closeModal()">Kick</button>` + (gameState.phase === 'TURN' && gameState.turnOrder[gameState.turnIndex] === id ? `<button class="btn-kick" onclick="skipTurn();closeModal()">Skip turn</button>` : '');
-        if (gameState.customMode) {
-            const b = (k, v, l) => `<button onclick="adminPlayer('${id}','${k}',${v})" style="width:auto;display:inline-block;margin:2px">${l}</button>`;
-            const f = (s) => `${s.toUpperCase()} <input id="adm-${s}" type="number" value="0" style="width:56px;display:inline-block;margin:2px">`;
-            out += `<div style="margin:8px 0;padding:8px;border:1px dashed #d9782d;border-radius:8px"><b>🛠️ Admin</b><br>${b('hp', 1, '❤️ +1')}${b('hp', -1, '❤️ -1')}${b('wins', 1, '🏆 +1')}${b('wins', -1, '🏆 -1')}${b('rand', 0, '🎁 Random card')}`
-                + `<br><input id="adm-title" placeholder="Card name" maxlength="16" style="width:120px;display:inline-block;margin:2px"> ${f('hp')}${f('def')}${f('dmg')}${f('atk')}`
-                + `<button onclick="adminPlayer('${id}','custom',0)" style="width:auto;display:inline-block;margin:2px">➕ Give custom card</button></div>`;
-        }
+        if (gameState.customMode) out += `<div class="adm-quick"><b>🛠️ Admin</b> <button onclick="admSel='${id}';closeModal();openAdminPanel();">Open in admin panel</button></div>`;
         return out;
     }
-
     function viewPlayerCards(playerId) {
         modalPid = playerId;
         const player = gameState.players.find(p => p.id === playerId);
@@ -2232,7 +2468,7 @@ body.scr-screen-game #bg-cards, body.scr-screen-lobby #bg-cards { display: none;
         } else {
             container.innerHTML = player.cards.map((c, ci) => `
                 <div class="mini-card rarity-${c.rarity} variant-${c.variant}">
-                    <span class="mc-rar">${c.rarity}</span><span class="mc-icon">${c.icon}</span>
+                    <span class="mc-rar">${c.rarity}</span><span class="mc-icon">${iconHTML(c, 48)}</span>
                     <div style="flex:1;min-width:0"><div class="mc-title">${c.title}</div><div class="mc-stats">${cardText(c).replace(/<br>/g, ' · ')}</div></div>
                     ${isAdmin() && gameState.customMode ? `<button class="btn-kick" style="width:auto;margin:0" onclick="adminPlayer('${player.id}','rm',${ci})">✖</button>` : ''}
                 </div>
