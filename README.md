@@ -27,4 +27,4 @@ De klant is Poki.com, en de wens is wil meer herspeelbare webgames op het platfo
 
 ## Code en demo
 - [Broncode](https://github.com/teletubbietoast/Dodo-s-bizarre-advanture/blob/main/index.html)
-- [Open de demo](https://JULLIE-DEMO)
+- [Open de demo](https://teletubbietoast.github.io/Dodo-s-bizarre-advanture/)
